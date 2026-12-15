@@ -1,0 +1,221 @@
+arxiv_id	rev_de_metadados	primeiro_autor	titulo
+1911.12543	1911.12543v2	Zhengbao Jiang	How Can We Know What Language Models Know?
+2001.07676	2001.07676v3	Timo Schick	Exploiting Cloze Questions for Few Shot Text Classification and Natural Language Inference
+2005.11401	2005.11401v4	Patrick Lewis	Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+2005.14165	2005.14165v4	Tom B. Brown	Language Models are Few-Shot Learners
+2010.15980	2010.15980v2	Taylor Shin	AutoPrompt: Eliciting Knowledge from Language Models with Automatically Generated Prompts
+2101.00190	2101.00190v1	Xiang Lisa Li	Prefix-Tuning: Optimizing Continuous Prompts for Generation
+2101.06804	2101.06804v1	Jiachang Liu	What Makes Good In-Context Examples for GPT-$3$?
+2102.09690	2102.09690v2	Tony Z. Zhao	Calibrate Before Use: Improving Few-Shot Performance of Language Models
+2104.08691	2104.08691v2	Brian Lester	The Power of Scale for Parameter-Efficient Prompt Tuning
+2104.08786	2104.08786v2	Yao Lu	Fantastically Ordered Prompts and Where to Find Them: Overcoming Few-Shot Prompt Order Sensitivity
+2110.01691	2110.01691v3	Tongshuang Wu	AI Chains: Transparent and Controllable Human-AI Interaction by Chaining Large Language Model Prompts
+2110.08387	2110.08387v3	Jiacheng Liu	Generated Knowledge Prompting for Commonsense Reasoning
+2112.00114	2112.00114v1	Maxwell Nye	Show Your Work: Scratchpads for Intermediate Computation with Language Models
+2112.08633	2112.08633v2	Ohad Rubin	Learning To Retrieve Prompts for In-Context Learning
+2201.11903	2201.11903v6	Jason Wei	Chain-of-Thought Prompting Elicits Reasoning in Large Language Models
+2202.03286	2202.03286v1	Ethan Perez	Red Teaming Language Models with Language Models
+2203.02155	2203.02155v1	Long Ouyang	Training language models to follow instructions with human feedback
+2203.07281	2203.07281v2	Archiki Prasad	GrIPS: Gradient-free, Edit-based Instruction Search for Prompting Large Language Models
+2203.11171	2203.11171v4	Xuezhi Wang	Self-Consistency Improves Chain of Thought Reasoning in Language Models
+2203.11364	2203.11364v1	Taylor Sorensen	An Information-theoretic Approach to Prompt Engineering Without Ground Truth Labels
+2203.14465	2203.14465v2	Eric Zelikman	STaR: Bootstrapping Reasoning With Reasoning
+2204.13988	2204.13988v3	Jonas Oppenlaender	A Taxonomy of Prompt Modifiers for Text-To-Image Generation
+2205.00445	2205.00445v1	Ehud Karpas	MRKL Systems: A modular, neuro-symbolic architecture that combines large language models, external knowledge sources and discrete reasoning
+2205.09712	2205.09712v1	Antonia Creswell	Selection-Inference: Exploiting Large Language Models for Interpretable Logical Reasoning
+2205.10625	2205.10625v3	Denny Zhou	Least-to-Most Prompting Enables Complex Reasoning in Large Language Models
+2205.11916	2205.11916v4	Takeshi Kojima	Large Language Models are Zero-Shot Reasoners
+2205.12548	2205.12548v3	Mingkai Deng	RLPrompt: Optimizing Discrete Text Prompts with Reinforcement Learning
+2206.02336	2206.02336v3	Yifei Li	Making Large Language Models Better Reasoners with Step-Aware Verifier
+2206.08082	2206.08082v1	Hyuhng Joon Kim	Self-Generated In-Context Learning: Leveraging Auto-regressive Language Models as a Demonstration Generator
+2207.05221	2207.05221v4	Saurav Kadavath	Language Models (Mostly) Know What They Know
+2208.01626	2208.01626v1	Amir Hertz	Prompt-to-Prompt Image Editing with Cross Attention Control
+2209.01975	2209.01975v1	Hongjin Su	Selective Annotation Makes Language Models Better Few-Shot Learners
+2209.14500	2209.14500v2	Ajay Patel	Bidirectional Language Models Are Also Few-shot Learners
+2209.14988	2209.14988v1	Ben Poole	DreamFusion: Text-to-3D using 2D Diffusion
+2210.00720	2210.00720v2	Yao Fu	Complexity-Based Prompting for Multi-Step Reasoning
+2210.02406	2210.02406v2	Tushar Khot	Decomposed Prompting: A Modular Approach for Solving Complex Tasks
+2210.03057	2210.03057v1	Freda Shi	Language Models are Multilingual Chain-of-Thought Reasoners
+2210.03350	2210.03350v3	Ofir Press	Measuring and Narrowing the Compositionality Gap in Language Models
+2210.03493	2210.03493v1	Zhuosheng Zhang	Automatic Chain of Thought Prompting in Large Language Models
+2210.03629	2210.03629v3	Shunyu Yao	ReAct: Synergizing Reasoning and Acting in Language Models
+2210.09150	2210.09150v2	Chenglei Si	Prompting GPT-3 To Be Reliable
+2210.17041	2210.17041v1	Hanwei Xu	GPS: Genetic Prompt Search for Efficient Few-shot Learning
+2211.01910	2211.01910v2	Yongchao Zhou	Large Language Models Are Human-Level Prompt Engineers
+2211.04486	2211.04486v1	Yiming Zhang	Active Example Selection for In-Context Learning
+2211.10435	2211.10435v2	Luyu Gao	PAL: Program-aided Language Models
+2211.12588	2211.12588v4	Wenhu Chen	Program of Thoughts Prompting: Disentangling Computation from Reasoning for Numerical Reasoning Tasks
+2212.08073	2212.08073v1	Yuntao Bai	Constitutional AI: Harmlessness from AI Feedback
+2212.09561	2212.09561v5	Yixuan Weng	Large Language Models are Better Reasoners with Self-Verification
+2212.09651	2212.09651v4	Ercong Nie	Cross-Lingual Retrieval Augmented Prompt for Low-Resource Languages
+2212.10496	2212.10496v1	Luyu Gao	Precise Zero-Shot Dense Retrieval without Relevance Labels
+2212.10509	2212.10509v2	Harsh Trivedi	Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions
+2212.14024	2212.14024v2	Omar Khattab	Demonstrate-Search-Predict: Composing retrieval and language models for knowledge-intensive NLP
+2301.08721	2301.08721v2	Zhoujun Cheng	Batch Prompting: Efficient Inference with Large Language Model APIs
+2301.10309	2301.10309v1	Jonathan Pilault	Interactive-Chain-Prompting: Ambiguity Resolution for Crosslingual Conditional Generation with Interaction
+2301.13294	2301.13294v3	Yasmin Moslem	Adaptive Machine Translation with Large Language Models
+2301.13379	2301.13379v3	Qing Lyu	Faithful Chain-of-Thought Reasoning
+2302.00923	2302.00923v5	Zhuosheng Zhang	Multimodal Chain-of-Thought Reasoning in Language Models
+2302.01721	2302.01721v1	Elad Richardson	TEXTure: Text-Guided Texturing of 3D Shapes
+2302.04166	2302.04166v2	Jinlan Fu	GPTScore: Evaluate as You Desire
+2302.04761	2302.04761v1	Timo Schick	Toolformer: Language Models Can Teach Themselves to Use Tools
+2302.07856	2302.07856v1	Marjan Ghazvininejad	Dictionary-based Phrase-level Prompting of Large Language Models for Machine Translation
+2302.08043	2302.08043v3	Zemin Liu	GraphPrompt: Unifying Pre-Training and Downstream Tasks for Graph Neural Networks
+2302.09185	2302.09185v1	Albert Lu	Bounding the Capabilities of Large Language Models in Open Text Generation with Prompt Constraints
+2302.10205	2302.10205v2	Xiang Wei	ChatIE: Zero-Shot Information Extraction via Chatting with ChatGPT
+2302.11382	2302.11382v1	Jules White	A Prompt Pattern Catalog to Enhance Prompt Engineering with ChatGPT
+2302.11520	2302.11520v4	Zekun Li	Guiding Large Language Models via Directional Stimulus Prompting
+2302.12246	2302.12246v5	Shizhe Diao	Active Prompting with Chain-of-Thought for Large Language Models
+2302.13539	2302.13539v3	Xiaonan Li	Finding Support Examples for In-Context Learning
+2303.08896	2303.08896v3	Potsawee Manakul	SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models
+2303.09014	2303.09014v1	Bhargavi Paranjape	ART: Automatic multi-step reasoning and tool-use for large language models
+2303.11366	2303.11366v4	Noah Shinn	Reflexion: Language Agents with Verbal Reinforcement Learning
+2303.16634	2303.16634v3	Yang Liu	G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment
+2303.17651	2303.17651v2	Aman Madaan	Self-Refine: Iterative Refinement with Self-Feedback
+2303.17760	2303.17760v2	Guohao Li	"CAMEL: Communicative Agents for ""Mind"" Exploration of Large Language Model Society"
+2304.00723	2304.00723v3	Yi Chen	Exploring the Use of Large Language Models for Reference-Free Text Quality Evaluation: An Empirical Study
+2304.02643	2304.02643v1	Alexander Kirillov	Segment Anything
+2304.05128	2304.05128v2	Xinyun Chen	Teaching Large Language Models to Self-Debug
+2304.13007	2304.13007v4	Ori Yoran	Answering Questions by Meta-Reasoning over Multiple Chains of Thought
+2305.02317	2305.02317v3	Daniel Rose	Visual Chain of Thought: Bridging Logical Gaps with Multimodal Infillings
+2305.03268	2305.03268v1	Ruochen Zhao	Verify-and-Edit: A Knowledge-Enhanced Chain-of-Thought Framework
+2305.03276	2305.03276v2	Nishant Balepur	Expository Text Generation: Imitate, Retrieve, Paraphrase
+2305.03495	2305.03495v2	Reid Pryzant	"Automatic Prompt Optimization with ""Gradient Descent"" and Beam Search"
+2305.04091	2305.04091v3	Lei Wang	Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models
+2305.04118	2305.04118v3	Zhiwei He	Exploring Human-Like Translation Strategy with Large Language Models
+2305.04320	2305.04320v2	Xiaonan Li	Unified Demonstration Retriever for In-Context Learning
+2305.05181	2305.05181v2	Xiaonan Li	MoT: Memory-of-Thought Enables ChatGPT to Self-Improve
+2305.05940	2305.05940v3	Eshaan Tanwar	Multilingual LLMs are Better Cross-lingual In-context Learners with Alignment
+2305.06575	2305.06575v6	Hongyuan Lu	Chain-of-Dictionary Prompting Elicits Translation in Large Language Models
+2305.06599	2305.06599v3	Jia Li	Structured Chain-of-Thought Prompting for Code Generation
+2305.06983	2305.06983v2	Zhengbao Jiang	Active Retrieval Augmented Generation
+2305.07004	2305.07004v2	Haoyang Huang	Not All Languages Are Created Equal in LLMs: Improving Multilingual Capability by Cross-Lingual-Thought Prompting
+2305.08291	2305.08291v1	Jieyi Long	Large Language Model Guided Tree-of-Thought
+2305.10276	2305.10276v7	Hanxu Hu	Chain-of-Symbol Prompting Elicits Planning in Large Langauge Models
+2305.10601	2305.10601v2	Shunyu Yao	Tree of Thoughts: Deliberate Problem Solving with Large Language Models
+2305.11499	2305.11499v2	Tianci Xue	RCOT: Detecting and Rectifying Factual Inconsistency in Reasoning by Reversing Chain-of-Thought
+2305.11738	2305.11738v4	Zhibin Gou	CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing
+2305.12147	2305.12147v2	Hanmeng Liu	LogiCoT: Logical Chain-of-Thought Instruction-Tuning
+2305.13085	2305.13085v2	Ratish Puduppully	Decomposed Prompting for Machine Translation Between Related Languages using Large Language Models
+2305.13269	2305.13269v4	Xingxuan Li	Chain-of-Knowledge: Grounding Large Language Models via Dynamic Knowledge Adapting over Heterogeneous Sources
+2305.13711	2305.13711v1	Yen-Ting Lin	LLM-Eval: Unified Multi-Dimensional Automatic Evaluation for Open-Domain Conversations with Large Language Models
+2305.13782	2305.13782v1	Sherzod Hakimov	Images in Language Space: Exploring the Suitability of Large Language Models for Vision & Language Tasks
+2305.14106	2305.14106v1	Xingchen Wan	Better Zero-Shot Reasoning with Self-Adaptive Prompting
+2305.14283	2305.14283v3	Xinbei Ma	Query Rewriting for Retrieval-Augmented Large Language Models
+2305.14325	2305.14325v1	Yilun Du	Improving Factuality and Reasoning in Language Models through Multiagent Debate
+2305.14328	2305.14328v3	Binwei Yao	Benchmarking Machine Translation with Cultural Awareness
+2305.14628	2305.14628v2	Chenglei Si	Getting MoRE out of Mixture of Language Model Reasoning Experts
+2305.14878	2305.14878v2	Vikas Raunak	Leveraging GPT-4 for Automatic Translation Post-Editing
+2305.14926	2305.14926v2	Xingchen Wan	Universal Self-Adaptive Prompting
+2305.14975	2305.14975v2	Katherine Tian	Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback
+2305.14992	2305.14992v2	Shibo Hao	Reasoning with Language Model is Planning with World Model
+2305.15233	2305.15233v3	Sunkyoung Kim	Cross-lingual QA: A Key to Unlocking In-context Cross-lingual Performance
+2305.16291	2305.16291v2	Guanzhi Wang	Voyager: An Open-Ended Embodied Agent with Large Language Models
+2305.16582	2305.16582v2	Yao Yao	Beyond Chain-of-Thought, Effective Graph-of-Thought Reasoning in Language Models
+2305.17144	2305.17144v2	Xizhou Zhu	Ghost in the Minecraft: Generally Capable Agents for Open-World Environments via Large Language Models with Text-based Knowledge and Memory
+2305.17812	2305.17812v1	Ziqi Jin	Tab-CoT: Zero-shot Tabular Chain of Thought
+2305.18323	2305.18323v1	Binfeng Xu	ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models
+2306.05284	2306.05284v3	Jade Copet	Simple and Controllable Music Generation
+2306.05685	2306.05685v4	Lianmin Zheng	Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
+2306.06891	2306.06891v1	Soochan Lee	Recursion of Thought: A Divide-and-Conquer Approach to Multi-Context Reasoning with Language Models
+2306.15895	2306.15895v2	Yue Yu	Large Language Model as Attributed Training Data Generator: A Tale of Diversity and Bias
+2307.03172	2307.03172v3	Nelson F. Liu	Lost in the Middle: How Language Models Use Long Contexts
+2307.05300	2307.05300v4	Zhenhailong Wang	Unleashing the Emergent Cognitive Synergy in Large Language Models: A Task-Solving Agent through Multi-Persona Self-Collaboration
+2307.11760	2307.11760v7	Cheng Li	Large Language Models Understand and Can be Enhanced by Emotional Stimuli
+2307.15337	2307.15337v3	Xuefei Ning	Skeleton-of-Thought: Prompting LLMs for Efficient Parallel Generation
+2308.00352	2308.00352v7	Sirui Hong	MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework
+2308.04371	2308.04371v11	Yifan Zhang	Cumulative Reasoning with Large Language Models
+2308.05342	2308.05342v4	Yuqing Wang	Metacognitive Prompting Improves Understanding in Large Language Models
+2308.07201	2308.07201v1	Chi-Min Chan	ChatEval: Towards Better LLM-based Evaluators through Multi-Agent Debate
+2308.07272	2308.07272v2	Chengzhengxu Li	Dialogue for Prompting: a Policy-Gradient-Based Discrete Prompt Generation for Few-shot Learning
+2308.08155	2308.08155v2	Qingyun Wu	AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation
+2308.08780	2308.08780v2	Muhammad Khalifa	Exploring Demonstration Ensembling for In-context Learning
+2308.09687	2308.09687v4	Maciej Besta	Graph of Thoughts: Solving Elaborate Problems with Large Language Models
+2308.10379	2308.10379v3	Bilgehan Sel	Algorithm of Thoughts: Enhancing Exploration of Ideas in Large Language Models
+2309.03409	2309.03409v3	Chengrun Yang	Large Language Models as Optimizers
+2309.06275	2309.06275v4	Xiaohan Xu	Re-Reading Improves Reasoning in Large Language Models
+2309.06553	2309.06553v4	Hao Sun	Query-Dependent Prompt Evaluation and Optimization with Offline Inverse RL
+2309.07900	2309.07900v2	Lingyu Gao	Ambiguity-Aware In-Context Learning with Large Language Models
+2309.08532	2309.08532v3	Qingyan Guo	EvoPrompt: Connecting LLMs with Evolutionary Algorithms Yields Powerful Prompt Optimizers
+2309.11495	2309.11495v2	Shehzaad Dhuliawala	Chain-of-Verification Reduces Hallucination in Large Language Models
+2309.13308	2309.13308v1	Yuxuan Liu	Calibrating LLM-Based Evaluator
+2309.13339	2309.13339v4	Xufeng Zhao	Enhancing Zero-Shot Chain-of-Thought Reasoning in Large Language Models through Logic
+2309.16797	2309.16797v1	Chrisantha Fernando	Promptbreeder: Self-Referential Self-Improvement Via Prompt Evolution
+2309.17452	2309.17452v4	Zhibin Gou	ToRA: A Tool-Integrated Reasoning Agent for Mathematical Problem Solving
+2310.01714	2310.01714v3	Michihiro Yasunaga	Large Language Models as Analogical Reasoners
+2310.01798	2310.01798v2	Jie Huang	Large Language Models Cannot Self-Correct Reasoning Yet
+2310.03684	2310.03684v4	Alexander Robey	SmoothLLM: Defending Large Language Models Against Jailbreaking Attacks
+2310.03714	2310.03714v1	Omar Khattab	DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines
+2310.04406	2310.04406v3	Andy Zhou	Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models
+2310.05736	2310.05736v2	Huiqiang Jiang	LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models
+2310.06117	2310.06117v2	Huaixiu Steven Zheng	Take a Step Back: Evoking Reasoning via Abstraction in Large Language Models
+2310.06201	2310.06201v1	Yucheng Li	Compressing Context to Enhance Inference Efficiency of Large Language Models
+2310.06839	2310.06839v2	Huiqiang Jiang	LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression
+2310.08560	2310.08560v2	Charles Packer	MemGPT: Towards LLMs as Operating Systems
+2310.08908	2310.08908v1	Xinyi Yang	Human-in-the-loop Machine Translation with Large Language Model
+2310.10996	2310.10996v1	Fangwen Mu	ClarifyGPT: Empowering LLM-based Code Generation with Intention Clarification
+2310.11441	2310.11441v2	Jianwei Yang	Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V
+2310.11511	2310.11511v1	Akari Asai	Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection
+2310.13548	2310.13548v4	Mrinank Sharma	Towards Understanding Sycophancy in Language Models
+2310.14799	2310.14799v1	Libo Qin	Cross-lingual Prompting: Improving Zero-shot Chain-of-Thought Reasoning across Languages
+2310.16427	2310.16427v2	Xinyuan Wang	PromptAgent: Strategic Planning with Language Models Enables Expert-level Prompt Optimization
+2310.16436	2310.16436v2	Ge Zheng	DDCoT: Duty-Distinct Chain-of-Thought Prompting for Multimodal Reasoning in Language Models
+2311.04205	2311.04205v2	Yihe Deng	Rephrase and Respond: Let Large Language Models Ask Better Questions for Themselves
+2311.05661	2311.05661v3	Qinyuan Ye	Prompt Engineering a Prompt Engineer
+2311.08734	2311.08734v1	Yucheng Zhou	Thread of Thought Unraveling Chaotic Contexts
+2311.09096	2311.09096v2	Zhexin Zhang	Defending Large Language Models Against Jailbreaking Attacks Through Goal Prioritization
+2311.09210	2311.09210v2	Wenhao Yu	Chain-of-Note: Enhancing Robustness in Retrieval-Augmented Language Models
+2311.09241	2311.09241v1	Fanxu Meng	Chain of Images for Intuitively Reasoning
+2311.09277	2311.09277v1	Yew Ken Chia	Contrastive Chain-of-Thought Prompting
+2311.09569	2311.09569v2	Yao Lu	Strings from the Library of Babel: Random Sampling as a Strong Baseline for Prompt Optimisation
+2311.10227	2311.10227v1	Alex Wilf	Think Twice: Perspective-Taking Improves Large Language Models' Theory-of-Mind Capabilities
+2311.11482	2311.11482v10	Yifan Zhang	Meta Prompting for AI Systems
+2311.11829	2311.11829v1	Jason Weston	System 2 Attention (is something you might need too)
+2311.17311	2311.17311v1	Xinyun Chen	Universal Self-Consistency for Large Language Model Generation
+2311.17541	2311.17541v3	Bo Qiao	TaskWeaver: A Code-First Agent Framework
+2312.04474	2312.04474v4	Chengshu Li	Chain of Code: Reasoning with a Language Model-Augmented Code Emulator
+2312.11805	2312.11805v5	Gemini Team	Gemini: A Family of Highly Capable Multimodal Models
+2401.04398	2401.04398v2	Zilong Wang	Chain-of-Table: Evolving Tables in the Reasoning Chain for Table Understanding
+2401.06561	2401.06561v4	Yuqi Zhang	Intention Analysis Makes LLMs A Good Jailbreak Defender
+2401.08189	2401.08189v4	Weize Kong	PRewrite: Prompt Rewriting with Reinforcement Learning
+2401.10065	2401.10065v3	Haritz Puerto	Code Prompting Elicits Conditional Reasoning Abilities in Text+Code LLMs
+2401.12954	2401.12954v1	Mirac Suzgun	Meta-Prompting: Enhancing Language Models with Task-Agnostic Scaffolding
+2401.15884	2401.15884v3	Shi-Qi Yan	Corrective Retrieval Augmented Generation
+2402.01822	2402.01822v2	Yi Dong	Building Guardrails for Large Language Models
+2402.01831	2402.01831v3	Zhifeng Kong	Audio Flamingo: A Novel Audio Language Model with Few-Shot Learning and Dialogue Abilities
+2402.03620	2402.03620v1	Pei Zhou	Self-Discover: Large Language Models Self-Compose Reasoning Structures
+2402.07927	2402.07927v2	Pranab Sahoo	A Systematic Survey of Prompt Engineering in Large Language Models: Techniques and Applications
+2402.10949	2402.10949v2	Rick Battle	The Unreasonable Effectiveness of Eccentric Automatic Prompts
+2402.11347	2402.11347v2	Cui, Wendi	SEE: Strategic Exploration and Exploitation for Cohesive In-Context Prompt Optimization
+2402.18397	2402.18397v2	Ercong Nie	Decomposed Prompting: Probing Multilingual Linguistic Structure Knowledge in Large Language Models
+2403.12968	2403.12968v2	Zhuoshi Pan	LLMLingua-2: Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression
+2403.14720	2403.14720v1	Keegan Hines	Defending Against Indirect Prompt Injection Attacks With Spotlighting
+2404.01833	2404.01833v3	Mark Russinovich	Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack
+2404.11018	2404.11018v3	Rishabh Agarwal	Many-Shot In-Context Learning
+2404.13208	2404.13208v1	Eric Wallace	The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions
+2404.16130	2404.16130v2	Darren Edge	From Local to Global: A Graph RAG Approach to Query-Focused Summarization
+2405.18369	2405.18369v2	Eshaan Agarwal	PromptWizard: Task-Aware Prompt Optimization Framework
+2406.04271	2406.04271v2	Ling Yang	Buffer of Thoughts: Thought-Augmented Reasoning with Large Language Models
+2406.04692	2406.04692v1	Junlin Wang	Mixture-of-Agents Enhances Large Language Model Capabilities
+2406.06608	2406.06608v6	Sander Schulhoff	The Prompt Report: A Systematic Survey of Prompt Engineering Techniques
+2406.07496	2406.07496v1	Mert Yuksekgonul	"TextGrad: Automatic ""Differentiation"" via Text"
+2406.10279	2406.10279v3	Joseph Spracklen	We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs
+2406.10985	2406.10985v2	Weiyao Luo	Taking a Deep Breath: Enhancing Language Modeling of Large Language Models with Sentinel Tokens
+2407.12994	2407.12994v2	Shubham Vatsal	A Survey of Prompt Engineering Methods in Large Language Models for Different NLP Tasks
+2409.04057	2409.04057v2	Ziqi Jin	Self-Harmonized Chain of Thought
+2409.12183	2409.12183v3	Zayne Sprague	To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning
+2409.14880	2409.14880v1	Bin Hong	End-to-End Graph Flattening Method for Large Language Models
+2409.17539	2409.17539v2	Tongxuan Liu	Logic-of-Thought: Injecting Logic into Contexts for Full Reasoning in Large Language Models
+2409.20441	2409.20441v3	Xiaosong Yuan	Instance-adaptive Zero-shot Chain-of-Thought Prompting
+2410.05558	2410.05558v2	Xinliang Frederick Zhang	Narrative-of-Thought: Improving Temporal Reasoning of Large Language Models via Recounted Narratives
+2410.07652	2410.07652v1	Minchan Kwon	StablePrompt: Automatic Prompt Tuning using Reinforcement Learning for Large Language Models
+2410.12153	2410.12153v1	Wachara Fungwacharakorn	Layer-of-Thoughts Prompting (LoT): Leveraging LLM-Based Retrieval with Constraint Hierarchies
+2410.17885	2410.17885v4	Linger Deng	Theorem-Validated Reverse Chain-of-Thought Problem Generation for Geometric Reasoning
+2410.23856	2410.23856v1	Zhanke Zhou	Can Language Models Perform Robust Reasoning in Chain-of-thought Prompting with Noisy Rationales?
+2501.19393	2501.19393v3	Niklas Muennighoff	s1: Simple test-time scaling
+2502.11560	2502.11560v1	Wenwu Li	A Survey of Automatic Prompt Engineering: An Optimization Perspective
+2502.18600	2502.18600v2	Silei Xu	Chain of Draft: Thinking Faster by Writing Less
+2503.05179	2503.05179v4	Simon A. Aytes	Sketch-of-Thought: Efficient LLM Reasoning with Adaptive Cognitive-Inspired Sketching
+2503.18923	2503.18923v2	Meng Cao	Video SimpleQA: Towards Factuality Evaluation in Large Video Language Models
+2505.11665	2505.11665v1	Shubham Vatsal	Multilingual Prompt Engineering in Large Language Models: A Survey Across NLP Tasks
+2507.19457	2507.19457v2	Lakshya A Agrawal	GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning

@@ -1,0 +1,389 @@
+{
+  "model": "Systran/faster-whisper-base",
+  "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "faster_whisper": "1.2.1",
+  "started_utc": "2026-12-15T15:14:57+00:00",
+  "finished_utc": "2026-12-15T15:15:07+00:00",
+  "compute_type": "int8",
+  "device": "cpu",
+  "config": {
+    "language": "en",
+    "task": "transcribe",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false
+  },
+  "manifest_sha256": "7993bac7dbf253e9f107d042f0888990e576f379e451011f17f2bfe060202fef",
+  "cases": [
+    {
+      "id": "catalog",
+      "reference": "Catalog item four. The finish is cerulean. Put it on shelf nine.",
+      "file": "catalog.flac",
+      "sha256": "faf15110f6612b68667403b2c06e7c57ed4194edfe739c724b31195f010c29b9",
+      "turns": {
+        "A": {
+          "initial_prompt": "cerulean, vanadium, molybdenum, chartreuse, carmine, zirconium, titanium, mauve",
+          "word_timestamps": false,
+          "transcript": "Cadillac item 4, the philishes cerulean, put it on shelf-iron",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.93,
+              "text": " Cadillac item 4, the philishes cerulean, put it on shelf-iron"
+            }
+          ],
+          "duration": 4.939063,
+          "edit_distance": 5
+        },
+        "B": {
+          "initial_prompt": "cerulean, vanadium, molybdenum, chartreuse, carmine, zirconium, titanium, mauve",
+          "word_timestamps": true,
+          "transcript": "Cadillac item 4, the philishes cerulean, put it on shelf-iron",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.5,
+              "text": " Cadillac item 4, the philishes cerulean, put it on shelf-iron",
+              "words": [
+                {
+                  "start": 0.0,
+                  "end": 0.52,
+                  "word": " Cadillac"
+                },
+                {
+                  "start": 0.52,
+                  "end": 0.8,
+                  "word": " item"
+                },
+                {
+                  "start": 0.8,
+                  "end": 1.22,
+                  "word": " 4,"
+                },
+                {
+                  "start": 1.56,
+                  "end": 1.76,
+                  "word": " the"
+                },
+                {
+                  "start": 1.76,
+                  "end": 2.18,
+                  "word": " philishes"
+                },
+                {
+                  "start": 2.18,
+                  "end": 2.88,
+                  "word": " cerulean,"
+                },
+                {
+                  "start": 3.18,
+                  "end": 3.36,
+                  "word": " put"
+                },
+                {
+                  "start": 3.36,
+                  "end": 3.54,
+                  "word": " it"
+                },
+                {
+                  "start": 3.54,
+                  "end": 3.74,
+                  "word": " on"
+                },
+                {
+                  "start": 3.74,
+                  "end": 4.12,
+                  "word": " shelf"
+                },
+                {
+                  "start": 4.12,
+                  "end": 4.5,
+                  "word": "-iron"
+                }
+              ]
+            }
+          ],
+          "duration": 4.939063,
+          "edit_distance": 5
+        }
+      }
+    },
+    {
+      "id": "crate",
+      "reference": "Crate seven. This sample contains vanadium. Send it to dock two.",
+      "file": "crate.flac",
+      "sha256": "65df78899fa2635a70f8c1293021818da24826f11c09948f7eac14f0c3b8d328",
+      "turns": {
+        "B": {
+          "initial_prompt": "cerulean, vanadium, molybdenum, chartreuse, carmine, zirconium, titanium, mauve",
+          "word_timestamps": true,
+          "transcript": "crate 7, this sample contains vanadium, send it to dot 2.",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.72,
+              "text": " crate 7, this sample contains vanadium, send it to dot 2.",
+              "words": [
+                {
+                  "start": 0.0,
+                  "end": 0.3,
+                  "word": " crate"
+                },
+                {
+                  "start": 0.3,
+                  "end": 0.78,
+                  "word": " 7,"
+                },
+                {
+                  "start": 1.14,
+                  "end": 1.4,
+                  "word": " this"
+                },
+                {
+                  "start": 1.4,
+                  "end": 1.82,
+                  "word": " sample"
+                },
+                {
+                  "start": 1.82,
+                  "end": 2.28,
+                  "word": " contains"
+                },
+                {
+                  "start": 2.28,
+                  "end": 3.08,
+                  "word": " vanadium,"
+                },
+                {
+                  "start": 3.44,
+                  "end": 3.78,
+                  "word": " send"
+                },
+                {
+                  "start": 3.78,
+                  "end": 4.0,
+                  "word": " it"
+                },
+                {
+                  "start": 4.0,
+                  "end": 4.16,
+                  "word": " to"
+                },
+                {
+                  "start": 4.16,
+                  "end": 4.34,
+                  "word": " dot"
+                },
+                {
+                  "start": 4.34,
+                  "end": 4.72,
+                  "word": " 2."
+                }
+              ]
+            }
+          ],
+          "duration": 5.14,
+          "edit_distance": 3
+        },
+        "A": {
+          "initial_prompt": "cerulean, vanadium, molybdenum, chartreuse, carmine, zirconium, titanium, mauve",
+          "word_timestamps": false,
+          "transcript": "crate 7, this sample contains vanadium, send it to dot 2.",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " crate 7, this sample contains vanadium, send it to dot 2."
+            }
+          ],
+          "duration": 5.14,
+          "edit_distance": 3
+        }
+      }
+    },
+    {
+      "id": "trial",
+      "reference": "Trial number three. The material is molybdenum. Use tray five.",
+      "file": "trial.flac",
+      "sha256": "553628da3993387fb73c50e6a69ede44c475a88fe29d3c0cdbaf47f23e4b2cbb",
+      "turns": {
+        "A": {
+          "initial_prompt": "cerulean, vanadium, molybdenum, chartreuse, carmine, zirconium, titanium, mauve",
+          "word_timestamps": false,
+          "transcript": "trial number 3, the material is molybdenum, ute tray 5",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.36,
+              "text": " trial number 3, the material is molybdenum, ute tray 5"
+            }
+          ],
+          "duration": 4.615563,
+          "edit_distance": 3
+        },
+        "B": {
+          "initial_prompt": "cerulean, vanadium, molybdenum, chartreuse, carmine, zirconium, titanium, mauve",
+          "word_timestamps": true,
+          "transcript": "trial number 3, the material is molybdenum, ute tray 5",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.18,
+              "text": " trial number 3, the material is molybdenum, ute tray 5",
+              "words": [
+                {
+                  "start": 0.0,
+                  "end": 0.34,
+                  "word": " trial"
+                },
+                {
+                  "start": 0.34,
+                  "end": 0.7,
+                  "word": " number"
+                },
+                {
+                  "start": 0.7,
+                  "end": 1.14,
+                  "word": " 3,"
+                },
+                {
+                  "start": 1.46,
+                  "end": 1.64,
+                  "word": " the"
+                },
+                {
+                  "start": 1.64,
+                  "end": 2.02,
+                  "word": " material"
+                },
+                {
+                  "start": 2.02,
+                  "end": 2.24,
+                  "word": " is"
+                },
+                {
+                  "start": 2.24,
+                  "end": 2.94,
+                  "word": " molybdenum,"
+                },
+                {
+                  "start": 3.2,
+                  "end": 3.46,
+                  "word": " ute"
+                },
+                {
+                  "start": 3.46,
+                  "end": 3.74,
+                  "word": " tray"
+                },
+                {
+                  "start": 3.74,
+                  "end": 4.18,
+                  "word": " 5"
+                }
+              ]
+            }
+          ],
+          "duration": 4.615563,
+          "edit_distance": 3
+        }
+      }
+    },
+    {
+      "id": "panel",
+      "reference": "Panel six. The color is chartreuse. Keep it in room one.",
+      "file": "panel.flac",
+      "sha256": "136572c525173a9ada08ddc42161e40182817fc0b52e8ec3fa59a30330226c5b",
+      "turns": {
+        "B": {
+          "initial_prompt": "cerulean, vanadium, molybdenum, chartreuse, carmine, zirconium, titanium, mauve",
+          "word_timestamps": true,
+          "transcript": "panel six. The color is chartreuse. Keep it in room one.",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.76,
+              "text": " panel six. The color is chartreuse. Keep it in room one.",
+              "words": [
+                {
+                  "start": 0.0,
+                  "end": 0.28,
+                  "word": " panel"
+                },
+                {
+                  "start": 0.28,
+                  "end": 0.72,
+                  "word": " six."
+                },
+                {
+                  "start": 1.04,
+                  "end": 1.26,
+                  "word": " The"
+                },
+                {
+                  "start": 1.26,
+                  "end": 1.54,
+                  "word": " color"
+                },
+                {
+                  "start": 1.54,
+                  "end": 1.7,
+                  "word": " is"
+                },
+                {
+                  "start": 1.7,
+                  "end": 2.42,
+                  "word": " chartreuse."
+                },
+                {
+                  "start": 2.72,
+                  "end": 2.96,
+                  "word": " Keep"
+                },
+                {
+                  "start": 2.96,
+                  "end": 3.14,
+                  "word": " it"
+                },
+                {
+                  "start": 3.14,
+                  "end": 3.26,
+                  "word": " in"
+                },
+                {
+                  "start": 3.26,
+                  "end": 3.44,
+                  "word": " room"
+                },
+                {
+                  "start": 3.44,
+                  "end": 3.76,
+                  "word": " one."
+                }
+              ]
+            }
+          ],
+          "duration": 4.193813,
+          "edit_distance": 0
+        },
+        "A": {
+          "initial_prompt": "cerulean, vanadium, molybdenum, chartreuse, carmine, zirconium, titanium, mauve",
+          "word_timestamps": false,
+          "transcript": "panel six. The color is chartreuse. Keep it in room one.",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " panel six. The color is chartreuse. Keep it in room one."
+            }
+          ],
+          "duration": 4.193813,
+          "edit_distance": 0
+        }
+      }
+    }
+  ],
+  "ctranslate2": "4.8.3",
+  "difference": "word_timestamps"
+}

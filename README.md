@@ -4,7 +4,7 @@
 
 Você pede "escreve um prompt pra Midjourney gerar um gato samurai" e recebe um prompt pronto pra colar, com a sintaxe e as regras específicas do Midjourney. Ou trabalha normalmente e o Claude aplica (e nomeia na resposta) a técnica de prompt engineering relevante.
 
-> **Honestidade primeiro:** essa skill é uma agregação curada de fontes upstream (ver [Créditos](#créditos)) + taxonomia própria, organizada pra economizar contexto. **Não tem eval automatizado da qualidade dos prompts gerados nem A/B cego.** Tem um validador estático e testes que checam o próprio validador ([Validação e testes](#validação-e-testes)). As regras de routing vêm de docs oficiais e prática da comunidade, não de avaliação formal minha; o protocolo manual de A/B está em [`evals/protocol.md`](evals/protocol.md). Trate como framework de trabalho bem organizado, não como verdade medida. Detalhe em [Limitações](#limitações-conhecidas).
+> **Honestidade primeiro:** a skill reúne fontes upstream ([Créditos](#créditos)) e uma taxonomia própria, com leitura sob demanda. O validador estático não mede a qualidade das saídas. Os [pilotos A/B](evals/results.md) usam respostas reais e gabaritos objetivos de texto/código, mas não provam ganho geral nem medem preferência humana. Para repetir com suas tarefas, use o [protocolo A/B](evals/protocol.md).
 
 ---
 
@@ -58,7 +58,7 @@ Dois modos numa skill só:
 | **Referência (passivo)** | Automático, quando a skill é carregada | Quando uma técnica influencia a abordagem, o Claude a nomeia em 1 linha **na resposta visível** (ex: "Técnica: Chain-of-Verification"). Você vê, não fica escondido no raciocínio interno. Tarefa trivial não ganha rótulo. |
 | **Gerador (ativo)** | Só quando você pede explicitamente | Gera um prompt pronto pra colar, com regras específicas da ferramenta-alvo (Claude, GPT, Cursor, Midjourney, Claude Code, ElevenLabs, n8n...), e oferece loop de refinamento com o output real. |
 
-Cobre **19 categorias de técnicas**, mais o catálogo de padrões de White et al. (2023) — com **camadas de prioridade** (nem toda técnica pesa igual): alto impacto (role, context, output format, few-shot, grounding), condicionais (CoT só em modelo não-reasoning, ReAct/RAG só com ferramentas reais) e experimentais/legadas em modelos 2025+ (ToT, GoT, Self-Consistency — só sob pedido explícito, risco de fabricação). Inspirada em [The Prompt Report](https://arxiv.org/abs/2406.06608); as regras por modelo vêm das docs oficiais dos fornecedores, com a data de verificação em `references/tool-routing.md`. Inclui **persuasão** (compliance de instrução — ver caveat na [seção própria](#princípios-de-persuasão)).
+Cobre **19 categorias de técnicas**, mais o catálogo de padrões de White et al. (2023) — com **camadas de prioridade**: alto impacto (role, context, output format, few-shot, grounding), condicionais (CoT manual só com evidência no modelo e na tarefa, ReAct/RAG só com ferramentas reais) e experimentais/legadas em modelos 2025+ (ToT, GoT, Self-Consistency — só sob pedido explícito, risco de fabricação). Inspirada em [The Prompt Report](https://arxiv.org/abs/2406.06608); as regras por modelo vêm das docs oficiais dos fornecedores, com a data de verificação em `references/tool-routing.md`. Inclui **persuasão** (compliance de instrução — ver caveat na [seção própria](#princípios-de-persuasão)).
 
 Antes de entregar qualquer prompt, a skill instrui o modelo a conferir o próprio prompt contra as regras da ferramenta-alvo e corrigir violações antes de mostrá-lo. Isso é uma instrução ao modelo, não um validador automático: o `scripts/validate_prompt.py` é uma ferramenta separada, que você roda à mão. Ferramenta que não está no routing: busca best practices na web (se disponível) e oferece o bloco pronto pra você adicionar ao `tool-routing.md`.
 
@@ -66,7 +66,7 @@ Antes de entregar qualquer prompt, a skill instrui o modelo a conferir o própri
 
 Dois problemas comuns:
 
-1. **Você não é especialista em cada ferramenta de IA.** Prompt bom pra Claude é diferente de prompt bom pra GPT-6 Astra (que degrada se você adicionar "think step by step"), que é diferente de Midjourney (descritores separados por vírgula, não prosa), que é diferente de Stable Diffusion (sintaxe de peso `(word:1.3)`, negative prompt obrigatório). Essa skill sabe as regras de cada uma.
+1. **Cada ferramenta tem seu contrato.** Para um modelo de reasoning, comece direto e diga como verificar a saída. Para Midjourney ou Stable Diffusion, confirme a sintaxe, o campo negativo e os parâmetros da interface usada, sem presumir que são iguais.
 
 2. **Skills de prompt engineering costumam poluir o contexto.** A maioria joga 5.000+ palavras na janela de contexto em toda sessão. Essa skill usa *progressive disclosure*: o arquivo principal é mínimo, e o detalhe pesado só é lido no momento exato em que é necessário. Detalhe na [seção de arquitetura](#arquitetura-por-que-ela-não-estoura-seu-contexto).
 
@@ -95,12 +95,12 @@ curl -fL $base/SKILL.md -o $DEST/SKILL.md
 curl -fL $base/README.md -o $DEST/README.md
 curl -fL $base/LICENSE -o $DEST/LICENSE
 curl -fL $base/NOTICE -o $DEST/NOTICE
-for f in tool-routing patterns templates persuasion taxonomy technique-catalog defenses image-styles gemini-image-models gemini-image-examples; do
+for f in tool-routing patterns templates persuasion taxonomy technique-catalog defenses image-styles image-targets gemini-image-models gemini-image-examples; do
   curl -fL $base/references/$f.md -o $DEST/references/$f.md
 done
 ```
 
-Sem git, a instalação traz o skill, a licença e o NOTICE: `SKILL.md`, `README.md`, `LICENSE`, `NOTICE` e os 11 arquivos `.md` de `references/`. Ficam de fora `scripts/`, `studio/`, `tests/`, `evals/`, `references/gemini-image-models.json` e `references/image-targets.json`, que só os scripts, o Studio e os testes usam; e sem git não há `scripts/install.py`. Aponte a sua CLI para `$DEST/SKILL.md`, ou copie a pasta para a pasta de skills dela.
+Sem git, a instalação traz `SKILL.md`, `README.md`, `LICENSE`, `NOTICE` e os 11 arquivos `.md` de `references/`. Ficam de fora `scripts/`, `studio/`, `tests/`, `evals/` e os arquivos `.json` de `references/`. Para usar o instalador, o renderer ou o Studio, use o clone completo. Para usar a cópia sem git, aponte a sua CLI para `$DEST/SKILL.md`, ou copie a pasta para a pasta de skills dela.
 
 **Verificar:**
 
@@ -154,7 +154,7 @@ Retorna descritores separados por vírgula (não prosa), sujeito primeiro, depoi
 **Modelo de raciocínio:**
 > "adapta esse meu prompt do Claude pro GPT-6 Astra"
 
-Remove qualquer instrução de "pense passo a passo" (degrada modelos reasoning-native), encurta pra instrução limpa e direta, mantém só objetivo + formato de saída.
+Começa sem "pense passo a passo", com objetivo e formato de saída. Se precisar auditar, pede evidência ou checagens, não raciocínio interno.
 
 **IDE de código:**
 > "cria um prompt pro Cursor refatorar minha função de auth"
@@ -188,7 +188,7 @@ prompt-techniques/
 │   ├── tool-routing.md         # regras por ferramenta e modelo
 │   ├── templates.md            # 15 templates estruturais completos (A–O)
 │   ├── patterns.md             # padrões que desperdiçam tokens/créditos
-│   ├── taxonomy.md             # taxonomia: 288 nomes em 19 categorias + catálogo de White et al.
+│   ├── taxonomy.md             # taxonomia: 313 nomes em 19 categorias + catálogo de White et al.
 │   ├── technique-catalog.md    # catálogo detalhado: fonte, status, novidade e tipo de cada técnica
 │   ├── persuasion.md           # 7 princípios de persuasão p/ compliance
 │   ├── defenses.md             # defesas para conteúdo não confiável (conceitual)
@@ -206,9 +206,9 @@ prompt-techniques/
     └── pre-commit              # opcional: checador + testes antes do commit
 ```
 
-`SKILL.md` contém só a camada de prioridade (modo passivo) e as regras do gerador (modo ativo), com **links** para os arquivos de `references/` — a taxonomia completa (288 nomes em 19 categorias, mais o catálogo de White et al.) mora em `references/taxonomy.md`, e a fonte e o status de cada entrada estão em `references/technique-catalog.md`. O Claude lê `tool-routing.md` ou `taxonomy.md` só quando precisa (pedido de prompt, ou técnica fora da camada de prioridade). Isso é *progressive disclosure*: você não paga tokens por conhecimento que não está usando naquele momento.
+`SKILL.md` mantém a camada de prioridade e as regras do gerador. Abra `references/tool-routing.md` para um alvo específico, ou `references/taxonomy.md` para navegar pelos 313 nomes em 19 categorias, além do catálogo de White et al. O [mapa da pesquisa](evals/research.md) mostra o que entrou, o que foi agrupado e o que não foi verificado.
 
-Comparação: skills que carregam tudo no início custam milhares de tokens por sessão e causam o efeito "lost in the middle" (modelo ignora regras porque o contexto saturou). Aqui o custo fixo por sessão é só o SKILL.md.
+Carregar só a referência necessária evita incluir material irrelevante no prompt; o custo efetivo depende da CLI. Em [Lost in the Middle](https://arxiv.org/abs/2307.03172), a posição da evidência afetou a recuperação nas tarefas avaliadas. Isso não significa que todo contexto longo falha.
 
 ## Ferramentas cobertas
 
@@ -216,8 +216,8 @@ Regras específicas em `references/tool-routing.md`:
 
 | Categoria | Ferramentas |
 |---|---|
-| LLMs de texto | Claude (família 5.x), ChatGPT/GPT-6 (Astra, Sol, Luna), Grok 4.7, Gemini 4 Argon e 3.8 Flash, Qwen 3.8, Llama 4, Mistral Large 4, DeepSeek V4, MiniMax M3 |
-| Reasoning-native | GPT-6 Astra e GPT-6.1 Sol, DeepSeek V4 (thinking por padrão), Claude 5.x com thinking ligado (regra: NUNCA adicionar CoT) |
+| LLMs de texto | Claude (família 5.x), ChatGPT/GPT-6 (Astra, Sol, Luna), Grok 4.7, Gemini (confirme o modelo na documentação oficial), Qwen 3.8, Llama 4, Mistral Large 4, DeepSeek V4, MiniMax M3 |
+| Reasoning-native | GPT-6 Astra e GPT-6.1 Sol, DeepSeek V4 (thinking por padrão), Claude 5.x com thinking ligado (comece direto; teste CoT manual antes de adotar) |
 | Local | Ollama (pergunta qual modelo antes de gerar) |
 | Agentes de código | Claude Code, Codex CLI, Cursor, Windsurf, Cline, GitHub Copilot, Devin, SWE-agent, Antigravity |
 | Geradores full-stack | Bolt, v0, Lovable, Figma Make, Google Stitch |
@@ -254,7 +254,7 @@ O Nano Banana não é renderizado aqui: o renderer devolve um redirecionamento p
 | B — CO-STAR | documento profissional, escrita de negócio |
 | C — RISEN | projeto complexo multi-etapa |
 | D — CRISPE | trabalho criativo, brand voice |
-| E — Auditable Reasoning | lógica, matemática, debug (pede conclusão, premissas, evidências e checagens; CoT manual só em modelo sem thinking) |
+| E — Auditable Reasoning | lógica, matemática, debug (pede conclusão, premissas, evidências e checagens; CoT manual exige teste no alvo) |
 | F — Few-Shot | formato mais fácil de mostrar que descrever |
 | G — File-Scope | Cursor/Windsurf/Copilot — edição de código |
 | H — ReAct + Stop Conditions | Claude Code/Devin — agentes autônomos |
@@ -283,7 +283,7 @@ Inclui tabela de qual combinação usar por tipo de prompt (disciplina/guidance/
 Regras do gerador, válidas em todo pedido. São instruções ao modelo. O validador só as verifica, por heurística textual, nas regras 2 e 6 (`check_cot` e `check_agent_stop`); as demais não têm verificação automática:
 
 1. **Nunca gera prompt sem confirmar a ferramenta-alvo** — prompt genérico é prompt ruim.
-2. **Nunca adiciona CoT em modelo reasoning-native** (GPT-6 Astra e GPT-6.1 Sol, DeepSeek V4, Claude 5.x com thinking) — eles já pensam internamente; CoT explícito degrada a saída.
+2. **Sem CoT manual por padrão em modelos de reasoning.** Use instruções diretas e resultados verificáveis; teste CoT separado, no modelo e na tarefa de interesse. O linter sinaliza o desvio desse padrão, não prevê a qualidade da resposta.
 3. **Máximo 3 perguntas de esclarecimento** antes de gerar.
 4. **Framework pesado só com pedido explícito** — Mixture of Experts, Tree/Graph of Thoughts, Self-Consistency e chaining em camadas têm risco de fabricação maior em prompt único.
 5. **Sem nome de framework no output final** — você recebe o prompt, não a aula.
@@ -350,8 +350,8 @@ A edição de uma imagem gerada usa `plan --from <run_id> --edit "o que mudar"`:
 
 O que ainda não dá para eliminar, e por quê. Limitações que foram resolvidas (por código, teste ou verificação) saíram desta lista.
 
-1. **Não há medida automática de qualidade de prompt.** Medir se um prompt funcionou exige rodar modelos e ter alguém que julgue o resultado; sem isso, qualquer número seria inventado. O protocolo manual está em [`evals/protocol.md`](evals/protocol.md), com o log em `evals/results.md`, que ainda não tem nenhum registro. As regras do skill são testadas: o validador e os golden cases.
-2. **Fatos de fornecedor envelhecem.** Modelos mudam toda semana, e nenhum teste sabe o que mudou sem ler a página oficial. O `check_repo` avisa automaticamente quando o roteamento, o registro de imagens ou o catálogo do Gemini passam de 90 dias sem reverificação. Quem atualiza precisa ler as páginas; algumas são casca JS e estão listadas no [NOTICE](NOTICE).
+1. **Não há uma nota universal de qualidade.** O [protocolo A/B](evals/protocol.md) mede saídas no modelo-alvo; o [log](evals/results.md) separa os resultados dos testes do linter. Checagens objetivas, como esquema e testes de código, não medem preferência humana.
+2. **Fatos de fornecedor envelhecem.** O `check_repo` avisa quando roteamento, registro de imagens ou algum dos dois catálogos de modelos passam de 90 dias sem revisão. O aviso não diz que o dado mudou: confirme na página oficial antes de usar.
 3. **Ativação depende de pedido explícito** no modo gerador. É uma escolha de design: evita a skill sequestrar tarefas normais, ao custo de pedidos vagos não dispararem. Se você quiser que dispare com "me ajuda com o Midjourney", a regra muda no `SKILL.md`, com mais falsos positivos.
 4. **Escopo amplo tem custo.** Cobrir texto, imagem, vídeo, 3D e agentes significa que nenhuma seção é tão profunda quanto uma skill dedicada a uma ferramenta só. Dividir em skills menores é decisão sua.
 5. **Pastas de skills com outras skills de prompt.** O `install.py` recusa instalar ao lado de outra skill de prompt engineering (`--force` ignora a recusa). Ele não remove o que já está instalado: `status` mostra o que há em cada pasta, e a remoção é sua decisão.
@@ -368,7 +368,7 @@ Não deveria: o modo gerador só dispara com pedido explícito de prompt, e o mo
 Confirme que `references/tool-routing.md` existe e que o link relativo em `SKILL.md` bate com o nome do arquivo. Se a ferramenta não tem seção, adicione uma (ver [Customizar](#customizar-e-estender)).
 
 **Pedi prompt pro GPT-6 Astra e veio com "think step by step".**
-Bug — não deveria acontecer (regra fixa nº 2). Confira se seu `SKILL.md` está atualizado (`git pull`).
+Se não foi um experimento intencional, retire a instrução. Peça a resposta, as evidências necessárias e como verificar a saída (regra nº 2).
 
 **Funciona em outras CLIs ou só no Claude Code?**
 Funciona em qualquer CLI que leia arquivos locais; veja [Uso em outras CLIs](#uso-em-outras-clis). O que precisa de arquivos e não os tem é o claude.ai web: lá, cole o conteúdo do `SKILL.md` como instrução de projeto e você perde os links de `references/` (ou cole só o bloco da ferramenta que você usa, de `tool-routing.md`).
@@ -390,7 +390,7 @@ Há dois jeitos de uma CLI usar a skill. O repositório cobre os dois.
 
 **2. Arquivo de instruções (manual).** Para uma CLI que lê um arquivo de regras, rode `python3 scripts/install.py snippet` e cole o bloco no arquivo de instruções dela: `GEMINI.md` (Gemini CLI), `AGENTS.md` (OpenCode e outras), regras do Cursor, `.clinerules`, `.windsurfrules`, `.github/copilot-instructions.md`. O bloco traz o caminho absoluto do `SKILL.md`, e diz que os links de `references/` são relativos ao repositório.
 
-**O que foi verificado.** Só o Claude Code usou a skill de ponta a ponta até aqui. Os testes de `tests/test_install.py` verificam que o link leva ao `SKILL.md`, que os links relativos resolvem por ele, que o instalador recusa substituir pasta real e não apaga nada que não criou, e que o bloco do `snippet` não depende de ferramenta do Claude Code. Nenhum teste sobe uma CLI de verdade: que cada CLI carregue a skill é coisa a confirmar na sua máquina, numa sessão nova.
+**O que foi verificado.** Além da experiência anterior com Claude Code, Codex CLI 0.177.4 reconheceu a skill como ativa via `skills/list`, em uma HOME temporária com o link criado pelo instalador. Isso verifica descoberta, não disparo automático ou qualidade. Os testes do instalador verificam o link, conflitos, remoção e a lista de downloads sem Git.
 
 ## Desinstalar
 

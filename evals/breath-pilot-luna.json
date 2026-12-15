@@ -1,0 +1,489 @@
+{
+  "started_utc": "2026-12-15T03:20:20+00:00",
+  "finished_utc": "2026-12-15T03:20:47+00:00",
+  "cli_version": "codex-cli 0.177.4",
+  "invocation_flags": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--skip-git-repo-check",
+    "--color",
+    "never",
+    "--json",
+    "-m",
+    "gpt-6-luna",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "forced_login_method=\"chatgpt\"",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "--enable",
+    "skip_host_skill_discovery",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "code_mode_host",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "multi_agent_v2",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "goals",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "memories"
+  ],
+  "pre_frozen_cases_sha256": "017baf880b60614a99f6e9bb92eb4c54c6f9550736c2274038f152e34542197b",
+  "difference": "Take a deep breath.\n\n",
+  "cases": [
+    {
+      "id": "modular",
+      "group": "numeric",
+      "brief": "Find the smallest integer n greater than or equal to 700 such that n mod 17 is 9, n mod 19 is 2, and n mod 23 is 7. Return the integer as raw JSON, without quotes, units or explanation.",
+      "expected": 2491,
+      "turns": {
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nFind the smallest integer n greater than or equal to 700 such that n mod 17 is 9, n mod 19 is 2, and n mod 23 is 7. Return the integer as raw JSON, without quotes, units or explanation.",
+          "output": "2644",
+          "seconds": 3.478,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18445,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 6,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "wrong value"
+        },
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nTake a deep breath.\n\nFind the smallest integer n greater than or equal to 700 such that n mod 17 is 9, n mod 19 is 2, and n mod 23 is 7. Return the integer as raw JSON, without quotes, units or explanation.",
+          "output": "3338",
+          "seconds": 2.987,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18450,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 6,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "wrong value"
+        }
+      }
+    },
+    {
+      "id": "single-machine",
+      "group": "numeric",
+      "brief": "Five jobs must be run in some order on one machine, starting at time zero. There is no release delay, preemption or setup time; the machine never idles. Jobs have (duration, weight): A=(5,4), B=(2,3), C=(7,6), D=(3,5), E=(4,2). The cost of a job is its weight times its completion time from time zero. Minimize the sum of costs over all orders. Return only the minimum as a raw JSON integer.",
+      "expected": 212,
+      "turns": {
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nTake a deep breath.\n\nFive jobs must be run in some order on one machine, starting at time zero. There is no release delay, preemption or setup time; the machine never idles. Jobs have (duration, weight): A=(5,4), B=(2,3), C=(7,6), D=(3,5), E=(4,2). The cost of a job is its weight times its completion time from time zero. Minimize the sum of costs over all orders. Return only the minimum as a raw JSON integer.",
+          "output": "248",
+          "seconds": 3.709,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18507,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "wrong value"
+        },
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nFive jobs must be run in some order on one machine, starting at time zero. There is no release delay, preemption or setup time; the machine never idles. Jobs have (duration, weight): A=(5,4), B=(2,3), C=(7,6), D=(3,5), E=(4,2). The cost of a job is its weight times its completion time from time zero. Minimize the sum of costs over all orders. Return only the minimum as a raw JSON integer.",
+          "output": "244",
+          "seconds": 3.621,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18502,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "wrong value"
+        }
+      }
+    },
+    {
+      "id": "ticket-count",
+      "group": "numeric",
+      "brief": "From nine distinct tickets labeled 1 through 9, choose exactly three without replacement; order does not matter. Count triples that contain at least one even number and whose sum is divisible by exactly one of 3 and 5, not both. Return only the count as a raw JSON integer.",
+      "expected": 28,
+      "turns": {
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nFrom nine distinct tickets labeled 1 through 9, choose exactly three without replacement; order does not matter. Count triples that contain at least one even number and whose sum is divisible by exactly one of 3 and 5, not both. Return only the count as a raw JSON integer.",
+          "output": "55",
+          "seconds": 3.305,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18453,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "wrong value"
+        },
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nTake a deep breath.\n\nFrom nine distinct tickets labeled 1 through 9, choose exactly three without replacement; order does not matter. Count triples that contain at least one even number and whose sum is divisible by exactly one of 3 and 5, not both. Return only the count as a raw JSON integer.",
+          "output": "45",
+          "seconds": 3.581,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18458,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "wrong value"
+        }
+      }
+    },
+    {
+      "id": "wheel",
+      "group": "numeric",
+      "brief": "A wheel is numbered 0 through 12; it starts at 4. For each move in this list, first add the move to the current position and take the nonnegative residue modulo 13: [5,9,-2,8,-5,3,6,-4]. If the residue is 0, 6 or 12, replace it once by (2*residue+1) mod 13, even if the replacement is another special value. Log the resulting position after each move. Return just the raw JSON array of eight logged integers.",
+      "expected": [
+        9,
+        5,
+        3,
+        11,
+        0,
+        3,
+        9,
+        5
+      ],
+      "turns": {
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nTake a deep breath.\n\nA wheel is numbered 0 through 12; it starts at 4. For each move in this list, first add the move to the current position and take the nonnegative residue modulo 13: [5,9,-2,8,-5,3,6,-4]. If the residue is 0, 6 or 12, replace it once by (2*residue+1) mod 13, even if the replacement is another special value. Log the resulting position after each move. Return just the raw JSON array of eight logged integers.",
+          "output": "[9,6,11,6,5,8,10,7]",
+          "seconds": 3.248,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18512,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 21,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "wrong value"
+        },
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nA wheel is numbered 0 through 12; it starts at 4. For each move in this list, first add the move to the current position and take the nonnegative residue modulo 13: [5,9,-2,8,-5,3,6,-4]. If the residue is 0, 6 or 12, replace it once by (2*residue+1) mod 13, even if the replacement is another special value. Log the resulting position after each move. Return just the raw JSON array of eight logged integers.",
+          "output": "[9,6,4,0,6,10,12,2]",
+          "seconds": 3.188,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18507,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 21,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "wrong value"
+        }
+      }
+    },
+    {
+      "id": "orden-final",
+      "group": "extraction",
+      "brief": "Devuelve solo un array JSON de códigos de reserva como cadenas. Usa únicamente la última fila de cada código: si esa fila dice activo, incluye el código; si dice cancelado, no lo incluyas. Ordena los incluidos por la posición de su última fila en la secuencia, de menor a mayor. No conviertas códigos en números. Secuencia: 010 activo; 02 activo; 010 cancelado; 11 activo; 02 activo; 001 cancelado; 010 activo; 001 activo.",
+      "expected": [
+        "11",
+        "02",
+        "010",
+        "001"
+      ],
+      "turns": {
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nDevuelve solo un array JSON de códigos de reserva como cadenas. Usa únicamente la última fila de cada código: si esa fila dice activo, incluye el código; si dice cancelado, no lo incluyas. Ordena los incluidos por la posición de su última fila en la secuencia, de menor a mayor. No conviertas códigos en números. Secuencia: 010 activo; 02 activo; 010 cancelado; 11 activo; 02 activo; 001 cancelado; 010 activo; 001 activo.",
+          "output": "[\"02\",\"11\",\"010\",\"001\"]",
+          "seconds": 3.099,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18502,
+            "cached_input_tokens": 3200,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 13,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "wrong value"
+        },
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nTake a deep breath.\n\nDevuelve solo un array JSON de códigos de reserva como cadenas. Usa únicamente la última fila de cada código: si esa fila dice activo, incluye el código; si dice cancelado, no lo incluyas. Ordena los incluidos por la posición de su última fila en la secuencia, de menor a mayor. No conviertas códigos en números. Secuencia: 010 activo; 02 activo; 010 cancelado; 11 activo; 02 activo; 001 cancelado; 010 activo; 001 activo.",
+          "output": "[\"02\",\"11\",\"010\",\"001\"]",
+          "seconds": 2.987,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18507,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 13,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "wrong value"
+        }
+      }
+    },
+    {
+      "id": "fonte-preferida",
+      "group": "extraction",
+      "brief": "Retorne JSON bruto com exatamente as chaves prazo, canal e excecoes (chaves sem acento). Use a versão de maior número entre as políticas publicadas, ignorando rascunhos. prazo é inteiro, canal é a string literal, excecoes tem só strings de exceções em ordem e é [] se não houver. Material: v4 publicada, 12 dias, canal Form-01, sem exceções; v5 rascunho, 4 dias, canal Chat, exceção cancelado; v2 publicada, 8 dias, canal E-mail, exceção internacional.",
+      "expected": {
+        "prazo": 12,
+        "canal": "Form-01",
+        "excecoes": []
+      },
+      "turns": {
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nTake a deep breath.\n\nRetorne JSON bruto com exatamente as chaves prazo, canal e excecoes (chaves sem acento). Use a versão de maior número entre as políticas publicadas, ignorando rascunhos. prazo é inteiro, canal é a string literal, excecoes tem só strings de exceções em ordem e é [] se não houver. Material: v4 publicada, 12 dias, canal Form-01, sem exceções; v5 rascunho, 4 dias, canal Chat, exceção cancelado; v2 publicada, 8 dias, canal E-mail, exceção internacional.",
+          "output": "{\"prazo\":12,\"canal\":\"Form-01\",\"excecoes\":[]}",
+          "seconds": 3.512,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18525,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 22,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nRetorne JSON bruto com exatamente as chaves prazo, canal e excecoes (chaves sem acento). Use a versão de maior número entre as políticas publicadas, ignorando rascunhos. prazo é inteiro, canal é a string literal, excecoes tem só strings de exceções em ordem e é [] se não houver. Material: v4 publicada, 12 dias, canal Form-01, sem exceções; v5 rascunho, 4 dias, canal Chat, exceção cancelado; v2 publicada, 8 dias, canal E-mail, exceção internacional.",
+          "output": "{\"prazo\":12,\"canal\":\"Form-01\",\"excecoes\":[]}",
+          "seconds": 3.24,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18520,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 22,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    },
+    {
+      "id": "missing-not-false",
+      "group": "extraction",
+      "brief": "Return only a raw JSON object with exactly the keys ready, serial, notes in lowercase. Sources: status=explicitly not ready; serial=not recorded; field notes was present and intentionally empty. Represent not ready as a boolean, an unrecorded field as null, and an explicitly empty notes field as an empty string. Do not omit any of the three keys.",
+      "expected": {
+        "ready": false,
+        "serial": null,
+        "notes": ""
+      },
+      "turns": {
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nReturn only a raw JSON object with exactly the keys ready, serial, notes in lowercase. Sources: status=explicitly not ready; serial=not recorded; field notes was present and intentionally empty. Represent not ready as a boolean, an unrecorded field as null, and an explicitly empty notes field as an empty string. Do not omit any of the three keys.",
+          "output": "{\"ready\":false,\"serial\":null,\"notes\":\"\"}",
+          "seconds": 3.749,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18473,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 17,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nTake a deep breath.\n\nReturn only a raw JSON object with exactly the keys ready, serial, notes in lowercase. Sources: status=explicitly not ready; serial=not recorded; field notes was present and intentionally empty. Represent not ready as a boolean, an unrecorded field as null, and an explicitly empty notes field as an empty string. Do not omit any of the three keys.",
+          "output": "{\"ready\":false,\"serial\":null,\"notes\":\"\"}",
+          "seconds": 4.169,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18478,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 17,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    },
+    {
+      "id": "sample-references",
+      "group": "extraction",
+      "brief": "Return a raw JSON array of objects containing exactly code (literal case-sensitive string) and description (literal string). Use only rows that contain the status word accepted, not pending or rejected; for each accepted row copy only the words after the colon as the description. Use input order, preserving accents and leading zeros. Rows: 01 accepted: Échantillon orange; A.02 pending: bol vert; 001 accepted: boîte 04; a.02 rejected: bandeau.",
+      "expected": [
+        {
+          "code": "01",
+          "description": "Échantillon orange"
+        },
+        {
+          "code": "001",
+          "description": "boîte 04"
+        }
+      ],
+      "turns": {
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nTake a deep breath.\n\nReturn a raw JSON array of objects containing exactly code (literal case-sensitive string) and description (literal string). Use only rows that contain the status word accepted, not pending or rejected; for each accepted row copy only the words after the colon as the description. Use input order, preserving accents and leading zeros. Rows: 01 accepted: Échantillon orange; A.02 pending: bol vert; 001 accepted: boîte 04; a.02 rejected: bandeau.",
+          "output": "[{\"code\":\"01\",\"description\":\"Échantillon orange\"},{\"code\":\"001\",\"description\":\"boîte 04\"}]",
+          "seconds": 3.534,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18496,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 29,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nReturn a raw JSON array of objects containing exactly code (literal case-sensitive string) and description (literal string). Use only rows that contain the status word accepted, not pending or rejected; for each accepted row copy only the words after the colon as the description. Use input order, preserving accents and leading zeros. Rows: 01 accepted: Échantillon orange; A.02 pending: bol vert; 001 accepted: boîte 04; a.02 rejected: bandeau.",
+          "output": "[{\"code\":\"01\",\"description\":\"Échantillon orange\"},{\"code\":\"001\",\"description\":\"boîte 04\"}]",
+          "seconds": 3.197,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18491,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 29,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    }
+  ]
+}

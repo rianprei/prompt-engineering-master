@@ -1,6 +1,6 @@
 ---
 name: prompt-techniques
-description: Use when a prompt engineering technique applies to the current task (name/apply it), or when the request wants a prompt written for a specific tool (Claude, GPT, Cursor, Midjourney, coding agent) to paste elsewhere — includes natural forms like "how do I ask Midjourney for X?" or "how do I get Cursor to do Y?". Also for image prompts for any image model (Midjourney, GPT Image, FLUX, Ideogram, Recraft, Firefly, Seedream, Stable Diffusion, ComfyUI, Nano Banana): generate, improve, adapt or compare.
+description: 'Use when a prompt engineering technique applies to the current task (name/apply it), or when the request wants a prompt written for a specific tool (Claude, GPT, Cursor, Midjourney, coding agent) to paste elsewhere — includes natural forms like "how do I ask Midjourney for X?" or "how do I get Cursor to do Y?". Also for image prompts for any image model (Midjourney, GPT Image, FLUX, Ideogram, Recraft, Firefly, Seedream, Stable Diffusion, ComfyUI, Nano Banana): generate, improve, adapt or compare.'
 ---
 
 ## Reference mode (passive)
@@ -8,7 +8,7 @@ Do not recite the list unless asked. Pick the technique that serves the task.
 
 **Priority (not every technique weighs the same)**:
 - **High impact, always consider**: Role, Context, Output Formatting, Few-shot, Grounding, Delimiters.
-- **Conditional**: CoT (only NON-reasoning models), ReAct/RAG/Function Calling (only with real tools), Reflexion/CoVe (factual/verifiable task).
+- **Conditional**: manual CoT (tested model and task), ReAct/RAG/Function Calling (only with real tools), Reflexion/CoVe (verify with sources, tests or other external feedback when possible).
 - **Experimental/legacy on 2025+ models**: ToT, GoT, simulated MoE, Self-Consistency, layered chaining — gain not proven on modern models, fabrication risk; only on explicit request.
 Base: inspired by The Prompt Report (arXiv:2406.06608); model-specific rules come from official vendor docs, dated in references/tool-routing.md — not own evaluation. When applying one,
 name it in 1 short line **in the visible reply** (e.g. "Technique: Chain-of-Verification"), not only
@@ -32,16 +32,15 @@ Do not explain prompt engineering theory unless asked. Do not show framework nam
 Prefer simple techniques (role, few-shot, grounding) over complex frameworks (Mixture-of-Experts,
 Tree/Graph-of-Thought, Self-Consistency, layered prompt chaining) — those have higher fabrication risk
 in a single prompt; only use if explicitly requested and the tool supports them.
-**Image prompts for another model.** Write the brief once (Template O: subject, environment, composition, medium, lighting, colour, text, constraints, references, edit), then adapt it to the named target with `scripts/image_prompt.py`, run from the skill folder (the one that holds this file). Each target's syntax, negative mechanism and native settings are in [references/image-targets.md](references/image-targets.md), with the status of each fact (VERIFIED, PARTIAL, UNKNOWN) and its source. Name the target from the request ("Midjourney", "gpt image", "flux 3", "Ideogram"); ask only when the name fits several targets ("flux", "stable diffusion"). For a comparison, render the same brief for each named target. Never invent a parameter: a target without verified syntax gets a portable prompt and a warning.
+**Image prompts for another model.** Write the brief once (Template O), then adapt it to the named target with `scripts/image_prompt.py` from the skill folder. If the script is absent in a docs-only install, adapt only the facts verified in [references/image-targets.md](references/image-targets.md). Ask only when the name fits several targets ("flux", "stable diffusion"). For a comparison, adapt the same brief for each named target. Never invent a parameter: a target without verified syntax gets a portable prompt and a warning.
 
-Never add CoT on reasoning-native models (GPT-6 family, DeepSeek V4 in thinking mode, Claude 5.x with thinking on) —
-they already think internally; CoT degrades output.
+On reasoning-native targets, start with a direct request and an explicit acceptance criterion, not manual CoT. Ask for checkable results, evidence or a brief rationale, not hidden reasoning. Try manual CoT only when an evaluation on the target model and task justifies it.
 
 **Fast path**: simple, unambiguous request (clear tool, clear task, no exotic format) →
 generate directly, no template, no checklist, no questions. The full ceremony below is only for
 complex/ambiguous requests. When unsure between the two paths, fast path.
 Fast-path mini-autocheck (3 items, mental, does not replace the full long-path self-check):
-no CoT if reasoning-native model; defined output format; no vague instruction like "do whatever is needed".
+no untested reasoning scaffold; defined output format; no vague instruction like "do whatever is needed".
 
 **Before writing** (full path), silently extract **from the user request** (extraction ≠ question): task,
 target tool, output format, constraint, input, context, audience, success criterion, example.
@@ -54,8 +53,8 @@ tool does not carry a "CO-STAR" label). The optimization sentence and passive mo
 different channels, not a contradiction.
 
 **Self-check before delivering**: review the generated prompt against the tool section in
-tool-routing.md. Detected violation (e.g. CoT on reasoning-native model, prose where the tool
-wants commas, no stop condition on an agent) → fix silently before showing.
+tool-routing.md. Preserve input facts and the requested output schema, including list item types.
+Fix untested reasoning scaffolds, wrong target syntax and missing agent stop conditions before showing.
 
 **Unknown/new tool**: if not in tool-routing.md and web search is available,
 search "prompt best practices <tool> <year>" before generating; then offer a ready block
@@ -78,7 +77,7 @@ adjust ONLY the dimension that failed, deliver a new version. Do not rewrite fro
 
 ## Image generation (studio, from the shell)
 
-Run these commands from the skill folder (the one that holds this file): `cd` there first. Use when the request is to generate, edit or refine an image with a model the studio offers (`python3 -m studio models` lists them: Gemini/Nano Banana, GPT Image, FLUX 3, Ideogram, Recraft, Seedream, Stability, Firefly, ComfyUI), not only to write its prompt. Always in this order:
+Use the full clone, not a docs-only install. Run commands from the skill folder. Use Studio to generate, edit or refine an image, not just to write its prompt. `python3 -m studio models` lists the available targets. Always in this order:
 1. `python3 -m studio plan ...` (or `--case ID`, or `--from RUN_ID --edit "what to change"`). It spends nothing. Show the user the model, ratio, size, nominal cost (or that no official price was verified: then say there is no estimate), prompt, reference hashes and warnings.
 2. Run `approve <brief_sha256> --confirm <first 8 characters>` only after the user has agreed in this conversation. Never pass `--confirm` without that answer.
 3. `run <brief_sha256> --approval <approval_id>`. One approval is one paid call. Never loop generation; for another attempt, plan again and ask again.

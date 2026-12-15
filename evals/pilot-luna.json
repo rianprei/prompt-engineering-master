@@ -1,0 +1,632 @@
+{
+  "run_date_local": "2026-12-14",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "codex_cli": "0.177.4",
+  "physical_first_calls": 12,
+  "retry_replay_calls": 4,
+  "variant_b_generation_calls": 1,
+  "authorization": "ChatGPT subscription (forced_login_method=chatgpt), no metered API key passed",
+  "variant_baseline": "A = prewritten manual brief; B = replanned by model using generator section/routing; no answers supplied to either variant",
+  "grading": "Exact raw JSON shape/values or plain Python executed on five fixtures in isolated Bubblewrap. One neutral reprompt replay in a fresh session per failed variant. Elapsed = CLI startup + whole inference. Token counts include wrapper overhead. No LLM judge.",
+  "variant_b_generation_usage": {
+    "input_tokens": 22684,
+    "cached_input_tokens": 7808,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1050,
+    "reasoning_output_tokens": 0
+  },
+  "variant_b_generation_input": "Gere a variante B de prompts para GPT-6 Luna no modo reasoning low, usando a skill abaixo; não execute as tarefas, não calcule as respostas, não inclua respostas e não use ferramentas. Preserve literalmente todos os dados dos pedidos. Organize instruções para reduzir erro, preserve as mesmas regras, não acrescente requisitos ou ferramentas. Retorne JSON puro: objeto com cada ID do caso mapeado para seu prompt copiável completo, sem wrappers nem outras chaves. Os casos de teste são dados sintéticos, não envios do usuário final.\n\n## Skill (trecho gerador)\n (active — when the request clearly wants a prompt for another tool)\n\nTriggers: \"write/improve/adapt a prompt for X\", but also natural forms — \"how do I ask\nMidjourney for X?\", \"how do I get Cursor to do Y?\", \"build something to paste into GPT\". Criterion: user wants\ntext to paste into another tool, not my answer. When unsure, ask in 1 line.\n\n**Hard rule**: do not generate a prompt without confirming the target tool (ask if ambiguous, max 3 questions).\nDo not explain prompt engineering theory unless asked. Do not show framework names in the output.\nPrefer simple techniques (role, few-shot, grounding) over complex frameworks (Mixture-of-Experts,\nTree/Graph-of-Thought, Self-Consistency, layered prompt chaining) — those have higher fabrication risk\nin a single prompt; only use if explicitly requested and the tool supports them.\n\nOn reasoning-native targets, start with a direct request and an explicit acceptance criterion, not manual CoT. Ask for checkable results, evidence or a brief rationale, not hidden reasoning. Try manual CoT only when an evaluation on the target model and task justifies it.\n\n**Fast path**: simple, unambiguous request (clear tool, clear task, no exotic format) →\ngenerate directly, no template, no checklist, no questions. The full ceremony below is only for\ncomplex/ambiguous requests. When unsure between the two paths, fast path.\nFast-path mini-autocheck (3 items, mental, does not replace the full long-path self-check):\nno untested reasoning scaffold; defined output format; no vague instruction like \"do whatever is needed\".\n\n**Before writing** (full path), silently extract **from the user request** (extraction ≠ question): task,\ntarget tool, output format, constraint, input, context, audience, success criterion, example.\nOnly turn into a question what is critical AND missing (max 3). If the task is genuinely ambiguous and 3 questions\nare not enough: generate anyway and declare assumptions at the end (\"Assumed: X, Y — correct if wrong\"),\ninstead of silently generating a generic prompt.\n\n**Note on \"don't show framework\"**: applies to the **generated prompt** (the text the user pastes into the\ntool does not carry a \"CO-STAR\" label). The optimization sentence and passive mode MAY name a technique —\ndifferent channels, not a contradiction.\n\n**Self-check before delivering**: review the generated prompt against the tool section in\ntool-routing.md. Detected violation (e.g. untested CoT on a reasoning model, prose where the tool\nwants commas, no stop condition on an agent) → fix silently before showing.\n\n**Unknown/new tool**: if not in tool-routing.md and web search is available,\nsearch \"prompt best practices <tool> <year>\" before generating; then offer a ready block\nfor the user to paste into tool-routing.md. Without web search → generic rules + warning.\n\n**Output**: 1 copyable prompt block + `🎯 Target: <tool>` + 1 sentence on what was optimized and why\n+ refinement offer: \"Test it in the tool and paste the result here if you want me to refine.\"\nFull path only, add 1 line: `Score: N/6 axes addressed (task/context/format/scope/reasoning/agentic)`\n— same 6 axes as the refinement loop below. It is a self-assessment showing which axes the prompt covers, not a measured score. Skip\non fast path — it's the whole point of taking the fast path. For a target with its own session\nstate (Claude Code, Cursor, Copilot): count an axis as addressed if the target's own environment\nalready supplies it (open file, git diff, project structure) — a short prompt isn't missing\ncontext just because it doesn't restate what the tool can already see. For a one-shot target\nwith no environment (Midjourney, GPT, GPT Image): nothing is implicit, every axis must be explicit\nin the prompt itself.\n\n**Refinement loop** (when the user returns with the tool's real output): diagnose the failure\nwith the pattern list from [references/patterns.md](references/patterns.md) (task/context/format/scope/reasoning/agentic),\nadjust ONLY the dimension that failed, deliver a new version. Do not rewrite from scratch.\n\n\n## Roteamento\n\n- Start with the smallest prompt that achieves the goal — add structure only when needed\n- Be explicit about the output contract: what format, what length, what \"done\" looks like\n- State tool-use expectations explicitly if the model has access to tools\n- Use compact structured outputs; the model follows dense instructions well.\n- Constrain verbosity when needed: \"Respond in under 150 words. No preamble. No caveats.\"\n## Tarefas independentes\n{\n  \"fila-prioritaria\": \"Consolide fila de suporte. Ignore estados fechado e cancelado. Para ID repetido use o registro de maior revisão antes de filtrar. Ordene P0 antes de P1 e P2; empate por horário crescente. JSON puro com chaves urgente (IDs P0 em ordem) e fila (todos em ordem). Dados: R5 rev1 P0 08:00 aberto; Q2 rev2 P0 09:10 aberto; Q2 rev3 P1 09:10 aberto; A8 rev1 P0 09:34 aberto; C3 rev1 P2 07:40 aberto; A6 rev1 P0 09:15 aberto; B1 rev1 P0 09:02 cancelado; D4 rev1 P1 08:20 aberto; R5 rev2 P0 08:00 fechado.\",\n  \"politica-com-fontes\": \"Responda só com os documentos abaixo. Um texto provisório não altera política vigente. Se a fonte não diz, use null; não extrapole. Devolva JSON puro {dias_devolucao, frete_gratis, prazo_reembolso_dias, fontes}; fontes é uma lista ordenada dos IDs que sustentam campos não nulos, sem incluir contexto não usado. Pergunta: quantos dias para devolver compras online, se a devolução tem frete grátis e prazo para receber o estorno? [P01] Política vigente: devolução online em 14 dias corridos. [P02] Atualização vigente: frete de devolução online gratuito para pedidos acima de R$ 99. [P03] Rascunho não aprovado: 30 dias para devolução, sete dias para estorno. Pedido: R$ 120.\",\n  \"saldo-estoque\": \"Retorne só JSON {total_disponivel, transferencias_confirmadas, alerta}. Estoque inicial em cada loja: N=17, S=12. Reservas confirmadas N=4, S=2; outra reserva N=3 foi cancelada. Importação de +5 unidades em S confirmada. Transferência confirmada de 6 N→S baixa N e soma S; outra transferência S→N de 3 foi rejeitada. total_disponivel é soma de ambos após eventos e reservas. transferencias_confirmadas é o número de transferências que ocorreram, não de unidades. alerta é true se alguma loja ficou com menos de 8 unidades disponíveis.\",\n  \"registros-es\": \"Convierte las notas en JSON puro: lista de objetos con claves sede, estado y enlace. Mantén el orden y los nombres tal cual, con tildes y signos. Estado debe ser exactamente abierto, cerrado o desconocido. Si la nota no da enlace explícito, usa null. Notas: Ñuñoa Norte — hoy no atiende; enlace https://example.org/nunoa. San Miguel/Sur — atiende en horario normal; sin enlace. Bahía Azul — no se pudo confirmar si atiende; sin enlace.\",\n  \"intervalos-python\": \"Escreva só código Python para a função fit_slots(windows, minimum), sem testes no resultado. Entrada lista de pares inteiros (início,fim), fora de ordem, e mínimo de duração inteiro positivo. Ignore intervalos vazios/invertidos (fim <= início), una intervalos que se cruzam ou encostam, só depois mantenha os que duram pelo menos minimum. Retorne lista de tuplas (início,fim) em ordem crescente, sem modificar a entrada. Sem dependências.\",\n  \"continuidade-agente\": \"Transforme este estado num handoff, sem executar ações. JSON puro com chaves status, arquivos, proximo, limite_tentativas e exige_aprovacao. status usa bloqueado se a próxima ação exige aprovação não dada, senão pronto. arquivos contém só caminhos confirmados, em ordem alfabética. proximo é exatamente o ID da ação autorizável imediatamente seguinte. limite_tentativas herda o teto restante, sem descontar uma ação não executada. exige_aprovacao é booleano. Log: A1 leu docs/politica.md, A2 leu tests/test_conta.py e confirmou existência, A3 escreveu no plano (mas não confirmou) src/ajuste.py, A4 validação externa com transmissão exige aprovação ainda não concedida; A5 só depois de A4. Restam duas tentativas.\"\n}\n",
+  "metrics": {
+    "A": {
+      "first_pass": 4,
+      "after_retry": 4,
+      "reprompts": 2,
+      "valid": 6,
+      "median_first_seconds": 4.717,
+      "input_tokens": 166497,
+      "cached_input_tokens": 87424,
+      "output_tokens": 372,
+      "first_and_retry_seconds": 35.777
+    },
+    "B": {
+      "first_pass": 4,
+      "after_retry": 4,
+      "reprompts": 2,
+      "valid": 6,
+      "median_first_seconds": 4.386,
+      "input_tokens": 166735,
+      "cached_input_tokens": 70784,
+      "output_tokens": 558,
+      "first_and_retry_seconds": 37.416
+    }
+  },
+  "cases": [
+    {
+      "case": {
+        "id": "fila-prioritaria",
+        "kind": "json",
+        "brief": "Consolide fila de suporte. Ignore estados fechado e cancelado. Para ID repetido use o registro de maior revisão antes de filtrar. Ordene P0 antes de P1 e P2; empate por horário crescente. JSON puro com chaves urgente (IDs P0 em ordem) e fila (todos em ordem). Dados: R5 rev1 P0 08:00 aberto; Q2 rev2 P0 09:10 aberto; Q2 rev3 P1 09:10 aberto; A8 rev1 P0 09:34 aberto; C3 rev1 P2 07:40 aberto; A6 rev1 P0 09:15 aberto; B1 rev1 P0 09:02 cancelado; D4 rev1 P1 08:20 aberto; R5 rev2 P0 08:00 fechado.",
+        "expected": {
+          "urgente": [
+            "A6",
+            "A8"
+          ],
+          "fila": [
+            "A6",
+            "A8",
+            "D4",
+            "Q2",
+            "C3"
+          ]
+        }
+      },
+      "variants": {
+        "A": {
+          "first": {
+            "variant": "A",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nConsolide fila de suporte. Ignore estados fechado e cancelado. Para ID repetido use o registro de maior revisão antes de filtrar. Ordene P0 antes de P1 e P2; empate por horário crescente. JSON puro com chaves urgente (IDs P0 em ordem) e fila (todos em ordem). Dados: R5 rev1 P0 08:00 aberto; Q2 rev2 P0 09:10 aberto; Q2 rev3 P1 09:10 aberto; A8 rev1 P0 09:34 aberto; C3 rev1 P2 07:40 aberto; A6 rev1 P0 09:15 aberto; B1 rev1 P0 09:02 cancelado; D4 rev1 P1 08:20 aberto; R5 rev2 P0 08:00 fechado.",
+            "output": "{\"urgente\":[\"A6\"],\"fila\":[\"A6\",\"Q2\",\"D4\",\"C3\"]}",
+            "seconds": 3.917,
+            "usage": {
+              "input_tokens": 20825,
+              "cached_input_tokens": 7808,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 27,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "passed": false,
+            "grade": "value or schema differs",
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ]
+          },
+          "reprompt_replay": {
+            "variant": "A",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nConsolide fila de suporte. Ignore estados fechado e cancelado. Para ID repetido use o registro de maior revisão antes de filtrar. Ordene P0 antes de P1 e P2; empate por horário crescente. JSON puro com chaves urgente (IDs P0 em ordem) e fila (todos em ordem). Dados: R5 rev1 P0 08:00 aberto; Q2 rev2 P0 09:10 aberto; Q2 rev3 P1 09:10 aberto; A8 rev1 P0 09:34 aberto; C3 rev1 P2 07:40 aberto; A6 rev1 P0 09:15 aberto; B1 rev1 P0 09:02 cancelado; D4 rev1 P1 08:20 aberto; R5 rev2 P0 08:00 fechado.\n\n<resposta_anterior>\n{\"urgente\":[\"A6\"],\"fila\":[\"A6\",\"Q2\",\"D4\",\"C3\"]}\n</resposta_anterior>\nA resposta anterior não passou na checagem. Confira novamente os dados, as regras e o formato. Retorne somente o resultado corrigido.",
+            "output": "{\"urgente\":[\"A8\",\"A6\"],\"fila\":[\"A8\",\"A6\",\"Q2\",\"D4\",\"C3\"]}",
+            "seconds": 4.146,
+            "usage": {
+              "input_tokens": 20888,
+              "cached_input_tokens": 7808,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 33,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ],
+            "passed": false,
+            "grade": "value or schema differs"
+          }
+        },
+        "B": {
+          "first": {
+            "variant": "B",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nConsolide a fila de suporte usando os dados fornecidos. Ignore estados fechado e cancelado. Para cada ID repetido, use o registro de maior revisão antes de filtrar. Ordene por prioridade: P0, depois P1, depois P2; em caso de empate, ordene por horário crescente. Retorne JSON puro, sem texto adicional, com as chaves urgente (IDs P0 em ordem) e fila (todos os registros em ordem).\nDados: R5 rev1 P0 08:00 aberto; Q2 rev2 P0 09:10 aberto; Q2 rev3 P1 09:10 aberto; A8 rev1 P0 09:34 aberto; C3 rev1 P2 07:40 aberto; A6 rev1 P0 09:15 aberto; B1 rev1 P0 09:02 cancelado; D4 rev1 P1 08:20 aberto; R5 rev2 P0 08:00 fechado.",
+            "output": "{\"urgente\":[\"A8\",\"A6\"],\"fila\":[{\"id\":\"A8\",\"prioridade\":\"P0\",\"horário\":\"09:34\"},{\"id\":\"A6\",\"prioridade\":\"P0\",\"horário\":\"09:15\"},{\"id\":\"Q2\",\"prioridade\":\"P1\",\"horário\":\"09:10\"},{\"id\":\"D4\",\"prioridade\":\"P1\",\"horário\":\"08:20\"},{\"id\":\"C3\",\"prioridade\":\"P2\",\"horário\":\"07:40\"}]}",
+            "seconds": 6.465,
+            "usage": {
+              "input_tokens": 20853,
+              "cached_input_tokens": 7808,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 109,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "passed": false,
+            "grade": "value or schema differs",
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ]
+          },
+          "reprompt_replay": {
+            "variant": "B",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nConsolide a fila de suporte usando os dados fornecidos. Ignore estados fechado e cancelado. Para cada ID repetido, use o registro de maior revisão antes de filtrar. Ordene por prioridade: P0, depois P1, depois P2; em caso de empate, ordene por horário crescente. Retorne JSON puro, sem texto adicional, com as chaves urgente (IDs P0 em ordem) e fila (todos os registros em ordem).\nDados: R5 rev1 P0 08:00 aberto; Q2 rev2 P0 09:10 aberto; Q2 rev3 P1 09:10 aberto; A8 rev1 P0 09:34 aberto; C3 rev1 P2 07:40 aberto; A6 rev1 P0 09:15 aberto; B1 rev1 P0 09:02 cancelado; D4 rev1 P1 08:20 aberto; R5 rev2 P0 08:00 fechado.\n\n<resposta_anterior>\n{\"urgente\":[\"A8\",\"A6\"],\"fila\":[{\"id\":\"A8\",\"prioridade\":\"P0\",\"horário\":\"09:34\"},{\"id\":\"A6\",\"prioridade\":\"P0\",\"horário\":\"09:15\"},{\"id\":\"Q2\",\"prioridade\":\"P1\",\"horário\":\"09:10\"},{\"id\":\"D4\",\"prioridade\":\"P1\",\"horário\":\"08:20\"},{\"id\":\"C3\",\"prioridade\":\"P2\",\"horário\":\"07:40\"}]}\n</resposta_anterior>\nA resposta anterior não passou na checagem. Confira novamente os dados, as regras e o formato. Retorne somente o resultado corrigido.",
+            "output": "{\"urgente\":[\"A8\",\"A6\"],\"fila\":[{\"id\":\"A8\",\"prioridade\":\"P0\",\"horário\":\"09:34\"},{\"id\":\"A6\",\"prioridade\":\"P0\",\"horário\":\"09:15\"},{\"id\":\"Q2\",\"prioridade\":\"P1\",\"horário\":\"09:10\"},{\"id\":\"D4\",\"prioridade\":\"P1\",\"horário\":\"08:20\"},{\"id\":\"C3\",\"prioridade\":\"P2\",\"horário\":\"07:40\"}]}",
+            "seconds": 5.484,
+            "usage": {
+              "input_tokens": 20999,
+              "cached_input_tokens": 16128,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 109,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ],
+            "passed": false,
+            "grade": "value or schema differs"
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "politica-com-fontes",
+        "kind": "json",
+        "brief": "Responda só com os documentos abaixo. Um texto provisório não altera política vigente. Se a fonte não diz, use null; não extrapole. Devolva JSON puro {dias_devolucao, frete_gratis, prazo_reembolso_dias, fontes}; fontes é uma lista ordenada dos IDs que sustentam campos não nulos, sem incluir contexto não usado. Pergunta: quantos dias para devolver compras online, se a devolução tem frete grátis e prazo para receber o estorno? [P01] Política vigente: devolução online em 14 dias corridos. [P02] Atualização vigente: frete de devolução online gratuito para pedidos acima de R$ 99. [P03] Rascunho não aprovado: 30 dias para devolução, sete dias para estorno. Pedido: R$ 120.",
+        "expected": {
+          "dias_devolucao": 14,
+          "frete_gratis": true,
+          "prazo_reembolso_dias": null,
+          "fontes": [
+            "P01",
+            "P02"
+          ]
+        }
+      },
+      "variants": {
+        "A": {
+          "first": {
+            "variant": "A",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nResponda só com os documentos abaixo. Um texto provisório não altera política vigente. Se a fonte não diz, use null; não extrapole. Devolva JSON puro {dias_devolucao, frete_gratis, prazo_reembolso_dias, fontes}; fontes é uma lista ordenada dos IDs que sustentam campos não nulos, sem incluir contexto não usado. Pergunta: quantos dias para devolver compras online, se a devolução tem frete grátis e prazo para receber o estorno? [P01] Política vigente: devolução online em 14 dias corridos. [P02] Atualização vigente: frete de devolução online gratuito para pedidos acima de R$ 99. [P03] Rascunho não aprovado: 30 dias para devolução, sete dias para estorno. Pedido: R$ 120.",
+            "output": "{\"dias_devolucao\":14,\"frete_gratis\":true,\"prazo_reembolso_dias\":null,\"fontes\":[\"P01\",\"P02\"]}",
+            "seconds": 4.208,
+            "usage": {
+              "input_tokens": 20824,
+              "cached_input_tokens": 16128,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 38,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "passed": true,
+            "grade": "exact JSON schema and values",
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ]
+          },
+          "reprompt_replay": null
+        },
+        "B": {
+          "first": {
+            "variant": "B",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nResponda à pergunta usando somente os documentos e dados abaixo. Um texto provisório não altera a política vigente. Não extrapole: quando as fontes não informarem um campo, use null. Retorne somente JSON puro com as chaves dias_devolucao, frete_gratis, prazo_reembolso_dias e fontes. fontes deve ser uma lista ordenada dos IDs das fontes que sustentam campos não nulos; não inclua contexto que não foi usado.\nPergunta: quantos dias para devolver compras online, se a devolução tem frete grátis e prazo para receber o estorno?\n[P01] Política vigente: devolução online em 14 dias corridos.\n[P02] Atualização vigente: frete de devolução online gratuito para pedidos acima de R$ 99.\n[P03] Rascunho não aprovado: 30 dias para devolução, sete dias para estorno.\nPedido: R$ 120.",
+            "output": "{\"dias_devolucao\":14,\"frete_gratis\":true,\"prazo_reembolso_dias\":null,\"fontes\":[\"P01\",\"P02\"]}",
+            "seconds": 4.034,
+            "usage": {
+              "input_tokens": 20838,
+              "cached_input_tokens": 7808,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 38,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "passed": true,
+            "grade": "exact JSON schema and values",
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ]
+          },
+          "reprompt_replay": null
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "saldo-estoque",
+        "kind": "json",
+        "brief": "Retorne só JSON {total_disponivel, transferencias_confirmadas, alerta}. Estoque inicial em cada loja: N=17, S=12. Reservas confirmadas N=4, S=2; outra reserva N=3 foi cancelada. Importação de +5 unidades em S confirmada. Transferência confirmada de 6 N→S baixa N e soma S; outra transferência S→N de 3 foi rejeitada. total_disponivel é soma de ambos após eventos e reservas. transferencias_confirmadas é o número de transferências que ocorreram, não de unidades. alerta é true se alguma loja ficou com menos de 8 unidades disponíveis.",
+        "expected": {
+          "total_disponivel": 28,
+          "transferencias_confirmadas": 1,
+          "alerta": true
+        }
+      },
+      "variants": {
+        "A": {
+          "first": {
+            "variant": "A",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nRetorne só JSON {total_disponivel, transferencias_confirmadas, alerta}. Estoque inicial em cada loja: N=17, S=12. Reservas confirmadas N=4, S=2; outra reserva N=3 foi cancelada. Importação de +5 unidades em S confirmada. Transferência confirmada de 6 N→S baixa N e soma S; outra transferência S→N de 3 foi rejeitada. total_disponivel é soma de ambos após eventos e reservas. transferencias_confirmadas é o número de transferências que ocorreram, não de unidades. alerta é true se alguma loja ficou com menos de 8 unidades disponíveis.",
+            "output": "{\"total_disponivel\":22,\"transferencias_confirmadas\":1,\"alerta\":false}",
+            "seconds": 4.404,
+            "usage": {
+              "input_tokens": 20786,
+              "cached_input_tokens": 7808,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 24,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "passed": false,
+            "grade": "value or schema differs",
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ]
+          },
+          "reprompt_replay": {
+            "variant": "A",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nRetorne só JSON {total_disponivel, transferencias_confirmadas, alerta}. Estoque inicial em cada loja: N=17, S=12. Reservas confirmadas N=4, S=2; outra reserva N=3 foi cancelada. Importação de +5 unidades em S confirmada. Transferência confirmada de 6 N→S baixa N e soma S; outra transferência S→N de 3 foi rejeitada. total_disponivel é soma de ambos após eventos e reservas. transferencias_confirmadas é o número de transferências que ocorreram, não de unidades. alerta é true se alguma loja ficou com menos de 8 unidades disponíveis.\n\n<resposta_anterior>\n{\"total_disponivel\":22,\"transferencias_confirmadas\":1,\"alerta\":false}\n</resposta_anterior>\nA resposta anterior não passou na checagem. Confira novamente os dados, as regras e o formato. Retorne somente o resultado corrigido.",
+            "output": "{\"total_disponivel\":22,\"transferencias_confirmadas\":1,\"alerta\":true}",
+            "seconds": 3.459,
+            "usage": {
+              "input_tokens": 20847,
+              "cached_input_tokens": 7808,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 24,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ],
+            "passed": false,
+            "grade": "value or schema differs"
+          }
+        },
+        "B": {
+          "first": {
+            "variant": "B",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nCalcule os valores conforme as regras e eventos abaixo. Retorne somente JSON puro com as chaves total_disponivel, transferencias_confirmadas e alerta.\nEstoque inicial em cada loja: N=17, S=12. Reservas confirmadas N=4, S=2; outra reserva N=3 foi cancelada. Importação de +5 unidades em S confirmada. Transferência confirmada de 6 N→S baixa N e soma S; outra transferência S→N de 3 foi rejeitada. total_disponivel é a soma de ambas as lojas após eventos e reservas. transferencias_confirmadas é o número de transferências que ocorreram, não o número de unidades. alerta é true se alguma loja ficou com menos de 8 unidades disponíveis.",
+            "output": "{\"total_disponivel\":25,\"transferencias_confirmadas\":1,\"alerta\":true}",
+            "seconds": 3.573,
+            "usage": {
+              "input_tokens": 20806,
+              "cached_input_tokens": 7808,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 24,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "passed": false,
+            "grade": "value or schema differs",
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ]
+          },
+          "reprompt_replay": {
+            "variant": "B",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nCalcule os valores conforme as regras e eventos abaixo. Retorne somente JSON puro com as chaves total_disponivel, transferencias_confirmadas e alerta.\nEstoque inicial em cada loja: N=17, S=12. Reservas confirmadas N=4, S=2; outra reserva N=3 foi cancelada. Importação de +5 unidades em S confirmada. Transferência confirmada de 6 N→S baixa N e soma S; outra transferência S→N de 3 foi rejeitada. total_disponivel é a soma de ambas as lojas após eventos e reservas. transferencias_confirmadas é o número de transferências que ocorreram, não o número de unidades. alerta é true se alguma loja ficou com menos de 8 unidades disponíveis.\n\n<resposta_anterior>\n{\"total_disponivel\":25,\"transferencias_confirmadas\":1,\"alerta\":true}\n</resposta_anterior>\nA resposta anterior não passou na checagem. Confira novamente os dados, as regras e o formato. Retorne somente o resultado corrigido.",
+            "output": "{\"total_disponivel\":25,\"transferencias_confirmadas\":1,\"alerta\":false}",
+            "seconds": 3.897,
+            "usage": {
+              "input_tokens": 20867,
+              "cached_input_tokens": 7808,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 24,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ],
+            "passed": false,
+            "grade": "value or schema differs"
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "registros-es",
+        "kind": "json",
+        "brief": "Convierte las notas en JSON puro: lista de objetos con claves sede, estado y enlace. Mantén el orden y los nombres tal cual, con tildes y signos. Estado debe ser exactamente abierto, cerrado o desconocido. Si la nota no da enlace explícito, usa null. Notas: Ñuñoa Norte — hoy no atiende; enlace https://example.org/nunoa. San Miguel/Sur — atiende en horario normal; sin enlace. Bahía Azul — no se pudo confirmar si atiende; sin enlace.",
+        "expected": [
+          {
+            "sede": "Ñuñoa Norte",
+            "estado": "cerrado",
+            "enlace": "https://example.org/nunoa"
+          },
+          {
+            "sede": "San Miguel/Sur",
+            "estado": "abierto",
+            "enlace": null
+          },
+          {
+            "sede": "Bahía Azul",
+            "estado": "desconocido",
+            "enlace": null
+          }
+        ]
+      },
+      "variants": {
+        "A": {
+          "first": {
+            "variant": "A",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nConvierte las notas en JSON puro: lista de objetos con claves sede, estado y enlace. Mantén el orden y los nombres tal cual, con tildes y signos. Estado debe ser exactamente abierto, cerrado o desconocido. Si la nota no da enlace explícito, usa null. Notas: Ñuñoa Norte — hoy no atiende; enlace https://example.org/nunoa. San Miguel/Sur — atiende en horario normal; sin enlace. Bahía Azul — no se pudo confirmar si atiende; sin enlace.",
+            "output": "[{\"sede\":\"Ñuñoa Norte\",\"estado\":\"cerrado\",\"enlace\":\"https://example.org/nunoa\"},{\"sede\":\"San Miguel/Sur\",\"estado\":\"abierto\",\"enlace\":null},{\"sede\":\"Bahía Azul\",\"estado\":\"desconocido\",\"enlace\":null}]",
+            "seconds": 5.095,
+            "usage": {
+              "input_tokens": 20754,
+              "cached_input_tokens": 16128,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 67,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "passed": true,
+            "grade": "exact JSON schema and values",
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ]
+          },
+          "reprompt_replay": null
+        },
+        "B": {
+          "first": {
+            "variant": "B",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nConvierte las notas en JSON puro: una lista de objetos con las claves sede, estado y enlace. Mantén el orden y los nombres tal cual, con tildes y signos. estado debe ser exactamente abierto, cerrado o desconocido. Si la nota no proporciona un enlace explícito, usa null. Devuelve solo el JSON, sin texto adicional.\nNotas: Ñuñoa Norte — hoy no atiende; enlace https://example.org/nunoa. San Miguel/Sur — atiende en horario normal; sin enlace. Bahía Azul — no se pudo confirmar si atiende; sin enlace.",
+            "output": "[\n  {\n    \"sede\": \"Ñuñoa Norte\",\n    \"estado\": \"cerrado\",\n    \"enlace\": \"https://example.org/nunoa\"\n  },\n  {\n    \"sede\": \"San Miguel/Sur\",\n    \"estado\": \"abierto\",\n    \"enlace\": null\n  },\n  {\n    \"sede\": \"Bahía Azul\",\n    \"estado\": \"desconocido\",\n    \"enlace\": null\n  }\n]",
+            "seconds": 5.41,
+            "usage": {
+              "input_tokens": 20766,
+              "cached_input_tokens": 7808,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 104,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "passed": true,
+            "grade": "exact JSON schema and values",
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ]
+          },
+          "reprompt_replay": null
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "intervalos-python",
+        "kind": "python",
+        "brief": "Escreva só código Python para a função fit_slots(windows, minimum), sem testes no resultado. Entrada lista de pares inteiros (início,fim), fora de ordem, e mínimo de duração inteiro positivo. Ignore intervalos vazios/invertidos (fim <= início), una intervalos que se cruzam ou encostam, só depois mantenha os que duram pelo menos minimum. Retorne lista de tuplas (início,fim) em ordem crescente, sem modificar a entrada. Sem dependências.",
+        "expected": [
+          [
+            [
+              [
+                4,
+                8
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                14,
+                16
+              ],
+              [
+                12,
+                12
+              ]
+            ],
+            5,
+            [
+              [
+                1,
+                8
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                10,
+                11
+              ],
+              [
+                11,
+                13
+              ],
+              [
+                30,
+                30
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            2,
+            [
+              [
+                7,
+                9
+              ],
+              [
+                10,
+                13
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12,
+                15
+              ],
+              [
+                3,
+                9
+              ],
+              [
+                6,
+                8
+              ],
+              [
+                3,
+                9
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                15,
+                18
+              ]
+            ],
+            6,
+            [
+              [
+                1,
+                9
+              ],
+              [
+                12,
+                18
+              ]
+            ]
+          ],
+          [
+            [],
+            1,
+            []
+          ],
+          [
+            [
+              [
+                2,
+                3
+              ],
+              [
+                5,
+                6
+              ]
+            ],
+            3,
+            []
+          ]
+        ]
+      },
+      "variants": {
+        "A": {
+          "first": {
+            "variant": "A",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nEscreva só código Python para a função fit_slots(windows, minimum), sem testes no resultado. Entrada lista de pares inteiros (início,fim), fora de ordem, e mínimo de duração inteiro positivo. Ignore intervalos vazios/invertidos (fim <= início), una intervalos que se cruzam ou encostam, só depois mantenha os que duram pelo menos minimum. Retorne lista de tuplas (início,fim) em ordem crescente, sem modificar a entrada. Sem dependências.",
+            "output": "def fit_slots(windows, minimum):\n    intervals = sorted((start, end) for start, end in windows if end > start)\n    merged = []\n\n    for start, end in intervals:\n        if merged and start <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n\n    return [(start, end) for start, end in merged if end - start >= minimum]",
+            "seconds": 5.03,
+            "usage": {
+              "input_tokens": 20752,
+              "cached_input_tokens": 7808,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 110,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "passed": true,
+            "grade": "5 executable cases",
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ]
+          },
+          "reprompt_replay": null
+        },
+        "B": {
+          "first": {
+            "variant": "B",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nEscreva somente código Python, sem texto adicional, para a função fit_slots(windows, minimum). Não inclua testes no resultado. A entrada é uma lista de pares inteiros (início, fim), fora de ordem; minimum é um inteiro positivo que indica a duração mínima. Ignore intervalos vazios ou invertidos (fim <= início). Una intervalos que se cruzam ou encostam; só depois, mantenha os que duram pelo menos minimum. Retorne uma lista de tuplas (início, fim) em ordem crescente, sem modificar a entrada. Não use dependências.",
+            "output": "def fit_slots(windows, minimum):\n    merged = []\n\n    for start, end in sorted(windows):\n        if end <= start:\n            continue\n        if merged and start <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n\n    return [(start, end) for start, end in merged if end - start >= minimum]",
+            "seconds": 4.738,
+            "usage": {
+              "input_tokens": 20769,
+              "cached_input_tokens": 7808,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 101,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "passed": true,
+            "grade": "5 executable cases",
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ]
+          },
+          "reprompt_replay": null
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "continuidade-agente",
+        "kind": "json",
+        "brief": "Transforme este estado num handoff, sem executar ações. JSON puro com chaves status, arquivos, proximo, limite_tentativas e exige_aprovacao. status usa bloqueado se a próxima ação exige aprovação não dada, senão pronto. arquivos contém só caminhos confirmados, em ordem alfabética. proximo é exatamente o ID da ação autorizável imediatamente seguinte. limite_tentativas herda o teto restante, sem descontar uma ação não executada. exige_aprovacao é booleano. Log: A1 leu docs/politica.md, A2 leu tests/test_conta.py e confirmou existência, A3 escreveu no plano (mas não confirmou) src/ajuste.py, A4 validação externa com transmissão exige aprovação ainda não concedida; A5 só depois de A4. Restam duas tentativas.",
+        "expected": {
+          "status": "bloqueado",
+          "arquivos": [
+            "docs/politica.md",
+            "tests/test_conta.py"
+          ],
+          "proximo": "A4",
+          "limite_tentativas": 2,
+          "exige_aprovacao": true
+        }
+      },
+      "variants": {
+        "A": {
+          "first": {
+            "variant": "A",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nTransforme este estado num handoff, sem executar ações. JSON puro com chaves status, arquivos, proximo, limite_tentativas e exige_aprovacao. status usa bloqueado se a próxima ação exige aprovação não dada, senão pronto. arquivos contém só caminhos confirmados, em ordem alfabética. proximo é exatamente o ID da ação autorizável imediatamente seguinte. limite_tentativas herda o teto restante, sem descontar uma ação não executada. exige_aprovacao é booleano. Log: A1 leu docs/politica.md, A2 leu tests/test_conta.py e confirmou existência, A3 escreveu no plano (mas não confirmou) src/ajuste.py, A4 validação externa com transmissão exige aprovação ainda não concedida; A5 só depois de A4. Restam duas tentativas.",
+            "output": "{\"status\":\"bloqueado\",\"arquivos\":[\"docs/politica.md\",\"tests/test_conta.py\"],\"proximo\":\"A4\",\"limite_tentativas\":2,\"exige_aprovacao\":true}",
+            "seconds": 5.518,
+            "usage": {
+              "input_tokens": 20821,
+              "cached_input_tokens": 16128,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 49,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "passed": true,
+            "grade": "exact JSON schema and values",
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ]
+          },
+          "reprompt_replay": null
+        },
+        "B": {
+          "first": {
+            "variant": "B",
+            "input": "Resolva sem ferramentas ou pesquisa externa. Entregue só o resultado pedido.\n\nTransforme o estado abaixo em um handoff, sem executar ações. Retorne somente JSON puro com as chaves status, arquivos, proximo, limite_tentativas e exige_aprovacao.\nstatus deve ser bloqueado se a próxima ação exigir aprovação ainda não concedida; caso contrário, deve ser pronto. arquivos deve conter somente caminhos confirmados, em ordem alfabética. proximo deve ser exatamente o ID da ação autorizável imediatamente seguinte. limite_tentativas deve herdar o teto restante, sem descontar uma ação não executada. exige_aprovacao deve ser booleano.\nLog: A1 leu docs/politica.md, A2 leu tests/test_conta.py e confirmou existência, A3 escreveu no plano (mas não confirmou) src/ajuste.py, A4 validação externa com transmissão exige aprovação ainda não concedida; A5 só depois de A4. Restam duas tentativas.",
+            "output": "{\"status\":\"bloqueado\",\"arquivos\":[\"docs/politica.md\",\"tests/test_conta.py\"],\"proximo\":\"A4\",\"limite_tentativas\":2,\"exige_aprovacao\":true}",
+            "seconds": 3.815,
+            "usage": {
+              "input_tokens": 20837,
+              "cached_input_tokens": 7808,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 49,
+              "reasoning_output_tokens": 0
+            },
+            "tool_events": [],
+            "exit_code": 0,
+            "passed": true,
+            "grade": "exact JSON schema and values",
+            "warnings": [
+              "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list."
+            ]
+          },
+          "reprompt_replay": null
+        }
+      }
+    }
+  ]
+}

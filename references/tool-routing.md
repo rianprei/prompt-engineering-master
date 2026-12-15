@@ -3,7 +3,7 @@ Reference file for the `prompt-techniques` skill. Loaded on demand by SKILL.md's
 > Last verified: 2026-10-13. Image targets re-read 2026-10-14 (see references/image-targets.md). The Nano Banana profile and the image model facts were re-read on 2026-10-13 against Google's image generation guide, the Nano Banana 2.1 model page, the pricing and deprecations pages, the DeepMind prompt guide and the Cloud blog dated 2026-03-05 (see gemini-image-models.md). The Claude bullets were re-read on 2026-10-13 against the models overview, best-practices, refusal and stop-reason pages, and corrected where a quote or claim was not in them. GPT-6 model IDs, reasoning levels and the guide's advice were re-read on OpenAI's models and GPT-6 guide pages, plus the post "Rethinking skills and prompts for GPT-6 Astra"; the GPT-6 launch post was not read. Grok rules were re-read on xAI's models, reasoning, API reference and caching pages, on Cursor's model list, and on Grok Build's overview. The Codex section follows the GPT-6 docs plus workflow notes. Midjourney and Flux rules were checked against secondary sources only. All other sections were last checked 2026-07-07 and may be stale. Model-specific rules age fast: if the target model is newer than the verification date or absent below, do NOT guess version-specific behavior; apply generic rules (explicit instruction, output contract, format lock) and say the entry may be stale.
 
 **Contents** (jump to the section you need, don't read the whole file):
-- Text/chat LLMs: Claude 5.x, ChatGPT/GPT-6, Grok 4.7, Gemini 4 Argon and 3.8 Flash, Qwen 3.8, Ollama, Llama 4, Mistral Large 4, DeepSeek V4, MiniMax M3
+- Text/chat LLMs: Claude 5.x, ChatGPT/GPT-6, Grok 4.7, Gemini, Qwen 3.8, Ollama, Llama 4, Mistral Large 4, DeepSeek V4, MiniMax M3
 - Coding agents: Claude Code, Codex CLI, Antigravity, Cursor/Windsurf, Cline, GitHub Copilot, Bolt/v0/Lovable/Figma Make/Stitch, Devin/SWE-agent
 - Research/browser agents: Perplexity/Manus, Comet/Atlas/Claude in Chrome
 - Image: Generation, Nano Banana / Gemini Image, Reference Editing, ComfyUI, 3D (Text to 3D, In-Engine AI)
@@ -67,21 +67,18 @@ Current models (Anthropic models overview, read 2026-10-13): Fable 5.1, Opus 5.5
 - Constrain verbosity when needed: "Respond in under 150 words. No preamble. No caveats."
 - Models (OpenAI models page, read 2026-10-12): GPT-6 Astra (`gpt-6-astra`, "Our most capable model for the most demanding work"), GPT-6.1 Sol (`gpt-6.1-sol`, "Near-Astra performance for complex work at a lower cost"), GPT-6 Luna (`gpt-6-luna`, "Our most efficient model for focused, high-volume tasks").
 - `reasoning.effort` for GPT-6.1 Sol: low, medium (default), high, xhigh, max (GPT-6 guide, read 2026-10-13); the guide says `none` and `minimal` are not supported for Sol, so use `low` where the repo would use `none`. Astra and Luna were not re-read for this detail.
-- GPT-6 is reasoning-native: do not add "think step by step". Ask for conclusion, assumptions, evidence, and checks instead.
+- With native reasoning enabled, start without "think step by step". Ask for the conclusion and only the assumptions, evidence or checks needed to audit it. This is [OpenAI guidance](https://developers.openai.com/api/docs/guides/reasoning-best-practices), not a universal performance claim.
 - Advice from the GPT-6 guide (read 2026-10-13): default to clear, concise paragraphs when you want less detail; ask for approval only after a concrete, reviewable result is ready; make the priority of user instructions and skills explicit. The post "Rethinking skills and prompts for GPT-6 Astra" (read 2026-10-13) says recent models need less handholding and scaffolding; the launch post was not read.
 
 ---
 
 **GPT-6 Astra and GPT-6.1 Sol (reasoning models; OpenAI's all-models page marks o4-mini as Deprecated and lists o3 as succeeded by GPT-5)**
-- SHORT clean instructions ONLY — these models reason across thousands of internal tokens
-- NEVER add CoT, "think step by step", or reasoning scaffolding — it actively degrades output
-- Prefer zero-shot first — add few-shot only if strictly needed and tightly aligned
-- State what you want and what done looks like. Nothing more.
-- Keep system prompts under 200 words — longer prompts hurt performance on reasoning models
+- State the task, required context and acceptance checks. Start direct; add relevant examples only if they explain something the instructions do not.
+- Skip manual CoT by default. Compare it on the actual target and workload before using it; do not infer an effect from prompt length alone.
 
 ---
 
-**Gemini text: Gemini 4 Argon and 3.8 Flash** (rules carried over from the Gemini 2.x/3 Pro notes; not re-verified for these versions)
+**Gemini text** (generic notes; check the [model list](https://aistudio.google.com/docs/models) and [deprecations](https://aistudio.google.com/docs/deprecations) for the named target)
 - Strong at long-context and multimodal — leverage its large context window for document-heavy prompts
 - Prone to hallucinated citations — always add "Cite only sources you are certain of. If uncertain, say [uncertain]."
 - Can drift from strict output formats — use explicit format locks with a labelled example
@@ -392,6 +389,11 @@ Read references/templates.md Template K for the full ComfyUI template.
 
 ---
 
+**Audio, video and 3D**
+- Audio transcription: ask for a transcript and, if supported, timecodes and speaker labels. Mark inaudible speech; do not infer identity. Try a domain glossary only if the interface accepts one. Check wording and timestamps separately against the audio. If timestamps overflow the file and the decoder offers word alignment, test that setting and recheck the bounds; do not treat in-range timestamps as proof of alignment. For music generation, specify genre, instrumentation, mood and any supported melody reference.
+- Video analysis: require a source interval for each observation and label uncertain timestamps. If only sampled frames are available, report the observed sample times and avoid claims about what happened between them. For generation, describe subject/action, framing, camera movement and temporal continuity; include audio or duration only if supported.
+- 3D: distinguish creating geometry, changing a texture and animating a scene. State the source asset and what must be preserved. Do not promise that a chat prompt performs rendering, segmentation or 3D optimization. See [catalog §2.8](technique-catalog.md#28-multimodal-prompting) for checked examples. Studio generation remains image-only.
+
 ### Credential Safety
 
 Generated prompts must never include API keys, tokens, secrets, connection strings, auth credentials, or env-var values. Use generic references like "assumes [service] is already authenticated" or "requires [ENV_VAR_NAME] to be set." If a user includes credentials, strip them and note: "Credentials removed. Set as environment variables instead of embedding in prompts."
@@ -479,10 +481,7 @@ to those IDs rather than inline prose links — "Tag each provided document with
 your answer, list every ID actually used to produce it — not what was merely read, what was used."
 This survives reformatting and is easy to consume programmatically, unlike inline citation prose.
 
-**Chain of Thought (manual)** — for logic, math, and debugging only where the model's thinking is off or absent: non-reasoning models (GPT-6 Luna with reasoning effort none, Gemini non-thinking, and models whose card says thinking is off) and Claude models with thinking off by default (Opus 4.6–4.8, Sonnet 4.6). Never on GPT-6 Astra, GPT-6.1 Sol, DeepSeek V4 with thinking on, o3/o4-mini/R1 or Qwen3-thinking. On Claude 5.x, rely on thinking and `effort`; do not ask for visible reasoning blocks, which can be declined. See Template E for the auditable format.
-"Think through this step by step before answering."
-
-**Token-budget CoT** — when the task is simple enough that unconstrained CoT would ramble (basic arithmetic, short logic chains) on a model without native thinking: add an explicit token ceiling to the CoT instruction. "Think through this step by step in under 50 words before answering." Forces the same reasoning path more concisely — a heuristic for cutting output tokens (no measurement checked for this skill), but only below the task's real reasoning-complexity floor; on genuinely hard tasks a tight ceiling truncates reasoning before it's done and accuracy drops. Don't apply this reflexively — only when the task is simple enough that the model would otherwise pad.
+**Chain of Thought (manual)** — compare against a direct baseline when reasoning or decomposition is the bottleneck. [Sprague et al.](https://arxiv.org/abs/2409.12183) observed stronger benefits on math/logic than on most other tasks. [Liu et al.](https://arxiv.org/abs/2410.21333) report mixed effects and declines in some tested tasks. Neither settles the current model's result. Do not ask for hidden reasoning. For audits, use Template E plus external checks when available; [Huang et al.](https://arxiv.org/abs/2310.01798) found self-correction without feedback sometimes made reasoning worse.
 
 ---
 

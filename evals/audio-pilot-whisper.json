@@ -1,0 +1,164 @@
+{
+  "model": "Systran/faster-whisper-base",
+  "revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "faster_whisper": "1.2.1",
+  "started_utc": "2026-12-15T03:30:59+00:00",
+  "finished_utc": "2026-12-15T03:31:04+00:00",
+  "compute_type": "int8",
+  "device": "cpu",
+  "config": {
+    "language": "en",
+    "task": "transcribe",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false
+  },
+  "manifest_sha256": "7993bac7dbf253e9f107d042f0888990e576f379e451011f17f2bfe060202fef",
+  "cases": [
+    {
+      "id": "catalog",
+      "reference": "Catalog item four. The finish is cerulean. Put it on shelf nine.",
+      "file": "catalog.flac",
+      "sha256": "faf15110f6612b68667403b2c06e7c57ed4194edfe739c724b31195f010c29b9",
+      "turns": {
+        "A": {
+          "initial_prompt": null,
+          "transcript": "Cadillac item 4. The finish is Cerulean. Put it on shelf iron.",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.64,
+              "text": " Cadillac item 4. The finish is Cerulean. Put it on shelf iron."
+            }
+          ],
+          "duration": 4.9390625,
+          "seconds": 0.727,
+          "edit_distance": 3
+        },
+        "B": {
+          "initial_prompt": "cerulean, vanadium, molybdenum, chartreuse, carmine, zirconium, titanium, mauve",
+          "transcript": "Cadillac item 4, the philishes cerulean, put it on shelf-iron",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.93,
+              "text": " Cadillac item 4, the philishes cerulean, put it on shelf-iron"
+            }
+          ],
+          "duration": 4.9390625,
+          "seconds": 0.687,
+          "edit_distance": 5
+        }
+      }
+    },
+    {
+      "id": "crate",
+      "reference": "Crate seven. This sample contains vanadium. Send it to dock two.",
+      "file": "crate.flac",
+      "sha256": "65df78899fa2635a70f8c1293021818da24826f11c09948f7eac14f0c3b8d328",
+      "turns": {
+        "B": {
+          "initial_prompt": "cerulean, vanadium, molybdenum, chartreuse, carmine, zirconium, titanium, mauve",
+          "transcript": "crate 7, this sample contains vanadium, send it to dot 2.",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " crate 7, this sample contains vanadium, send it to dot 2."
+            }
+          ],
+          "duration": 5.14,
+          "seconds": 0.643,
+          "edit_distance": 3
+        },
+        "A": {
+          "initial_prompt": null,
+          "transcript": "Create 7. This sample contains an ADM. Send it to .2.",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Create 7. This sample contains an ADM. Send it to .2."
+            }
+          ],
+          "duration": 5.14,
+          "seconds": 0.651,
+          "edit_distance": 6
+        }
+      }
+    },
+    {
+      "id": "trial",
+      "reference": "Trial number three. The material is molybdenum. Use tray five.",
+      "file": "trial.flac",
+      "sha256": "553628da3993387fb73c50e6a69ede44c475a88fe29d3c0cdbaf47f23e4b2cbb",
+      "turns": {
+        "A": {
+          "initial_prompt": null,
+          "transcript": "Trial number 3. The material is milled at a M use tray 5.",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " Trial number 3. The material is milled at a M use tray 5."
+            }
+          ],
+          "duration": 4.6155625,
+          "seconds": 0.639,
+          "edit_distance": 6
+        },
+        "B": {
+          "initial_prompt": "cerulean, vanadium, molybdenum, chartreuse, carmine, zirconium, titanium, mauve",
+          "transcript": "trial number 3, the material is molybdenum, ute tray 5",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.36,
+              "text": " trial number 3, the material is molybdenum, ute tray 5"
+            }
+          ],
+          "duration": 4.6155625,
+          "seconds": 0.682,
+          "edit_distance": 3
+        }
+      }
+    },
+    {
+      "id": "panel",
+      "reference": "Panel six. The color is chartreuse. Keep it in room one.",
+      "file": "panel.flac",
+      "sha256": "136572c525173a9ada08ddc42161e40182817fc0b52e8ec3fa59a30330226c5b",
+      "turns": {
+        "B": {
+          "initial_prompt": "cerulean, vanadium, molybdenum, chartreuse, carmine, zirconium, titanium, mauve",
+          "transcript": "panel six. The color is chartreuse. Keep it in room one.",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " panel six. The color is chartreuse. Keep it in room one."
+            }
+          ],
+          "duration": 4.1938125,
+          "seconds": 0.642,
+          "edit_distance": 0
+        },
+        "A": {
+          "initial_prompt": null,
+          "transcript": "Panel 6. The color is chartreuse. Keep it in room 1.",
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Panel 6. The color is chartreuse. Keep it in room 1."
+            }
+          ],
+          "duration": 4.1938125,
+          "seconds": 0.641,
+          "edit_distance": 2
+        }
+      }
+    }
+  ]
+}

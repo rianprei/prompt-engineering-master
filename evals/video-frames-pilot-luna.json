@@ -1,0 +1,192 @@
+{
+  "started_utc": "2026-12-15T03:34:03+00:00",
+  "finished_utc": "2026-12-15T03:34:17+00:00",
+  "cli_version": "codex-cli 0.177.4",
+  "manifest_sha256": "b86c8fbb525eb15edbdb3f5185598b983b3c2343fb8635c31cd954db72706858",
+  "difference": "Scan the frames in time order; report the displayed timestamp for the exact matching label, not the frame index. ",
+  "cases": [
+    {
+      "id": "event-panel",
+      "video_file": "event-panel.mp4",
+      "video_sha256": "25d53e9d9a9db49b28ebb09ca464f8b62c3243ea163ffb7fe6d2936f61601e40",
+      "file": "event-panel.png",
+      "sha256": "11422a1f71a92fc732821df8d05c7755c062ed1e9f374716b6570e65268fad8c",
+      "sampled_seconds": [
+        0.5,
+        1.5,
+        2.5,
+        3.5
+      ],
+      "question": "Find event R04 in the attached frames. Return only JSON with exactly time_s (number).",
+      "expected": {
+        "time_s": 2.5
+      },
+      "turns": {
+        "A": {
+          "input": "Use only the attached image. No tools. Return raw JSON. Find event R04 in the attached frames. Return only JSON with exactly time_s (number).",
+          "output": "{\"time_s\":2.5}",
+          "seconds": 3.913,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 19546,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 12,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "B": {
+          "input": "Use only the attached image. No tools. Return raw JSON. Scan the frames in time order; report the displayed timestamp for the exact matching label, not the frame index. Find event R04 in the attached frames. Return only JSON with exactly time_s (number).",
+          "output": "{\"time_s\":2.5}",
+          "seconds": 3.296,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 19568,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 12,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    },
+    {
+      "id": "scan-panel",
+      "video_file": "scan-panel.mp4",
+      "video_sha256": "caf13191d0105966f0670751820b87fd30b347f41751101260060de35b720638",
+      "file": "scan-panel.png",
+      "sha256": "5aab7f7b0834303f45ded6c69199b80fa3e68c9576075ffa520a02d1c91780eb",
+      "sampled_seconds": [
+        0.5,
+        1.5,
+        2.5,
+        3.5
+      ],
+      "question": "Find event P50 in the attached frames. Return only JSON with exactly time_s (number).",
+      "expected": {
+        "time_s": 0.5
+      },
+      "turns": {
+        "B": {
+          "input": "Use only the attached image. No tools. Return raw JSON. Scan the frames in time order; report the displayed timestamp for the exact matching label, not the frame index. Find event P50 in the attached frames. Return only JSON with exactly time_s (number).",
+          "output": "{\"time_s\":0.5}",
+          "seconds": 3.801,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 19571,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 12,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "A": {
+          "input": "Use only the attached image. No tools. Return raw JSON. Find event P50 in the attached frames. Return only JSON with exactly time_s (number).",
+          "output": "{\"time_s\":0.5}",
+          "seconds": 4.005,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 19549,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 12,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    },
+    {
+      "id": "rack-panel",
+      "video_file": "rack-panel.mp4",
+      "video_sha256": "a46e056485bbb6ec90991d91aece79eabf39afd0fa127856148b894cf0aa87d9",
+      "file": "rack-panel.png",
+      "sha256": "cd76ef29bd78c8dece0bb0bb155a31587d000fc774ba034753629d51cc73050d",
+      "sampled_seconds": [
+        0.5,
+        1.5,
+        2.5,
+        3.5
+      ],
+      "question": "Find event M32 in the attached frames. Return only JSON with exactly time_s (number).",
+      "expected": {
+        "time_s": 3.5
+      },
+      "turns": {
+        "A": {
+          "input": "Use only the attached image. No tools. Return raw JSON. Find event M32 in the attached frames. Return only JSON with exactly time_s (number).",
+          "output": "{\"time_s\":3.5}",
+          "seconds": 3.798,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 19549,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 12,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "B": {
+          "input": "Use only the attached image. No tools. Return raw JSON. Scan the frames in time order; report the displayed timestamp for the exact matching label, not the frame index. Find event M32 in the attached frames. Return only JSON with exactly time_s (number).",
+          "output": "{\"time_s\":3.5}",
+          "seconds": 3.436,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 19571,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 12,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    }
+  ]
+}

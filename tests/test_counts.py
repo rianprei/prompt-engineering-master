@@ -4,6 +4,7 @@ Each count is computed here from its source and compared with every place that s
 so a changed row, golden case or taxonomy name fails a test instead of drifting silently.
 """
 
+import csv
 import glob
 import json
 import os
@@ -73,10 +74,30 @@ class CatalogCountTests(unittest.TestCase):
 
     def test_taxonomy_lists_each_verified_row_outside_white_once(self):
         names, _ = taxonomy_names()
-        verified = [cells for heading, cells in catalog_rows()
+        verified = [cells[0] for heading, cells in catalog_rows()
                     if "White" not in heading and cells[4] == "VERIFIED"]
-        self.assertEqual(len(names), len(verified))
-        self.assertEqual(len(set(names)), len(names), "a taxonomy name is listed twice")
+        resolved = []
+        for name in names:
+            matches = [entry for entry in verified if entry == name or entry.startswith(name + " (")]
+            self.assertEqual(len(matches), 1, (name, matches))
+            resolved.extend(matches)
+        self.assertCountEqual(resolved, verified)
+
+    def test_survey_map_only_points_to_verified_catalog_entries(self):
+        verified = {cells[0] for _, cells in catalog_rows() if cells[4] == "VERIFIED"}
+        path = os.path.join(ROOT, "evals", "survey-coverage.tsv")
+        with open(path, encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+        keys = [(r["corpus"], r["localizador"], r["rotulo"]) for r in rows]
+        self.assertTrue(keys)
+        self.assertEqual(len(keys), len(set(keys)))
+        for row in rows:
+            if row["decisao"] == "não é técnica distinta":
+                self.assertTrue(row["nota"], row)
+                self.assertFalse(row["catalogo"], row)
+            else:
+                for name in row["catalogo"].split("; "):
+                    self.assertIn(name, verified, row)
 
 
 class StatedCountTests(unittest.TestCase):

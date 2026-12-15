@@ -144,6 +144,14 @@ class SourceTests(unittest.TestCase):
     def test_the_source_declares_the_name_the_link_uses_and_its_links_exist(self):
         self.assertEqual(install.source_problems(), [])
 
+    def test_docs_only_install_lists_every_markdown_reference_once(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        block = text.split("**Sem git:**", 1)[1].split("```bash\n", 1)[1].split("```", 1)[0]
+        loop = re.search(r"^for f in (.+); do$", block, re.M)
+        if loop is None:
+            self.fail("no reference download loop in the documented snippet")
+        self.assertCountEqual(loop[1].split(), [path.stem for path in (ROOT / "references").glob("*.md")])
+
 
 if __name__ == "__main__":
     unittest.main()

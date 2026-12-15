@@ -125,9 +125,9 @@ Experiment: Give 3 variants ranging from minimal to bold.
 
 ## Template E — Auditable Reasoning
 
-*Use for logic-heavy tasks, math, debugging, and multi-factor analysis where the result must be checkable. Works on every model. It asks for conclusions, assumptions, evidence, and checks, not for private reasoning.*
+*Use for logic-heavy tasks, math, debugging, and multi-factor analysis where the result must be checkable. It asks for conclusions, assumptions, evidence, and checks, not for private reasoning.*
 
-**Models without native thinking only** (GPT-6 Luna with reasoning effort `none`, and models whose card says thinking is off): add "Think through this step by step before answering." and put the final answer in `<answer>` tags so it can be extracted. Claude models with thinking off by default (Opus 4.6–4.8, Sonnet 4.6) use the same fallback. Never add it to GPT-6 Astra, GPT-6.1 Sol, DeepSeek V4 with thinking on, or to o1/o3/o4-mini/DeepSeek-R1/Qwen3-thinking. On Claude 5.x, rely on thinking and `effort`: a prompt that asks for reasoning in `<thinking>` tags can be declined.
+Start with the audit format below. If testing manual CoT, keep it in a separate variant and compare against the direct prompt on the same model and tasks. Request verifiable calculations, cited evidence or test results rather than hidden reasoning.
 
 ```
 [Task statement]
@@ -150,14 +150,13 @@ Keep the rationale concise and decision-relevant.
 
 **When NOT to use:**
 - Simple tasks where the answer is clear (unnecessary overhead)
-- Reasoning-native models (GPT-6 Astra and GPT-6.1 Sol, DeepSeek V4 in thinking mode, Claude 5.x with thinking on): they think internally, so step-by-step instructions hurt
 - Creative tasks (structured audit fields can flatten natural voice)
 
 ---
 
 ## Template F — Few-Shot
 
-*Use when the output format is easier to show than describe. Examples outperform written instructions for format-sensitive tasks every time.*
+*Use when the output format is easier to show than describe. Start with relevant, consistent examples; compare with direct instructions if cost or accuracy matters.*
 
 ```
 [Task instruction]

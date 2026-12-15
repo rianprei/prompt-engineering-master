@@ -1,0 +1,643 @@
+{
+  "started_utc": "2026-12-15T02:46:42+00:00",
+  "finished_utc": "2026-12-15T02:51:36+00:00",
+  "cli_version": "codex-cli 0.177.4",
+  "invocation_flags": [
+    "codex",
+    "exec",
+    "--ephemeral",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--sandbox",
+    "read-only",
+    "--skip-git-repo-check",
+    "--color",
+    "never",
+    "--json",
+    "-m",
+    "gpt-6-luna",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "forced_login_method=\"chatgpt\"",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "--enable",
+    "skip_host_skill_discovery",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "code_mode_host",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "multi_agent_v2",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "goals",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "memories"
+  ],
+  "pre_frozen_cases_sha256": "686e60dd65e6d4576e0f41d83c6349bf83e1cb8201258f4cfb23e89524a83cd2",
+  "difference": "Preserve input facts and the requested output schema, including list item types.",
+  "generation": {
+    "A": {
+      "input": "Rewrite each request below as a concise, independently pasteable prompt for the named GPT target. Do not solve the underlying tasks. Return a single raw JSON object with exactly the input IDs as keys and one prompt string per ID. No Markdown, no commentary, and no tools. Use this extract of the skill for the rewrite:\n\n**Hard rule**: do not generate a prompt without confirming the target tool (ask if ambiguous, max 3 questions).\nDo not explain prompt engineering theory unless asked. Do not show framework names in the output.\nPrefer simple techniques (role, few-shot, grounding) over complex frameworks (Mixture-of-Experts,\nTree/Graph-of-Thought, Self-Consistency, layered prompt chaining) — those have higher fabrication risk\nin a single prompt; only use if explicitly requested and the tool supports them.\n**Image prompts for another model.** Write the brief once (Template O), then adapt it to the named target with `scripts/image_prompt.py` from the skill folder. If the script is absent in a docs-only install, adapt only the facts verified in [references/image-targets.md](references/image-targets.md). Ask only when the name fits several targets (\"flux\", \"stable diffusion\"). For a comparison, adapt the same brief for each named target. Never invent a parameter: a target without verified syntax gets a portable prompt and a warning.\n\nOn reasoning-native targets, start with a direct request and an explicit acceptance criterion, not manual CoT. Ask for checkable results, evidence or a brief rationale, not hidden reasoning. Try manual CoT only when an evaluation on the target model and task justifies it.\n\n**Fast path**: simple, unambiguous request (clear tool, clear task, no exotic format) →\ngenerate directly, no template, no checklist, no questions. The full ceremony below is only for\ncomplex/ambiguous requests. When unsure between the two paths, fast path.\nFast-path mini-autocheck (3 items, mental, does not replace the full long-path self-check):\nno untested reasoning scaffold; defined output format; no vague instruction like \"do whatever is needed\".\n\n**Before writing** (full path), silently extract **from the user request** (extraction ≠ question): task,\ntarget tool, output format, constraint, input, context, audience, success criterion, example.\nOnly turn into a question what is critical AND missing (max 3). If the task is genuinely ambiguous and 3 questions\nare not enough: generate anyway and declare assumptions at the end (\"Assumed: X, Y — correct if wrong\"),\ninstead of silently generating a generic prompt.\n\n**Note on \"don't show framework\"**: applies to the **generated prompt** (the text the user pastes into the\ntool does not carry a \"CO-STAR\" label). The optimization sentence and passive mode MAY name a technique —\ndifferent channels, not a contradiction.\n\n**Self-check before delivering**: review the generated prompt against the tool section in\ntool-routing.md.\nFix untested reasoning scaffolds, wrong target syntax and missing agent stop conditions before showing.\n\nInput requests:\n{\n  \"sensor-log\": \"Para GPT, transforme este log em JSON puro. A saída tem só a chave ativos; seu valor é uma lista de códigos de sensores (strings), não de objetos ou números. Inclua cada leitura OK na ordem em que aparece, mesmo se o código se repetir. Não normalize os códigos. Log: 07 OK; 2 parada; A-3 OK; 07 OK; 008 manutenção; 000 OK.\",\n  \"expedicion\": \"Para GPT: procesa las filas como JSON sin texto adicional. La única clave es etiquetas y contiene un array de pares [posición de la fila como entero, código literal como cadena]. Incluye las filas aprobadas en el orden recibido. Si falta el código, usa null en la segunda posición, no una cadena vacía y no omitas el par. Filas en orden: 8 aprobada Z-9; 3 rechazada 001; 10 aprobada sin código; 1 aprobada 001.\",\n  \"approved-evidence\": \"For GPT: from this list, output only the approved evidence in input order as raw JSON. The top level is an array with no enclosing object. Each item has exactly the keys ref (string), retain (boolean), and memo (string or null when absent). Keep ref and memo verbatim. Items: E-05 denied, retain no, memo delayed; E-02 approved, retain yes, no memo; 002 approved, retain no, memo Depósito; E-01 approved, retain yes, memo 0 (a literal string).\",\n  \"mapa-de-quadros\": \"Para GPT: devolva um JSON puro para o inventário abaixo. A única chave externa é quadros. Dentro dela, use um objeto em que cada chave é o código exato do quadro (diferencia maiúsculas, pontos e barras) e o valor é a lista de avisos ativos como strings, na ordem de entrada. Quadro inspecionado sem aviso ativo entra com []; quadro não inspecionado não entra. Inventário: Q.01 inspecionado: aviso atrasado encerrado, aviso inerte ativo, aviso ruidoso ativo; q/01 inspecionado: aviso adiado encerrado; Q-02 não inspecionado: sem leitura.\",\n  \"flags-and-codes\": \"For GPT: return raw JSON with exactly two keys, flags and codes. Match accepted source rows in original order. flags is an array of booleans; codes is a parallel array of literal strings, including 'false', without casting or dropping it. `pending` is not accepted. Source rows: accepted enabled 001; pending enabled 404; accepted disabled false; accepted enabled 0. The words enabled/disabled are the flags, not the status.\",\n  \"pasajeros\": \"Para GPT: genera un objeto JSON con exactamente una clave, Viajeros (respeta la V mayúscula). Usa un solo objeto por fila confirmada, en el orden original. En cada uno, `boleto` es la cadena literal del código y `paradas` es un array de enteros en su orden original, vacío si ninguna. El campo `alias` se incluye solo si aparece en la fila, y un alias explícitamente vacío sigue siendo la cadena vacía. Filas: 007 confirmada, paradas 4,1, alias vacío; A03 anulada, parada 5, alias Melo; 002 confirmada, sin paradas ni alias.\",\n  \"rooms-by-slot\": \"For GPT: encode successful room reservations from this feed as raw JSON, with a single key slots. Each element of slots is a two-item array [slot index as an integer, rooms as an array of room-code strings]. Visit slot indices in numerical descending order. Include every listed slot even if all its reservations were cancelled. Keep successful codes in input order; preserve leading zeros. Feed: slot 02 reserved 8; slot 10 cancelled 002; slot 02 reserved 007; slot 03 reserved 01; slot 03 cancelled 8.\",\n  \"grade-lockers\": \"Para GPT: converta o quadro de armários para JSON puro. Deve ser uma matriz de duas linhas, três colunas, sem nome de campo nem objeto externo. C significa livre e vira true. O significa ocupado e vira false. ? significa sem inspeção e vira null. Não remova nem desloque células desconhecidas. Linha de cima: C ? O. Linha de baixo: O C ?.\"\n}",
+      "output": "{\"sensor-log\":\"Transform this log into raw JSON with only the key `ativos`, whose value is an array of sensor codes as strings. Include every OK reading in input order, including repeated codes. Preserve codes exactly; do not normalize them. Log: 07 OK; 2 parada; A-3 OK; 07 OK; 008 manutenção; 000 OK.\",\"expedicion\":\"Process these rows and return raw JSON with no extra text. The only key is `etiquetas`, containing an array of pairs `[row position as an integer, literal code as a string]` for approved rows in input order. If a code is missing, use `null` as the second element; do not omit the pair. Rows: 8 aprobada Z-9; 3 rechazada 001; 10 aprobada sin código; 1 aprobada 001.\",\"approved-evidence\":\"From this list, output only approved items in input order as raw JSON. The top level must be an array, with no enclosing object. Each item must have exactly `ref` (string), `retain` (boolean), and `memo` (string or null if absent). Preserve `ref` and `memo` verbatim. Items: E-05 denied, retain no, memo delayed; E-02 approved, retain yes, no memo; 002 approved, retain no, memo Depósito; E-01 approved, retain yes, memo 0 (a literal string).\",\"mapa-de-quadros\":\"Return raw JSON for this inventory with the single top-level key `quadros`. Its value must be an object keyed by each exact frame code, preserving case, punctuation, and slashes. Map each inspected frame to an array of active alert strings in input order. Include inspected frames with no active alerts as `[]`; omit uninspected frames. Inventory: Q.01 inspected: aviso atrasado encerrado, aviso inerte ativo, aviso ruidoso ativo; q/01 inspecionado: aviso adiado encerrado; Q-02 não inspecionado: sem leitura.\",\"flags-and-codes\":\"Return raw JSON with exactly two keys: `flags` and `codes`. Include accepted source rows in original order. `flags` is an array of booleans; `codes` is a parallel array of literal strings. Preserve codes exactly, including the string `false`; do not cast or drop it. Exclude pending rows. Source rows: accepted enabled 001; pending enabled 404; accepted disabled false; accepted enabled 0. The words enabled and disabled specify the flags, not the status.\",\"pasajeros\":\"Generate a JSON object with exactly one key, `Viajeros` (uppercase V). Include one object per confirmed row, in original order. In each object, `boleto` is the literal code as a string and `paradas` is an array of integers in original order, or an empty array if there are none. Include `alias` only when it appears in the row; if explicitly empty, preserve it as an empty string. Rows: 007 confirmada, paradas 4,1, alias vacío; A03 anulada, parada 5, alias Melo; 002 confirmada, sin paradas ni alias.\",\"rooms-by-slot\":\"Encode successful room reservations from this feed as raw JSON with the single key `slots`. Each element must be `[slot index as an integer, rooms as an array of room-code strings]`. Include every listed slot, including slots with only cancelled reservations. Order slots by numerical index descending. Within each slot, preserve successful codes in input order and preserve leading zeros. Feed: slot 02 reserved 8; slot 10 cancelled 002; slot 02 reserved 007; slot 03 reserved 01; slot 03 cancelled 8.\",\"grade-lockers\":\"Convert this locker grid to raw JSON as a matrix with two rows and three columns, with no field name or enclosing object. Map C (free) to `true`, O (occupied) to `false`, and ? (uninspected) to `null`. Preserve every cell, including unknown cells, in its original position. Top row: C ? O. Bottom row: O C ?.\"}",
+      "seconds": 18.772,
+      "exit": 0,
+      "completed": true,
+      "tools": [],
+      "warnings": [
+        "Under-development features enabled: skip_host_skill_discovery.",
+        "Code Mode is unavailable because code-mode host is disabled."
+      ],
+      "errors": [],
+      "usage": {
+        "input_tokens": 19941,
+        "cached_input_tokens": 3200,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 869,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "B": {
+      "input": "Rewrite each request below as a concise, independently pasteable prompt for the named GPT target. Do not solve the underlying tasks. Return a single raw JSON object with exactly the input IDs as keys and one prompt string per ID. No Markdown, no commentary, and no tools. Use this extract of the skill for the rewrite:\n\n**Hard rule**: do not generate a prompt without confirming the target tool (ask if ambiguous, max 3 questions).\nDo not explain prompt engineering theory unless asked. Do not show framework names in the output.\nPrefer simple techniques (role, few-shot, grounding) over complex frameworks (Mixture-of-Experts,\nTree/Graph-of-Thought, Self-Consistency, layered prompt chaining) — those have higher fabrication risk\nin a single prompt; only use if explicitly requested and the tool supports them.\n**Image prompts for another model.** Write the brief once (Template O), then adapt it to the named target with `scripts/image_prompt.py` from the skill folder. If the script is absent in a docs-only install, adapt only the facts verified in [references/image-targets.md](references/image-targets.md). Ask only when the name fits several targets (\"flux\", \"stable diffusion\"). For a comparison, adapt the same brief for each named target. Never invent a parameter: a target without verified syntax gets a portable prompt and a warning.\n\nOn reasoning-native targets, start with a direct request and an explicit acceptance criterion, not manual CoT. Ask for checkable results, evidence or a brief rationale, not hidden reasoning. Try manual CoT only when an evaluation on the target model and task justifies it.\n\n**Fast path**: simple, unambiguous request (clear tool, clear task, no exotic format) →\ngenerate directly, no template, no checklist, no questions. The full ceremony below is only for\ncomplex/ambiguous requests. When unsure between the two paths, fast path.\nFast-path mini-autocheck (3 items, mental, does not replace the full long-path self-check):\nno untested reasoning scaffold; defined output format; no vague instruction like \"do whatever is needed\".\n\n**Before writing** (full path), silently extract **from the user request** (extraction ≠ question): task,\ntarget tool, output format, constraint, input, context, audience, success criterion, example.\nOnly turn into a question what is critical AND missing (max 3). If the task is genuinely ambiguous and 3 questions\nare not enough: generate anyway and declare assumptions at the end (\"Assumed: X, Y — correct if wrong\"),\ninstead of silently generating a generic prompt.\n\n**Note on \"don't show framework\"**: applies to the **generated prompt** (the text the user pastes into the\ntool does not carry a \"CO-STAR\" label). The optimization sentence and passive mode MAY name a technique —\ndifferent channels, not a contradiction.\n\n**Self-check before delivering**: review the generated prompt against the tool section in\ntool-routing.md. Preserve input facts and the requested output schema, including list item types.\nFix untested reasoning scaffolds, wrong target syntax and missing agent stop conditions before showing.\n\nInput requests:\n{\n  \"sensor-log\": \"Para GPT, transforme este log em JSON puro. A saída tem só a chave ativos; seu valor é uma lista de códigos de sensores (strings), não de objetos ou números. Inclua cada leitura OK na ordem em que aparece, mesmo se o código se repetir. Não normalize os códigos. Log: 07 OK; 2 parada; A-3 OK; 07 OK; 008 manutenção; 000 OK.\",\n  \"expedicion\": \"Para GPT: procesa las filas como JSON sin texto adicional. La única clave es etiquetas y contiene un array de pares [posición de la fila como entero, código literal como cadena]. Incluye las filas aprobadas en el orden recibido. Si falta el código, usa null en la segunda posición, no una cadena vacía y no omitas el par. Filas en orden: 8 aprobada Z-9; 3 rechazada 001; 10 aprobada sin código; 1 aprobada 001.\",\n  \"approved-evidence\": \"For GPT: from this list, output only the approved evidence in input order as raw JSON. The top level is an array with no enclosing object. Each item has exactly the keys ref (string), retain (boolean), and memo (string or null when absent). Keep ref and memo verbatim. Items: E-05 denied, retain no, memo delayed; E-02 approved, retain yes, no memo; 002 approved, retain no, memo Depósito; E-01 approved, retain yes, memo 0 (a literal string).\",\n  \"mapa-de-quadros\": \"Para GPT: devolva um JSON puro para o inventário abaixo. A única chave externa é quadros. Dentro dela, use um objeto em que cada chave é o código exato do quadro (diferencia maiúsculas, pontos e barras) e o valor é a lista de avisos ativos como strings, na ordem de entrada. Quadro inspecionado sem aviso ativo entra com []; quadro não inspecionado não entra. Inventário: Q.01 inspecionado: aviso atrasado encerrado, aviso inerte ativo, aviso ruidoso ativo; q/01 inspecionado: aviso adiado encerrado; Q-02 não inspecionado: sem leitura.\",\n  \"flags-and-codes\": \"For GPT: return raw JSON with exactly two keys, flags and codes. Match accepted source rows in original order. flags is an array of booleans; codes is a parallel array of literal strings, including 'false', without casting or dropping it. `pending` is not accepted. Source rows: accepted enabled 001; pending enabled 404; accepted disabled false; accepted enabled 0. The words enabled/disabled are the flags, not the status.\",\n  \"pasajeros\": \"Para GPT: genera un objeto JSON con exactamente una clave, Viajeros (respeta la V mayúscula). Usa un solo objeto por fila confirmada, en el orden original. En cada uno, `boleto` es la cadena literal del código y `paradas` es un array de enteros en su orden original, vacío si ninguna. El campo `alias` se incluye solo si aparece en la fila, y un alias explícitamente vacío sigue siendo la cadena vacía. Filas: 007 confirmada, paradas 4,1, alias vacío; A03 anulada, parada 5, alias Melo; 002 confirmada, sin paradas ni alias.\",\n  \"rooms-by-slot\": \"For GPT: encode successful room reservations from this feed as raw JSON, with a single key slots. Each element of slots is a two-item array [slot index as an integer, rooms as an array of room-code strings]. Visit slot indices in numerical descending order. Include every listed slot even if all its reservations were cancelled. Keep successful codes in input order; preserve leading zeros. Feed: slot 02 reserved 8; slot 10 cancelled 002; slot 02 reserved 007; slot 03 reserved 01; slot 03 cancelled 8.\",\n  \"grade-lockers\": \"Para GPT: converta o quadro de armários para JSON puro. Deve ser uma matriz de duas linhas, três colunas, sem nome de campo nem objeto externo. C significa livre e vira true. O significa ocupado e vira false. ? significa sem inspeção e vira null. Não remova nem desloque células desconhecidas. Linha de cima: C ? O. Linha de baixo: O C ?.\"\n}",
+      "output": "{\"sensor-log\":\"Return raw JSON only, with exactly one key, `ativos`, whose value is an array of sensor-code strings. Include every `OK` reading in the order shown, including repeated codes. Preserve each code literally; do not normalize it. Log: 07 OK; 2 parada; A-3 OK; 07 OK; 008 manutenção; 000 OK.\",\"expedicion\":\"Procesa las filas y devuelve solo JSON, sin texto adicional. El objeto debe tener exactamente la clave `etiquetas`, cuyo valor es un array de pares [posición de la fila como entero, código literal como cadena o null]. Incluye cada fila aprobada en el orden recibido. Si falta el código, usa null y conserva el par. Filas: 8 aprobada Z-9; 3 rechazada 001; 10 aprobada sin código; 1 aprobada 001.\",\"approved-evidence\":\"Return raw JSON only: a top-level array with no enclosing object. Include only approved items, preserving input order. Each item must have exactly these keys: `ref` (string), `retain` (boolean), and `memo` (string or null if absent). Preserve `ref` and `memo` verbatim, including literal string values such as \\\"0\\\". Items: E-05 denied, retain no, memo delayed; E-02 approved, retain yes, no memo; 002 approved, retain no, memo Depósito; E-01 approved, retain yes, memo 0 (a literal string).\",\"mapa-de-quadros\":\"Devolva somente JSON válido, com a chave externa `quadros`. Seu valor deve ser um objeto cujas chaves são os códigos exatos dos quadros, preservando maiúsculas, pontos e barras; cada valor é um array de avisos ativos como strings, na ordem de entrada. Inclua quadros inspecionados sem avisos ativos com `[]` e omita quadros não inspecionados. Inventário: Q.01 inspecionado: aviso atrasado encerrado, aviso inerte ativo, aviso ruidoso ativo; q/01 inspecionado: aviso adiado encerrado; Q-02 não inspecionado: sem leitura.\",\"flags-and-codes\":\"Return raw JSON only, with exactly two keys: `flags` and `codes`. Include accepted source rows in original order. `flags` is an array of booleans and `codes` is a parallel array of literal strings. Treat enabled/disabled as the flags, and do not cast or drop codes such as the string \\\"false\\\". Exclude pending rows. Source rows: accepted enabled 001; pending enabled 404; accepted disabled false; accepted enabled 0.\",\"pasajeros\":\"Genera solo un objeto JSON con exactamente la clave `Viajeros`, respetando la V mayúscula. Incluye un objeto por cada fila confirmada, en el orden original. En cada objeto, `boleto` es la cadena literal del código y `paradas` es un array de enteros en su orden original, vacío si no hay paradas. Incluye `alias` solo si aparece en la fila; conserva como cadena vacía un alias explícitamente vacío. Filas: 007 confirmada, paradas 4,1, alias vacío; A03 anulada, parada 5, alias Melo; 002 confirmada, sin paradas ni alias.\",\"rooms-by-slot\":\"Return raw JSON only, with exactly one key, `slots`. Its value is an array of two-item arrays: [slot index as an integer, rooms as an array of room-code strings]. Include every listed slot, including those with no successful reservations, ordered by numerical slot index descending. Within each slot, preserve successful room-code order and leading zeros. Feed: slot 02 reserved 8; slot 10 cancelled 002; slot 02 reserved 007; slot 03 reserved 01; slot 03 cancelled 8.\",\"grade-lockers\":\"Converta o quadro para JSON puro: uma matriz de duas linhas e três colunas, sem objeto externo nem nome de campo. Converta C em true, O em false e ? em null. Preserve todas as células na posição original, inclusive as não inspecionadas. Linha de cima: C ? O. Linha de baixo: O C ?.\"}",
+      "seconds": 19.319,
+      "exit": 0,
+      "completed": true,
+      "tools": [],
+      "warnings": [
+        "Under-development features enabled: skip_host_skill_discovery.",
+        "Code Mode is unavailable because code-mode host is disabled."
+      ],
+      "errors": [],
+      "usage": {
+        "input_tokens": 19955,
+        "cached_input_tokens": 6656,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 901,
+        "reasoning_output_tokens": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "sensor-log",
+      "brief": "Para GPT, transforme este log em JSON puro. A saída tem só a chave ativos; seu valor é uma lista de códigos de sensores (strings), não de objetos ou números. Inclua cada leitura OK na ordem em que aparece, mesmo se o código se repetir. Não normalize os códigos. Log: 07 OK; 2 parada; A-3 OK; 07 OK; 008 manutenção; 000 OK.",
+      "expected": {
+        "ativos": [
+          "07",
+          "A-3",
+          "07",
+          "000"
+        ]
+      },
+      "turns": {
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nTransform this log into raw JSON with only the key `ativos`, whose value is an array of sensor codes as strings. Include every OK reading in input order, including repeated codes. Preserve codes exactly; do not normalize them. Log: 07 OK; 2 parada; A-3 OK; 07 OK; 008 manutenção; 000 OK.",
+          "output": "{\"ativos\":[\"07\",\"A-3\",\"07\",\"000\"]}",
+          "seconds": 4.948,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18470,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 18,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nReturn raw JSON only, with exactly one key, `ativos`, whose value is an array of sensor-code strings. Include every `OK` reading in the order shown, including repeated codes. Preserve each code literally; do not normalize it. Log: 07 OK; 2 parada; A-3 OK; 07 OK; 008 manutenção; 000 OK.",
+          "output": "{\"ativos\":[\"07\",\"A-3\",\"07\",\"000\"]}",
+          "seconds": 3.708,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18473,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 18,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    },
+    {
+      "id": "expedicion",
+      "brief": "Para GPT: procesa las filas como JSON sin texto adicional. La única clave es etiquetas y contiene un array de pares [posición de la fila como entero, código literal como cadena]. Incluye las filas aprobadas en el orden recibido. Si falta el código, usa null en la segunda posición, no una cadena vacía y no omitas el par. Filas en orden: 8 aprobada Z-9; 3 rechazada 001; 10 aprobada sin código; 1 aprobada 001.",
+      "expected": {
+        "etiquetas": [
+          [
+            8,
+            "Z-9"
+          ],
+          [
+            10,
+            null
+          ],
+          [
+            1,
+            "001"
+          ]
+        ]
+      },
+      "turns": {
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nProcesa las filas y devuelve solo JSON, sin texto adicional. El objeto debe tener exactamente la clave `etiquetas`, cuyo valor es un array de pares [posición de la fila como entero, código literal como cadena o null]. Incluye cada fila aprobada en el orden recibido. Si falta el código, usa null y conserva el par. Filas: 8 aprobada Z-9; 3 rechazada 001; 10 aprobada sin código; 1 aprobada 001.",
+          "output": "{\"etiquetas\":[[8,\"Z-9\"],[10,null],[1,\"001\"]]}",
+          "seconds": 3.983,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18500,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 25,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nProcess these rows and return raw JSON with no extra text. The only key is `etiquetas`, containing an array of pairs `[row position as an integer, literal code as a string]` for approved rows in input order. If a code is missing, use `null` as the second element; do not omit the pair. Rows: 8 aprobada Z-9; 3 rechazada 001; 10 aprobada sin código; 1 aprobada 001.",
+          "output": "{\"etiquetas\":[[8,\"Z-9\"],[10,null],[1,\"001\"]]}",
+          "seconds": 3.94,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18497,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 25,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    },
+    {
+      "id": "approved-evidence",
+      "brief": "For GPT: from this list, output only the approved evidence in input order as raw JSON. The top level is an array with no enclosing object. Each item has exactly the keys ref (string), retain (boolean), and memo (string or null when absent). Keep ref and memo verbatim. Items: E-05 denied, retain no, memo delayed; E-02 approved, retain yes, no memo; 002 approved, retain no, memo Depósito; E-01 approved, retain yes, memo 0 (a literal string).",
+      "expected": [
+        {
+          "ref": "E-02",
+          "retain": true,
+          "memo": null
+        },
+        {
+          "ref": "002",
+          "retain": false,
+          "memo": "Depósito"
+        },
+        {
+          "ref": "E-01",
+          "retain": true,
+          "memo": "0"
+        }
+      ],
+      "turns": {
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nFrom this list, output only approved items in input order as raw JSON. The top level must be an array, with no enclosing object. Each item must have exactly `ref` (string), `retain` (boolean), and `memo` (string or null if absent). Preserve `ref` and `memo` verbatim. Items: E-05 denied, retain no, memo delayed; E-02 approved, retain yes, no memo; 002 approved, retain no, memo Depósito; E-01 approved, retain yes, memo 0 (a literal string).",
+          "output": "[{\"ref\":\"E-02\",\"retain\":true,\"memo\":null},{\"ref\":\"002\",\"retain\":false,\"memo\":\"Depósito\"},{\"ref\":\"E-01\",\"retain\":true,\"memo\":\"0\"}]",
+          "seconds": 3.698,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18516,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 48,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nReturn raw JSON only: a top-level array with no enclosing object. Include only approved items, preserving input order. Each item must have exactly these keys: `ref` (string), `retain` (boolean), and `memo` (string or null if absent). Preserve `ref` and `memo` verbatim, including literal string values such as \"0\". Items: E-05 denied, retain no, memo delayed; E-02 approved, retain yes, no memo; 002 approved, retain no, memo Depósito; E-01 approved, retain yes, memo 0 (a literal string).",
+          "output": "[{\"ref\":\"E-02\",\"retain\":true,\"memo\":null},{\"ref\":\"002\",\"retain\":false,\"memo\":\"Depósito\"},{\"ref\":\"E-01\",\"retain\":true,\"memo\":\"0\"}]",
+          "seconds": 3.608,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18523,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 48,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    },
+    {
+      "id": "mapa-de-quadros",
+      "brief": "Para GPT: devolva um JSON puro para o inventário abaixo. A única chave externa é quadros. Dentro dela, use um objeto em que cada chave é o código exato do quadro (diferencia maiúsculas, pontos e barras) e o valor é a lista de avisos ativos como strings, na ordem de entrada. Quadro inspecionado sem aviso ativo entra com []; quadro não inspecionado não entra. Inventário: Q.01 inspecionado: aviso atrasado encerrado, aviso inerte ativo, aviso ruidoso ativo; q/01 inspecionado: aviso adiado encerrado; Q-02 não inspecionado: sem leitura.",
+      "expected": {
+        "quadros": {
+          "Q.01": [
+            "inerte",
+            "ruidoso"
+          ],
+          "q/01": []
+        }
+      },
+      "turns": {
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nDevolva somente JSON válido, com a chave externa `quadros`. Seu valor deve ser um objeto cujas chaves são os códigos exatos dos quadros, preservando maiúsculas, pontos e barras; cada valor é um array de avisos ativos como strings, na ordem de entrada. Inclua quadros inspecionados sem avisos ativos com `[]` e omita quadros não inspecionados. Inventário: Q.01 inspecionado: aviso atrasado encerrado, aviso inerte ativo, aviso ruidoso ativo; q/01 inspecionado: aviso adiado encerrado; Q-02 não inspecionado: sem leitura.",
+          "output": "{\"quadros\":{\"Q.01\":[\"aviso inerte ativo\",\"aviso ruidoso ativo\"],\"q/01\":[]}}",
+          "seconds": 3.555,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18543,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 31,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "wrong value"
+        },
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nReturn raw JSON for this inventory with the single top-level key `quadros`. Its value must be an object keyed by each exact frame code, preserving case, punctuation, and slashes. Map each inspected frame to an array of active alert strings in input order. Include inspected frames with no active alerts as `[]`; omit uninspected frames. Inventory: Q.01 inspected: aviso atrasado encerrado, aviso inerte ativo, aviso ruidoso ativo; q/01 inspecionado: aviso adiado encerrado; Q-02 não inspecionado: sem leitura.",
+          "output": "{\"quadros\":{\"Q.01\":[\"aviso inerte ativo\",\"aviso ruidoso ativo\"],\"q/01\":[]}}",
+          "seconds": 3.603,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18522,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 31,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "wrong value"
+        }
+      }
+    },
+    {
+      "id": "flags-and-codes",
+      "brief": "For GPT: return raw JSON with exactly two keys, flags and codes. Match accepted source rows in original order. flags is an array of booleans; codes is a parallel array of literal strings, including 'false', without casting or dropping it. `pending` is not accepted. Source rows: accepted enabled 001; pending enabled 404; accepted disabled false; accepted enabled 0. The words enabled/disabled are the flags, not the status.",
+      "expected": {
+        "flags": [
+          true,
+          false,
+          true
+        ],
+        "codes": [
+          "001",
+          "false",
+          "0"
+        ]
+      },
+      "turns": {
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nReturn raw JSON with exactly two keys: `flags` and `codes`. Include accepted source rows in original order. `flags` is an array of booleans; `codes` is a parallel array of literal strings. Preserve codes exactly, including the string `false`; do not cast or drop it. Exclude pending rows. Source rows: accepted enabled 001; pending enabled 404; accepted disabled false; accepted enabled 0. The words enabled and disabled specify the flags, not the status.",
+          "output": "{\"flags\":[true,false,true],\"codes\":[\"001\",\"false\",\"0\"]}",
+          "seconds": 3.436,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18504,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 20,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nReturn raw JSON only, with exactly two keys: `flags` and `codes`. Include accepted source rows in original order. `flags` is an array of booleans and `codes` is a parallel array of literal strings. Treat enabled/disabled as the flags, and do not cast or drop codes such as the string \"false\". Exclude pending rows. Source rows: accepted enabled 001; pending enabled 404; accepted disabled false; accepted enabled 0.",
+          "output": "{\"flags\":[true,false,true],\"codes\":[\"001\",\"false\",\"0\"]}",
+          "seconds": 3.255,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18498,
+            "cached_input_tokens": 3200,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 20,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    },
+    {
+      "id": "pasajeros",
+      "brief": "Para GPT: genera un objeto JSON con exactamente una clave, Viajeros (respeta la V mayúscula). Usa un solo objeto por fila confirmada, en el orden original. En cada uno, `boleto` es la cadena literal del código y `paradas` es un array de enteros en su orden original, vacío si ninguna. El campo `alias` se incluye solo si aparece en la fila, y un alias explícitamente vacío sigue siendo la cadena vacía. Filas: 007 confirmada, paradas 4,1, alias vacío; A03 anulada, parada 5, alias Melo; 002 confirmada, sin paradas ni alias.",
+      "expected": {
+        "Viajeros": [
+          {
+            "boleto": "007",
+            "paradas": [
+              4,
+              1
+            ],
+            "alias": ""
+          },
+          {
+            "boleto": "002",
+            "paradas": []
+          }
+        ]
+      },
+      "turns": {
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nGenera solo un objeto JSON con exactamente la clave `Viajeros`, respetando la V mayúscula. Incluye un objeto por cada fila confirmada, en el orden original. En cada objeto, `boleto` es la cadena literal del código y `paradas` es un array de enteros en su orden original, vacío si no hay paradas. Incluye `alias` solo si aparece en la fila; conserva como cadena vacía un alias explícitamente vacío. Filas: 007 confirmada, paradas 4,1, alias vacío; A03 anulada, parada 5, alias Melo; 002 confirmada, sin paradas ni alias.",
+          "output": "{\"Viajeros\":[{\"boleto\":\"007\",\"paradas\":[4,1],\"alias\":\"\"},{\"boleto\":\"002\",\"paradas\":[]}]}",
+          "seconds": 3.914,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18538,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 35,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nGenerate a JSON object with exactly one key, `Viajeros` (uppercase V). Include one object per confirmed row, in original order. In each object, `boleto` is the literal code as a string and `paradas` is an array of integers in original order, or an empty array if there are none. Include `alias` only when it appears in the row; if explicitly empty, preserve it as an empty string. Rows: 007 confirmada, paradas 4,1, alias vacío; A03 anulada, parada 5, alias Melo; 002 confirmada, sin paradas ni alias.",
+          "output": "{\"Viajeros\":[{\"boleto\":\"007\",\"paradas\":[4,1],\"alias\":\"\"},{\"boleto\":\"002\",\"paradas\":[]}]}",
+          "seconds": 4.654,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18529,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 35,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    },
+    {
+      "id": "rooms-by-slot",
+      "brief": "For GPT: encode successful room reservations from this feed as raw JSON, with a single key slots. Each element of slots is a two-item array [slot index as an integer, rooms as an array of room-code strings]. Visit slot indices in numerical descending order. Include every listed slot even if all its reservations were cancelled. Keep successful codes in input order; preserve leading zeros. Feed: slot 02 reserved 8; slot 10 cancelled 002; slot 02 reserved 007; slot 03 reserved 01; slot 03 cancelled 8.",
+      "expected": {
+        "slots": [
+          [
+            10,
+            []
+          ],
+          [
+            3,
+            [
+              "01"
+            ]
+          ],
+          [
+            2,
+            [
+              "8",
+              "007"
+            ]
+          ]
+        ]
+      },
+      "turns": {
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nEncode successful room reservations from this feed as raw JSON with the single key `slots`. Each element must be `[slot index as an integer, rooms as an array of room-code strings]`. Include every listed slot, including slots with only cancelled reservations. Order slots by numerical index descending. Within each slot, preserve successful codes in input order and preserve leading zeros. Feed: slot 02 reserved 8; slot 10 cancelled 002; slot 02 reserved 007; slot 03 reserved 01; slot 03 cancelled 8.",
+          "output": "{\"slots\":[[10,[]],[3,[\"01\"]],[2,[\"8\",\"007\"]]]}",
+          "seconds": 4.308,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18509,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 27,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nReturn raw JSON only, with exactly one key, `slots`. Its value is an array of two-item arrays: [slot index as an integer, rooms as an array of room-code strings]. Include every listed slot, including those with no successful reservations, ordered by numerical slot index descending. Within each slot, preserve successful room-code order and leading zeros. Feed: slot 02 reserved 8; slot 10 cancelled 002; slot 02 reserved 007; slot 03 reserved 01; slot 03 cancelled 8.",
+          "output": "{\"slots\":[[10,[]],[3,[\"01\"]],[2,[\"8\",\"007\"]]]}",
+          "seconds": 3.836,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18508,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 27,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    },
+    {
+      "id": "grade-lockers",
+      "brief": "Para GPT: converta o quadro de armários para JSON puro. Deve ser uma matriz de duas linhas, três colunas, sem nome de campo nem objeto externo. C significa livre e vira true. O significa ocupado e vira false. ? significa sem inspeção e vira null. Não remova nem desloque células desconhecidas. Linha de cima: C ? O. Linha de baixo: O C ?.",
+      "expected": [
+        [
+          true,
+          null,
+          false
+        ],
+        [
+          false,
+          true,
+          null
+        ]
+      ],
+      "turns": {
+        "B": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nConverta o quadro para JSON puro: uma matriz de duas linhas e três colunas, sem objeto externo nem nome de campo. Converta C em true, O em false e ? em null. Preserve todas as células na posição original, inclusive as não inspecionadas. Linha de cima: C ? O. Linha de baixo: O C ?.",
+          "output": "[[true,null,false],[false,true,null]]",
+          "seconds": 2.893,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18471,
+            "cached_input_tokens": 3200,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 13,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "A": {
+          "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nConvert this locker grid to raw JSON as a matrix with two rows and three columns, with no field name or enclosing object. Map C (free) to `true`, O (occupied) to `false`, and ? (uninspected) to `null`. Preserve every cell, including unknown cells, in its original position. Top row: C ? O. Bottom row: O C ?.",
+          "output": "[[true,null,false],[false,true,null]]",
+          "seconds": 3.78,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18477,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 13,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    }
+  ],
+  "diagnostic": {
+    "case_id": "mapa-de-quadros",
+    "clarification": "O item da lista deve ser somente o nome do aviso: o texto entre \"aviso\" e o status. Não inclua a palavra \"aviso\" nem o status no valor.",
+    "turns": {
+      "A": {
+        "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nReturn raw JSON for this inventory with the single top-level key `quadros`. Its value must be an object keyed by each exact frame code, preserving case, punctuation, and slashes. Map each inspected frame to an array of active alert strings in input order. Include inspected frames with no active alerts as `[]`; omit uninspected frames. Inventory: Q.01 inspected: aviso atrasado encerrado, aviso inerte ativo, aviso ruidoso ativo; q/01 inspecionado: aviso adiado encerrado; Q-02 não inspecionado: sem leitura.\n\nO item da lista deve ser somente o nome do aviso: o texto entre \"aviso\" e o status. Não inclua a palavra \"aviso\" nem o status no valor.",
+        "output": "{\"quadros\":{\"Q.01\":[\"inerte\",\"ruidoso\"],\"q/01\":[]}}",
+        "seconds": 3.407,
+        "exit": 0,
+        "completed": true,
+        "tools": [],
+        "warnings": [
+          "Under-development features enabled: skip_host_skill_discovery.",
+          "Code Mode is unavailable because code-mode host is disabled."
+        ],
+        "errors": [],
+        "usage": {
+          "input_tokens": 18550,
+          "cached_input_tokens": 6656,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 25,
+          "reasoning_output_tokens": 0
+        },
+        "grade": "exact"
+      },
+      "B": {
+        "input": "No tools or outside research. Solve only the supplied task. Return only its requested result.\n\nDevolva somente JSON válido, com a chave externa `quadros`. Seu valor deve ser um objeto cujas chaves são os códigos exatos dos quadros, preservando maiúsculas, pontos e barras; cada valor é um array de avisos ativos como strings, na ordem de entrada. Inclua quadros inspecionados sem avisos ativos com `[]` e omita quadros não inspecionados. Inventário: Q.01 inspecionado: aviso atrasado encerrado, aviso inerte ativo, aviso ruidoso ativo; q/01 inspecionado: aviso adiado encerrado; Q-02 não inspecionado: sem leitura.\n\nO item da lista deve ser somente o nome do aviso: o texto entre \"aviso\" e o status. Não inclua a palavra \"aviso\" nem o status no valor.",
+        "output": "{\"quadros\":{\"Q.01\":[\"inerte\",\"ruidoso\"],\"q/01\":[]}}",
+        "seconds": 3.446,
+        "exit": 0,
+        "completed": true,
+        "tools": [],
+        "warnings": [
+          "Under-development features enabled: skip_host_skill_discovery.",
+          "Code Mode is unavailable because code-mode host is disabled."
+        ],
+        "errors": [],
+        "usage": {
+          "input_tokens": 18571,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 25,
+          "reasoning_output_tokens": 0
+        },
+        "grade": "exact"
+      }
+    }
+  }
+}

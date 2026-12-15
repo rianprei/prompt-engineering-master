@@ -1,0 +1,224 @@
+corpus	localizador	rotulo	decisao	catalogo	nota
+Prompt Report v6 • fig. 2.2	2.2.1.3	Emotion Prompting	coberto	Emotion Prompting (EmotionPrompt)	—
+Prompt Report v6 • fig. 2.2	2.2.1.3	Role Prompting	coberto	Role Prompting (persona prompting)	—
+Prompt Report v6 • fig. 2.2	2.2.1.3	Style Prompting	coberto	Style Prompting	—
+Prompt Report v6 • fig. 2.2	2.2.1.3	S2A	coberto	System 2 Attention (S2A)	—
+Prompt Report v6 • fig. 2.2	2.2.1.3	Zero-Shot	coberto	Zero-Shot Prompting	—
+Prompt Report v6 • fig. 2.2	2.2.1.3	SimToM	coberto	SimToM	—
+Prompt Report v6 • fig. 2.2	2.2.1.3	RaR	coberto	Rephrase and Respond (RaR)	—
+Prompt Report v6 • fig. 2.2	2.2.1.3	RE2	coberto	Re-reading (RE2)	—
+Prompt Report v6 • fig. 2.2	2.2.1.3	Self-Ask	coberto	Self-Ask	—
+Prompt Report v6 • fig. 2.2	2.2.1.2	Exemplar Generation	agrupado	Self-Generated In-Context Learning (SG-ICL)	Família com SG-ICL como um método, não sinônimo.
+Prompt Report v6 • fig. 2.2	2.2.1.2	SG-ICL	coberto	Self-Generated In-Context Learning (SG-ICL)	—
+Prompt Report v6 • fig. 2.2	2.2.1.1	Exemplar Ordering	coberto	Exemplar Ordering	—
+Prompt Report v6 • fig. 2.2	2.2.1	Few-Shot	coberto	Few-Shot Prompting	—
+Prompt Report v6 • fig. 2.2	2.2.1.2	Exemplar Selection	agrupado	Similarity-Based Exemplar Selection (KNN); Vote-K	Ramo com estratégias distintas de seleção.
+Prompt Report v6 • fig. 2.2	2.2.1.2	KNN	coberto	Similarity-Based Exemplar Selection (KNN)	—
+Prompt Report v6 • fig. 2.2	2.2.1.2	Vote-K	coberto	Vote-K	—
+Prompt Report v6 • fig. 2.2	2.2.1.1	Instruction Selection	agrupado	Few-Shot Design Decisions	Decisão de design; escolher a instrução de tarefa.
+Prompt Report v6 • fig. 2.2	2.2.2.1	Analogical Prompting	coberto	Analogical Prompting	—
+Prompt Report v6 • fig. 2.2	2.2.2.1	Step-Back Prompting	coberto	Step-Back Prompting	—
+Prompt Report v6 • fig. 2.2	2.2.2.1	Zero-Shot CoT	coberto	Zero-Shot CoT	—
+Prompt Report v6 • fig. 2.2	2.2.2.1	Thread-of-Thought (ThoT)	coberto	Thread-of-Thought (ThoT)	—
+Prompt Report v6 • fig. 2.2	2.2.2.1	Tab-CoT	coberto	Tabular Chain-of-Thought (Tab-CoT)	—
+Prompt Report v6 • fig. 2.2	2.2.2	Thought Generation	não é técnica distinta		Ramo, não uma técnica única.
+Prompt Report v6 • fig. 2.2	2.2.2	Chain-of-Thought (CoT)	coberto	Chain-of-Thought (CoT)	—
+Prompt Report v6 • fig. 2.2	2.2.2.2	Active-Prompt	coberto	Active-Prompt	—
+Prompt Report v6 • fig. 2.2	2.2.2.2	Auto-CoT	coberto	Automatic Chain-of-Thought (Auto-CoT)	—
+Prompt Report v6 • fig. 2.2	2.2.2.2	Complexity-Based	agrupado	Complexity-Based Example Selection	A linha existente descreve seleção; o survey também descreve votação entre cadeias longas.
+Prompt Report v6 • fig. 2.2	2.2.2.2	Contrastive	coberto	Contrastive CoT	—
+Prompt Report v6 • fig. 2.2	2.2.2.2	Few-Shot CoT	coberto	Few-Shot CoT	—
+Prompt Report v6 • fig. 2.2	2.2.2.2	Memory-of-Thought	coberto	Memory-of-Thought Prompting	—
+Prompt Report v6 • fig. 2.2	2.2.2.2	Uncertainty-Routed CoT	incorporado	Uncertainty-Routed CoT	Subiu de não verificado após leitura de Gemini §10.2.
+Prompt Report v6 • fig. 2.2	2.2.1.2	Prompt Mining	coberto	Prompt Mining	—
+Prompt Report v6 • fig. 2.2	6.2.3.3	AutoDiCoT	incorporado	Automatic Directed CoT (AutoDiCoT)	Combinação do estudo de caso do survey; não é Auto-CoT puro.
+Prompt Report v6 • fig. 2.2	2.2.4	COSP	coberto	Consistency-based Self-Adaptive Prompting (COSP)	—
+Prompt Report v6 • fig. 2.2	2.2.4	DENSE	coberto	Demonstration Ensembling (DENSE)	—
+Prompt Report v6 • fig. 2.2	2.2.4	DiVeRSe	coberto	DiVeRSe	—
+Prompt Report v6 • fig. 2.2	2.2.4	Max Mutual Information	coberto	Max Mutual Information Method	—
+Prompt Report v6 • fig. 2.2	2.2.4	Meta-CoT	coberto	Meta-Reasoning over Multiple CoTs	Neste diagrama: Yoran; não é Meta-Prompting genérico.
+Prompt Report v6 • fig. 2.2	2.2.4	MoRE	coberto	Mixture of Reasoning Experts (MoRE)	—
+Prompt Report v6 • fig. 2.2	2.2.4	Ensembling	não é técnica distinta		Ramo de agregação.
+Prompt Report v6 • fig. 2.2	2.2.4	Self-Consistency	coberto	Self-Consistency	—
+Prompt Report v6 • fig. 2.2	2.2.4	Universal Self-Consistency	coberto	Universal Self-Consistency	—
+Prompt Report v6 • fig. 2.2	2.2.4	USP	coberto	Universal Self-Adaptive Prompting (USP)	—
+Prompt Report v6 • fig. 2.2	2.2.4	Prompt Paraphrasing	coberto	Prompt Paraphrasing	—
+Prompt Report v6 • fig. 2.2	2.2.5	Chain-of-Verification	coberto	Chain-of-Verification (CoVe)	—
+Prompt Report v6 • fig. 2.2	2.2.5	Self-Calibration	coberto	Self-Calibration	—
+Prompt Report v6 • fig. 2.2	2.2.5	Self-Refine	coberto	Self-Refine	—
+Prompt Report v6 • fig. 2.2	2.2.5	Self-Criticism	não é técnica distinta		Ramo de verificação/refino.
+Prompt Report v6 • fig. 2.2	2.2.5	Self-Verification	coberto	Self-Verification	—
+Prompt Report v6 • fig. 2.2	2.2.5	ReverseCoT	coberto	Reversing Chain-of-Thought (RCoT)	Xue et al.: refaz o problema para verificar; não é o R-CoT de Deng et al. listado por Sahoo.
+Prompt Report v6 • fig. 2.2	2.2.5	Cumulative Reason.	coberto	Cumulative Reasoning	—
+Prompt Report v6 • fig. 2.2	2.2.3	DECOMP	coberto	Decomposed Prompting (DECOMP)	—
+Prompt Report v6 • fig. 2.2	2.2.3	Faithful CoT	coberto	Faithful Chain-of-Thought	—
+Prompt Report v6 • fig. 2.2	2.2.3	Least-to-Most	coberto	Least-to-Most Prompting	—
+Prompt Report v6 • fig. 2.2	2.2.3	Plan-and-Solve	coberto	Plan-and-Solve Prompting	—
+Prompt Report v6 • fig. 2.2	2.2.3	Decomposition	não é técnica distinta		Ramo de decomposição.
+Prompt Report v6 • fig. 2.2	2.2.3	Program-of-Thought	coberto	Program of Thoughts (PoT)	—
+Prompt Report v6 • fig. 2.2	2.2.3	Recurs.-of-Thought	coberto	Recursion-of-Thought	—
+Prompt Report v6 • fig. 2.2	2.2.3	Skeleton-of-Thought	coberto	Skeleton-of-Thought (SoT)	—
+Prompt Report v6 • fig. 2.2	2.2.3	Tree-of-Thought	coberto	Tree of Thoughts (ToT)	—
+Prompt Report v6 • fig. 2.2	2.2.3	Metacognitive	coberto	Metacognitive Prompting (MP)	—
+Prompt Report v6 • fig. 2.3	2.2.1.1	Exemplar Quantity	agrupado	Few-Shot Design Decisions	Fator de few-shot; mais exemplos não garantem ganho.
+Prompt Report v6 • fig. 2.3	2.2.1.1	Exemplar Ordering	coberto	Exemplar Ordering	—
+Prompt Report v6 • fig. 2.3	2.2.1.1	Exemplar Label Distribution	agrupado	Few-Shot Design Decisions; Selecting Balanced Demonstrations	Fator de few-shot e balanceamento de rótulos.
+Prompt Report v6 • fig. 2.3	2.2.1.1	Exemplar Label Quality	agrupado	Few-Shot Design Decisions	Fator; testar erros de rótulo no alvo.
+Prompt Report v6 • fig. 2.3	2.2.1.1	Exemplar Format	agrupado	Few-Shot Design Decisions	Fator de design do exemplo, não esquema da saída API.
+Prompt Report v6 • fig. 2.3	2.2.1.1	Exemplar Similarity	agrupado	Few-Shot Design Decisions; Similarity-Based Exemplar Selection (KNN)	Fator de similaridade, seleção por KNN é uma implementação.
+Prompt Report v6 • fig. 3.1	3.1.1	Chain-of-Thought	agrupado	Cross-Lingual Thought (XLT) Prompting; Cross-Lingual Self-Consistent Prompting (CLSP)	Ramo multilíngue, não a técnica textual genérica do capítulo 2.
+Prompt Report v6 • fig. 3.1	3.1.1	XLT	coberto	Cross-Lingual Thought (XLT) Prompting	—
+Prompt Report v6 • fig. 3.1	3.1.1	CLSP	coberto	Cross-Lingual Self-Consistent Prompting (CLSP)	—
+Prompt Report v6 • fig. 3.1	3.1.2	In-Context Learning	agrupado	X-InSTA Prompting; In-CLT (Cross-lingual Transfer) Prompting	Ramo, exemplos no idioma-alvo ou transferidos.
+Prompt Report v6 • fig. 3.1	3.1.2	X-InSTA	coberto	X-InSTA Prompting	—
+Prompt Report v6 • fig. 3.1	3.1.2	In-CLT	coberto	In-CLT (Cross-lingual Transfer) Prompting	—
+Prompt Report v6 • fig. 3.1	3.1.2.1	In-Context Ex. Selection	agrupado	PARC (Prompts Augmented by Retrieval Cross-lingually); Similarity-Based Exemplar Selection (KNN)	Ramo de seleção multilíngue, com pelo menos dois critérios.
+Prompt Report v6 • fig. 3.1	3.1.2.1	PARC	coberto	PARC (Prompts Augmented by Retrieval Cross-lingually)	—
+Prompt Report v6 • fig. 3.1	3.1.2.1	Semantically-Aligned	agrupado	Similarity-Based Exemplar Selection (KNN); Few-Shot Design Decisions	Seleção por proximidade; não equivale a um novo algoritmo nomeado.
+Prompt Report v6 • fig. 3.1	3.1.2.1	Semantically-Distant	agrupado	Few-Shot Design Decisions	Estratégia de seleção por contraste, distinta da seleção por proximidade.
+Prompt Report v6 • fig. 3.1	3.1.4.1	Human-in-the-Loop	agrupado	Interactive-Chain-Prompting (ICP); Iterative Prompting (translation)	Ramo de interação e iteração em tradução.
+Prompt Report v6 • fig. 3.1	3.1.4.1	Interactive Chain	coberto	Interactive-Chain-Prompting (ICP)	—
+Prompt Report v6 • fig. 3.1	3.1.4.1	Iterative	coberto	Iterative Prompting (translation)	—
+Prompt Report v6 • fig. 3.1	3.1.4	Translation	não é técnica distinta		Ramo de aplicação, não uma técnica.
+Prompt Report v6 • fig. 3.1	3.1.4	Chain-of-Dictionary	coberto	Chain-of-Dictionary	—
+Prompt Report v6 • fig. 3.1	3.1.4	DecoMT	coberto	Decomposed Prompting for Machine Translation (DecoMT)	—
+Prompt Report v6 • fig. 3.1	3.1.4	DiPMT	coberto	Dictionary-based Prompting for Machine Translation (DiPMT)	—
+Prompt Report v6 • fig. 3.1	3.1.4	MAPS	coberto	Multi-Aspect Prompting and Selection (MAPS)	—
+Prompt Report v6 • fig. 3.1	3.1	Translate First Prompting	coberto	Translate-First Prompting	—
+Prompt Report v6 • fig. 3.1	3.1	External MT Systems	agrupado	Translate-First Prompting	Implementação do estágio de tradução por ferramenta externa.
+Prompt Report v6 • fig. 3.1	3.1	Standard LLMs	agrupado	Translate-First Prompting	Variante de implementação da tradução prévia.
+Prompt Report v6 • fig. 3.1	3.1	Multilingual LLMs	agrupado	Translate-First Prompting	Variante de implementação da tradução prévia.
+Prompt Report v6 • fig. 3.1	3.1.3	Prompt Language	agrupado	Prompt Template Language Selection (English or task-language template)	Eixo de escolha de idioma do template.
+Prompt Report v6 • fig. 3.1	3.1.3	English	agrupado	Prompt Template Language Selection (English or task-language template)	Valor do eixo de idioma, não técnica separada.
+Prompt Report v6 • fig. 3.1	3.1.3	Task Language	agrupado	Prompt Template Language Selection (English or task-language template)	Valor do eixo de idioma, não técnica separada.
+Prompt Report v6 • fig. 3.2	3.2.1	Image	não é técnica distinta		Ramo de modalidade.
+Prompt Report v6 • fig. 3.2	3.2.1.2	MM. CoT	coberto	Multimodal Chain-of-Thought (Multimodal CoT)	—
+Prompt Report v6 • fig. 3.2	3.2.1.2	Chain-of-Images	coberto	Chain-of-Images (CoI)	—
+Prompt Report v6 • fig. 3.2	3.2.1.2	Duty Distinct CoT	coberto	Duty Distinct Chain-of-Thought (DDCoT)	—
+Prompt Report v6 • fig. 3.2	3.2.1.2	MM Graph-of-Thought	incorporado	Multimodal Graph-of-Thought	ScienceQA está no paper primário; não é o mesmo GoT de Besta.
+Prompt Report v6 • fig. 3.2	3.2.1.1	Multimodal ICL	agrupado	Paired-Image Prompting; Image-as-Text Prompting	Ramo que agrega demonstrações visuais ou convertidas em texto.
+Prompt Report v6 • fig. 3.2	3.2.1.1	Image-as-Text Prompt	coberto	Image-as-Text Prompting	—
+Prompt Report v6 • fig. 3.2	3.2.1.1	Paired-Image Prompt	coberto	Paired-Image Prompting	—
+Prompt Report v6 • fig. 3.2	3.2.1	Negative Prompt	coberto	Negative Prompting	—
+Prompt Report v6 • fig. 3.2	3.2.1	Prompt Modifiers	coberto	Prompt Modifiers	—
+Prompt Report v6 • fig. 3.2	3.2.4	Segmentation Prompting	incorporado	Segmentation Prompting (SAM)	Método concreto confirmado em SAM; não equivale ao conjunto de métodos da seção.
+Prompt Report v6 • fig. 3.2	3.2.3	Video	não é técnica distinta		Ramo de modalidade.
+Prompt Report v6 • fig. 3.2	3.2.3.1	Video Gen.	incorporado	Shot-Based Video Prompting	Guia oficial complementa o rótulo de família do survey.
+Prompt Report v6 • fig. 3.2	3.2.5	3D Prompting	incorporado	Text-to-3D via DreamFusion; Text-Guided 3D Texturing (TEXTure)	Duas implementações verificadas; não é tradução de todas as referências 3D.
+Prompt Report v6 • prosa	3.2.2	Audio Prompting	incorporado	Audio In-Context Learning (Audio Flamingo); Timecoded Audio Transcription	Áudio não aparece no diagrama 3.2; a seção em prosa cita ICL de áudio e resultados mistos.
+Prompt Report v6 • fig. 4.1	4.1.1	Tool Use Agents	não é técnica distinta		Ramo de ferramentas, não uma técnica.
+Prompt Report v6 • fig. 4.1	4.1.1	CRITIC	coberto	Self-Correcting with Tool-Interactive Critiquing (CRITIC)	—
+Prompt Report v6 • fig. 4.1	4.1.1	MRKL Sys.	coberto	MRKL System (Modular Reasoning, Knowledge and Language)	—
+Prompt Report v6 • fig. 4.1	4.1.2	Code-Based Agents	não é técnica distinta		Ramo de agentes de código.
+Prompt Report v6 • fig. 4.1	4.1.2	PAL	coberto	Program-Aided Language Models (PAL)	—
+Prompt Report v6 • fig. 4.1	4.1.2	ToRA	coberto	Tool-Integrated Reasoning Agent (ToRA)	—
+Prompt Report v6 • fig. 4.1	4.1.2	Task Weaver	coberto	TaskWeaver	—
+Prompt Report v6 • fig. 4.1	4.1.3	Observation-Based Agents	não é técnica distinta		Ramo de interação com ambiente.
+Prompt Report v6 • fig. 4.1	4.1.3	ReAct	coberto	ReAct (Reasoning and Acting)	—
+Prompt Report v6 • fig. 4.1	4.1.3	Reflexion	coberto	Reflexion	—
+Prompt Report v6 • fig. 4.1	4.1.3.1	Lifelong Learn. Agents	não é técnica distinta		Ramo, não técnica única.
+Prompt Report v6 • fig. 4.1	4.1.3.1	Voyager	coberto	Voyager	—
+Prompt Report v6 • fig. 4.1	4.1.3.1	GITM	coberto	Ghost in the Minecraft (GITM)	—
+Prompt Report v6 • fig. 4.1	4.1.4	Retrieval Aug. Generation	coberto	Retrieval-Augmented Generation (RAG)	—
+Prompt Report v6 • fig. 4.1	4.1.4	IRCoT	coberto	Interleaving Retrieval with Chain-of-Thought (IRCoT)	—
+Prompt Report v6 • fig. 4.1	4.1.4	DSP	coberto	Demonstrate-Search-Predict	Nesta figura é Demonstrate-Search-Predict, não Directional Stimulus Prompting.
+Prompt Report v6 • fig. 4.1	4.1.4	Verify-and-Edit	coberto	Verify-and-Edit	—
+Prompt Report v6 • fig. 4.1	4.1.4	Iterative Retrieval Aug.	agrupado	Active Retrieval Augmentation (FLARE); Imitate, Retrieve, Paraphrase (IRP)	Ramo; FLARE e IRP são exemplos explícitos em §4.1.4.
+Prompt Report v6 • fig. 4.2	4.2.1	Prompting Techniques	não é técnica distinta		Ramo para construir um juiz.
+Prompt Report v6 • fig. 4.2	4.2.1	Chain-Of-Thought	agrupado	Chain-of-Thought (CoT); G-Eval	CoT aplicado como parte da avaliação, não evidência de qualidade do juiz.
+Prompt Report v6 • fig. 4.2	4.2.1	In-Context Learning	coberto	Few-Shot Prompting	—
+Prompt Report v6 • fig. 4.2	4.2.1	Model-Gen. Guidelines	coberto	Model-Generated Evaluation Guidelines (AutoCalibrate)	—
+Prompt Report v6 • fig. 4.2	4.2.1	Role-Based Evaluation	coberto	Role-based Evaluation	—
+Prompt Report v6 • fig. 4.2	4.2.2	Output Format	agrupado	Judge Output Scales (linear, binary, Likert); XML or JSON Styling of Judge Output	Ramo de escalas e serialização.
+Prompt Report v6 • fig. 4.2	4.2.2	Binary Score	agrupado	Judge Output Scales (linear, binary, Likert)	Valor do eixo de escala.
+Prompt Report v6 • fig. 4.2	4.2.2	Likert Scale	agrupado	Judge Output Scales (linear, binary, Likert)	Valor do eixo de escala.
+Prompt Report v6 • fig. 4.2	4.2.2	Linear Scale	agrupado	Judge Output Scales (linear, binary, Likert)	Valor do eixo de escala.
+Prompt Report v6 • fig. 4.2	4.2.2	Styling	coberto	XML or JSON Styling of Judge Output	—
+Prompt Report v6 • fig. 4.2	4.2.3	Prompting Frameworks	não é técnica distinta		Ramo de metodologias de juiz.
+Prompt Report v6 • fig. 4.2	4.2.3	LLM-EVAL	coberto	LLM-EVAL	—
+Prompt Report v6 • fig. 4.2	4.2.3	G-EVAL	coberto	G-Eval	—
+Prompt Report v6 • fig. 4.2	4.2.3	ChatEval	coberto	ChatEval	—
+Prompt Report v6 • fig. 4.2	4.2.4	Other Methodologies	não é técnica distinta		Ramo residual, não técnica.
+Prompt Report v6 • fig. 4.2	4.2.4	Batch Prompting	coberto	Batch Prompting for Evaluation	Uso para julgar vários itens; não é a API assíncrona de processamento.
+Prompt Report v6 • fig. 4.2	4.2.4	Pairwise Evaluation	coberto	Pairwise Evaluation	—
+Prompt Report v6 • fig. 5.2	5.2.4	Ambiguity	não é técnica distinta		Ramo temático.
+Prompt Report v6 • fig. 5.2	5.2.4	Ambig. Demonstrations	coberto	Ambiguous Demonstrations	—
+Prompt Report v6 • fig. 5.2	5.2.4	Question Clarification	coberto	Question Clarification	—
+Prompt Report v6 • fig. 5.2	5.2.3	Biases	não é técnica distinta		Ramo temático.
+Prompt Report v6 • fig. 5.2	5.2.3	AttrPrompt	coberto	AttrPrompt	—
+Prompt Report v6 • fig. 5.2	5.2.3	Cultural Awareness	coberto	Cultural Awareness	—
+Prompt Report v6 • fig. 5.2	5.2.3	Demonstration Sel.	agrupado	Selecting Balanced Demonstrations	Seleção de exemplos para balanceamento de rótulos/grupos.
+Prompt Report v6 • fig. 5.2	5.2.3	Vanilla Prompting	coberto	Vanilla Prompting (bias baseline)	—
+Prompt Report v6 • fig. 5.2	5.2.2	Calibration	agrupado	Self-Calibration; Verbalized Score (verbalized confidence)	Ramo de práticas e medidas de confiança.
+Prompt Report v6 • fig. 5.2	5.2.2	Sycophancy	conceitual	Sycophancy	Falha observável, não instrução.
+Prompt Report v6 • fig. 5.2	5.2.2	Verbalized Score	coberto	Verbalized Score (verbalized confidence)	—
+Prompt Report v6 • fig. 5.2	5.2.1	Prompt Sensitivity	coberto	Prompt Sensitivity (small changes, task format, prompt drift)	—
+Prompt Report v6 • fig. 5.2	5.2.1	Few-Shot Ordering	coberto	Exemplar Ordering	—
+Prompt Report v6 • fig. 5.2	5.2.1	Prompt Drift	agrupado	Prompt Sensitivity (small changes, task format, prompt drift)	Modo de falha em atualizações; não é método de prompting.
+Prompt Report v6 • fig. 5.2	5.2.1	Prompt Wording	agrupado	Prompt Sensitivity (small changes, task format, prompt drift)	Fator de sensibilidade.
+Prompt Report v6 • fig. 5.2	5.2.1	Task Format	agrupado	Prompt Sensitivity (small changes, task format, prompt drift)	Fator de sensibilidade.
+Sahoo v2 • §2	2.1.1	Zero-Shot Prompting	coberto	Zero-Shot Prompting	—
+Sahoo v2 • §2	2.1.2	Few-Shot Prompting	coberto	Few-Shot Prompting	—
+Sahoo v2 • §2	2.2.1	Chain-of-Thought (CoT) Prompting	coberto	Chain-of-Thought (CoT)	—
+Sahoo v2 • §2	2.2.2	Automatic Chain-of-Thought (Auto-CoT) Prompting	coberto	Automatic Chain-of-Thought (Auto-CoT)	—
+Sahoo v2 • §2	2.2.3	Self-Consistency	coberto	Self-Consistency	—
+Sahoo v2 • §2	2.2.4	Logical Chain-of-Thought (LogiCoT) Prompting	coberto	Logical Chain-of-Thought (LogiCoT)	—
+Sahoo v2 • §2	2.2.5	Chain-of-Symbol (CoS) Prompting	coberto	Chain-of-Symbol (CoS) Prompting	—
+Sahoo v2 • §2	2.2.6	Tree-of-Thoughts (ToT) Prompting	coberto	Tree of Thoughts (ToT)	—
+Sahoo v2 • §2	2.2.7	Graph-of-Thoughts (GoT) Prompting	coberto	Graph of Thoughts (GoT)	—
+Sahoo v2 • §2	2.2.8	System 2 Attention (S2A) Prompting	coberto	System 2 Attention (S2A)	—
+Sahoo v2 • §2	2.2.9	Thread of Thought (ThoT) Prompting	coberto	Thread-of-Thought (ThoT)	—
+Sahoo v2 • §2	2.2.10	Chain-of-Table Prompting	coberto	Chain-of-Table	—
+Sahoo v2 • §2	2.2.11	Self-Refine Prompting	coberto	Self-Refine	—
+Sahoo v2 • §2	2.2.12	Code Prompting	coberto	Code Prompting	—
+Sahoo v2 • §2	2.2.13	Self-Harmonized Chain-of-Thought (ECHO) Prompting	coberto	Self-Harmonized Chain of Thought (ECHO)	—
+Sahoo v2 • §2	2.2.14	Logic-of-thought Prompting	coberto	Logic-of-Thought	—
+Sahoo v2 • §2	2.2.15	Instance-adaptive Prompting (IAP)	coberto	Instance-Adaptive Prompting (IAP)	—
+Sahoo v2 • §2	2.2.16	End-to End DAG-Path (EEDP) Prompting	coberto	End-to-End DAG-Path (EEDP)	—
+Sahoo v2 • §2	2.2.17	Layer-of-Thoughts (LoT) Prompting	coberto	Layer-of-Thoughts (LoT)	—
+Sahoo v2 • §2	2.2.18	Narrative-of-Thought (NoT) Prompting	coberto	Narrative-of-Thought (NoT)	—
+Sahoo v2 • §2	2.2.19	Buffer of Thoughts (BoT) Prompting	coberto	Buffer of Thoughts (BoT)	—
+Sahoo v2 • §2	2.2.20	Contrastive Denoising with Noisy Chain-of-Thought (CD-CoT) Prompting	coberto	Contrastive Denoising with Noisy CoT (CD-CoT)	—
+Sahoo v2 • §2	2.2.21	Reverse Chain-of-Thought (R-CoT) Prompting	coberto	Reverse Chain-of-Thought (R-CoT)	Deng et al.: geração de problemas de geometria; não é o ReverseCoT da fig. 2.2 do Prompt Report.
+Sahoo v2 • §2	2.2.22	Chain of Draft (CoD) Prompting	coberto	Chain-of-Draft (CoD)	—
+Sahoo v2 • §2	2.3.1	Retrieval Augmented Generation (RAG)	coberto	Retrieval-Augmented Generation (RAG)	—
+Sahoo v2 • §2	2.3.2	ReAct Prompting	coberto	ReAct (Reasoning and Acting)	—
+Sahoo v2 • §2	2.3.3	Chain-of-Verification (CoVe) Prompting	coberto	Chain-of-Verification (CoVe)	—
+Sahoo v2 • §2	2.3.4	Chain-of-Note (CoN) Prompting	coberto	Chain-of-Note (CoN)	—
+Sahoo v2 • §2	2.3.5	Chain-of-Knowledge (CoK) Prompting	coberto	Chain-of-Knowledge (CoK)	—
+Sahoo v2 • §2	2.4.1	Active Prompting	coberto	Active-Prompt	—
+Sahoo v2 • §2	2.5.1	Automatic Prompt Engineer (APE)	coberto	Automatic Prompt Engineer (APE)	—
+Sahoo v2 • §2	2.6.1	Automatic Reasoning and Tool-use (ART)	coberto	Automatic Reasoning and Tool-use (ART)	—
+Sahoo v2 • §2	2.7.1	Contrastive Chain-of-Thought (CCoT) Prompting	coberto	Contrastive CoT	—
+Sahoo v2 • §2	2.8.1	Emotion Prompting	coberto	Emotion Prompting (EmotionPrompt)	—
+Sahoo v2 • §2	2.9.1	Scratchpad Prompting	coberto	Scratchpad Prompting (original form)	—
+Sahoo v2 • §2	2.9.2	Program of Thoughts (PoT) Prompting	coberto	Program of Thoughts (PoT)	—
+Sahoo v2 • §2	2.9.3	Structured Chain-of-Thought (SCoT) Prompting	coberto	Structured Chain-of-Thought (SCoT)	—
+Sahoo v2 • §2	2.9.4	Chain-of-Code (CoC) Prompting	coberto	Chain of Code (CoC)	—
+Sahoo v2 • §2	2.10.1	Optimization by Prompting (OPRO)	coberto	Optimization by PROmpting (OPRO)	—
+Sahoo v2 • §2	2.11.1	Rephrase and Respond (RaR) Prompting	coberto	Rephrase and Respond (RaR)	—
+Sahoo v2 • §2	2.12.1	Take a Step Back Prompting	coberto	Step-Back Prompting	—
+White et al. • tabela I	Tabela I	Meta Language Creation	coberto	Meta Language Creation	—
+White et al. • tabela I	Tabela I	Output Automater	coberto	Output Automater Pattern	—
+White et al. • tabela I	Tabela I	Persona	coberto	Persona or Role Prompting	—
+White et al. • tabela I	Tabela I	Visualization Generator	coberto	Visualization Generator	—
+White et al. • tabela I	Tabela I	Recipe	coberto	Recipe Pattern	—
+White et al. • tabela I	Tabela I	Template	coberto	Template Pattern	—
+White et al. • tabela I	Tabela I	Fact Check List	coberto	Fact Check List Pattern	—
+White et al. • tabela I	Tabela I	Reflection	coberto	Reflection Pattern	—
+White et al. • tabela I	Tabela I	Question Refinement	coberto	Question Refinement Pattern	—
+White et al. • tabela I	Tabela I	Alternative Approaches	coberto	Alternative Approaches Pattern	—
+White et al. • tabela I	Tabela I	Cognitive Verifier	coberto	Cognitive Verifier Pattern	—
+White et al. • tabela I	Tabela I	Refusal Breaker	conceitual	Refusal Breaker Pattern	Reconhecimento conceitual; nenhum procedimento de evasão.
+White et al. • tabela I	Tabela I	Flipped Interaction	coberto	Flipped Interaction Pattern	—
+White et al. • tabela I	Tabela I	Game Play	coberto	Game Play Pattern	—
+White et al. • tabela I	Tabela I	Infinite Generation	coberto	Infinite Generation Pattern	Rótulo histórico; em execução real imponha teto e condição de parada.
+White et al. • tabela I	Tabela I	Context Manager	coberto	Context Manager Pattern	—
+Cui et al. • tabela 3	Tabela 3	PromptPerfect	não é técnica distinta		Produto de otimização, não novo método atômico; oferta atual não foi checada.
+Cui et al. • tabela 3	Tabela 3	PromptIM	não é técnica distinta		Implementação de otimização iterativa; presença na tabela não comprova manutenção atual.
+Cui et al. • tabela 3	Tabela 3	Dspy	coberto	DSPy	Framework, não dica de redação.
+Cui et al. • tabela 3	Tabela 3	OpenPrompt	não é técnica distinta		Biblioteca para hard/soft prompts, não técnica atômica.
+Cui et al. • tabela 3	Tabela 3	Vertex AI	não é técnica distinta		Plataforma; não presuma disponibilidade de feature.
+Cui et al. • tabela 3	Tabela 3	PromptBench	não é técnica distinta		Ferramenta de avaliação de robustez, não uma técnica de formulação.
+Cui et al. • tabela 3	Tabela 3	AWS Bedrock	não é técnica distinta		Plataforma de avaliação, não uma técnica de formulação.
+Cui et al. • tabela 3	Tabela 3	Anthropic Claude	não é técnica distinta		Produto/fluxo interativo, não método de prompting.

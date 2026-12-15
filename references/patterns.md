@@ -43,6 +43,8 @@
 | 19 | **Prose prompt for Midjourney** | Full descriptive sentence | "subject, style, mood, lighting, composition, --ar 16:9 --v <current>" |
 | 20 | **Unlocked color/material/count on image gen** | "golden katana" (renders as dull, shadow-toned bronze — technically gold-hued but reads gray) | Use the Locked Attributes field from Template I — restate near the end, lock brightness/saturation not just hue, pair with an explicit negative, anchor multipliers to a visual comparison instead of a raw number |
 
+For extracted data, a type is not a value contract. “An array of alert strings” leaves IDs, names and full lines open. State which value to extract, and whether to preserve or transform the source text. If the brief does not decide and the distinction matters, ask instead of guessing.
+
 ---
 
 ## Scope Patterns
@@ -62,8 +64,8 @@
 
 | # | Pattern | Bad Example | Fixed |
 |---|---------|------------|-------|
-| 27 | **No audit contract for logic task** | "which approach is better?" | Ask for conclusion, assumptions, evidence, and checks (Template E). Models without native thinking only: add "Think through both approaches step by step before recommending." Reasoning models: see row 28 |
-| 28 | **Adding CoT to reasoning models** | "think step by step" sent to GPT-6 Astra or another reasoning model | Remove it — reasoning models think internally, CoT instructions degrade output |
+| 27 | **No audit contract for logic task** | "which approach is better?" | Ask for the conclusion, assumptions and checks (Template E). Request independent evidence when the result can be verified |
+| 28 | **Untested CoT on reasoning models** | Adding "think step by step" without a baseline | Start direct. Keep a scaffold only if a controlled test shows a benefit on this model and task |
 | 29 | **Expecting inter-session memory** | "you already know my project" | Always re-provide the Memory Block in every new session |
 | 30 | **Contradicting prior work** | New prompt ignores earlier architecture | Include Memory Block with all established decisions |
 | 31 | **No grounding rule for factual tasks** | "summarize what experts say about X" | "Use only information you are highly confident is accurate. Say [uncertain] if not." |

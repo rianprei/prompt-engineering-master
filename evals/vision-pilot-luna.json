@@ -1,0 +1,293 @@
+{
+  "started_utc": "2026-12-15T03:25:13+00:00",
+  "finished_utc": "2026-12-15T03:25:29+00:00",
+  "cli_version": "codex-cli 0.177.4",
+  "manifest_sha256": "60627da1cf0fea3eb9eaa3d4c76c20bf463ed22a9f3f0cf8dc4576ee70482578",
+  "difference": "Locate the exact row using its text label; then read only the cells that belong to that row. Preserve the printed characters. ",
+  "cases": [
+    {
+      "id": "dock-scan",
+      "file": "dock-scan.png",
+      "sha256": "c562eb27660f6d52bf7db3f700a78e1907c54c21d3afeff7075820cbf032c42c",
+      "rows": [
+        [
+          "D-11",
+          "R08Q",
+          17
+        ],
+        [
+          "D-17",
+          "R0BQ",
+          71
+        ],
+        [
+          "D-71",
+          "R8BQ",
+          11
+        ]
+      ],
+      "question": "What are the printed tag and count in bay D-17? Return JSON with exactly tag (string) and count (integer).",
+      "expected": {
+        "tag": "R0BQ",
+        "count": 71
+      },
+      "turns": {
+        "A": {
+          "input": "Use only the attached image. Return raw JSON without Markdown or tools. What are the printed tag and count in bay D-17? Return JSON with exactly tag (string) and count (integer).",
+          "output": "{\"tag\":\"R0BQ\",\"count\":71}",
+          "seconds": 3.257,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18811,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 15,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "B": {
+          "input": "Use only the attached image. Return raw JSON without Markdown or tools. Locate the exact row using its text label; then read only the cells that belong to that row. Preserve the printed characters. What are the printed tag and count in bay D-17? Return JSON with exactly tag (string) and count (integer).",
+          "output": "{\"tag\":\"R0BQ\",\"count\":71}",
+          "seconds": 3.698,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18836,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 15,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    },
+    {
+      "id": "lamp-readings",
+      "file": "lamp-readings.png",
+      "sha256": "c318e54653c35aee0f0410b9c89c77a1ea3a4fc15b8cb801f9408eafd36114cb",
+      "rows": [
+        [
+          "C05",
+          "0140",
+          86
+        ],
+        [
+          "C50",
+          "0410",
+          68
+        ],
+        [
+          "C55",
+          "0041",
+          88
+        ]
+      ],
+      "question": "Read station C50. Return JSON with exactly code (string) and reading (integer).",
+      "expected": {
+        "code": "0410",
+        "reading": 68
+      },
+      "turns": {
+        "B": {
+          "input": "Use only the attached image. Return raw JSON without Markdown or tools. Locate the exact row using its text label; then read only the cells that belong to that row. Preserve the printed characters. Read station C50. Return JSON with exactly code (string) and reading (integer).",
+          "output": "{\"code\":\"0410\",\"reading\":68}",
+          "seconds": 3.711,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18828,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 14,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "A": {
+          "input": "Use only the attached image. Return raw JSON without Markdown or tools. Read station C50. Return JSON with exactly code (string) and reading (integer).",
+          "output": "{\"code\":\"0410\",\"reading\":68}",
+          "seconds": 3.576,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18803,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 14,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    },
+    {
+      "id": "sample-inventory",
+      "file": "sample-inventory.png",
+      "sha256": "075ee30fed9ce07eb17db4e2b73bff17e80fe52fc2d1c832a6df884e48cd7f87",
+      "rows": [
+        [
+          "L-03",
+          "AX07",
+          27
+        ],
+        [
+          "L-30",
+          "AX70",
+          72
+        ],
+        [
+          "L-33",
+          "AX77",
+          22
+        ]
+      ],
+      "question": "Read drawer L-03. Return JSON with exactly lot (string) and units (integer).",
+      "expected": {
+        "lot": "AX07",
+        "units": 27
+      },
+      "turns": {
+        "A": {
+          "input": "Use only the attached image. Return raw JSON without Markdown or tools. Read drawer L-03. Return JSON with exactly lot (string) and units (integer).",
+          "output": "{\"lot\":\"AX07\",\"units\":27}",
+          "seconds": 3.217,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18801,
+            "cached_input_tokens": 6656,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 14,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "B": {
+          "input": "Use only the attached image. Return raw JSON without Markdown or tools. Locate the exact row using its text label; then read only the cells that belong to that row. Preserve the printed characters. Read drawer L-03. Return JSON with exactly lot (string) and units (integer).",
+          "output": "{\"lot\":\"AX07\",\"units\":27}",
+          "seconds": 3.368,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18826,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 14,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    },
+    {
+      "id": "label-register",
+      "file": "label-register.png",
+      "sha256": "d39d9bbf8122cbcb907a18e3634d04180344602c1b296e264862ef59e8c54ef2",
+      "rows": [
+        [
+          "N2",
+          "P090",
+          39
+        ],
+        [
+          "N22",
+          "P009",
+          93
+        ],
+        [
+          "N20",
+          "P099",
+          99
+        ]
+      ],
+      "question": "Read bin N22. Return JSON with exactly key (string) and stock (integer).",
+      "expected": {
+        "key": "P009",
+        "stock": 93
+      },
+      "turns": {
+        "B": {
+          "input": "Use only the attached image. Return raw JSON without Markdown or tools. Locate the exact row using its text label; then read only the cells that belong to that row. Preserve the printed characters. Read bin N22. Return JSON with exactly key (string) and stock (integer).",
+          "output": "{\"key\":\"P009\",\"stock\":93}",
+          "seconds": 3.191,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18825,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 14,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        },
+        "A": {
+          "input": "Use only the attached image. Return raw JSON without Markdown or tools. Read bin N22. Return JSON with exactly key (string) and stock (integer).",
+          "output": "{\"key\":\"P009\",\"stock\":93}",
+          "seconds": 5.51,
+          "exit": 0,
+          "completed": true,
+          "tools": [],
+          "warnings": [
+            "Under-development features enabled: skip_host_skill_discovery.",
+            "Code Mode is unavailable because code-mode host is disabled."
+          ],
+          "errors": [],
+          "usage": {
+            "input_tokens": 18800,
+            "cached_input_tokens": 13952,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 14,
+            "reasoning_output_tokens": 0
+          },
+          "grade": "exact"
+        }
+      }
+    }
+  ]
+}
