@@ -12,7 +12,9 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATALOG_PATH = os.path.join(ROOT, "references", "gemini-image-models.json")
+GEMINI_CATALOG = "references/gemini-image-models.json"
+STUDIO_MODELS = "references/studio-models.json"
+CATALOG_PATH = os.path.join(ROOT, GEMINI_CATALOG)
 # Image model IDs only: the catalog lists image models, so text models such as gemini-2.5-pro do not match.
 MODEL_ID = re.compile(r"gemini-(?:nano-banana|\d[a-z0-9.\-]*-image)[a-z0-9.\-]*")
 # Built from two parts so that this file does not contain the forbidden text itself.
@@ -24,7 +26,7 @@ def load_catalog(path=CATALOG_PATH):
         return json.load(fh)
 
 
-STUDIO_MODELS_PATH = os.path.join(ROOT, "references", "studio-models.json")
+STUDIO_MODELS_PATH = os.path.join(ROOT, STUDIO_MODELS)
 
 
 def load_studio_models(path=STUDIO_MODELS_PATH):
@@ -49,7 +51,8 @@ def load_studio_catalog(gemini_path=CATALOG_PATH, models_path=STUDIO_MODELS_PATH
     catalog = dict(gemini)
     catalog["models"] = models
     catalog["providers"] = others["providers"]
-    catalog["verified_on"] = min(gemini["verified_on"], others["verified_on"])  # the older date drives the age warning
+    catalog["verification_dates"] = {GEMINI_CATALOG: gemini["verified_on"], STUDIO_MODELS: others["verified_on"]}
+    catalog["verified_on"] = min(catalog["verification_dates"].values())
     return catalog
 
 

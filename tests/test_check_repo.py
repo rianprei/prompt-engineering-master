@@ -125,11 +125,13 @@ class StaleDatedFactsTest(unittest.TestCase):
             "references/tool-routing.md": "> Last verified: 2026-10-13. Image targets re-read 2026-10-14.",
             "references/image-targets.json": '{"verified_on": "2026-10-14"}',
             "references/gemini-image-models.json": '{"verified_on": "2026-10-12"}',
+            "references/studio-models.json": '{"verified_on": "2026-10-11"}',
         }
         self.assertEqual(dated_facts(texts), {
             "references/tool-routing.md": "2026-10-13",
             "references/image-targets.json": "2026-10-14",
             "references/gemini-image-models.json": "2026-10-12",
+            "references/studio-models.json": "2026-10-11",
         })
 
     def test_an_unreadable_date_is_reported_instead_of_crashing_the_check(self):

@@ -247,9 +247,9 @@ a chained edit behaves as the example suggests, the upstream timeout (the client
 - The store locks files with `fcntl` on POSIX systems (Linux, macOS) and with `msvcrt` on Windows. A lock that stays busy
   for 30 seconds ends the operation with `store_busy` (503). The Windows path is tested with a stand-in module
   (`tests/test_studio_platform.py`), not on a Windows machine. Without either module the store refuses to run.
-- A plan warns (`catalog_stale`) when the catalog's `verified_on` date is more than 90 days old. The warning does not
-  block the plan and is not part of the brief's hash. `scripts/check_repo.py` warns on the same date and on the routing
-  and image-target dates.
+- A plan emits `catalog_stale` for each source catalog whose `verified_on` date is more than 90 days old. The warning
+  names the source, does not block the plan and is not part of the brief's hash. `scripts/check_repo.py` checks both
+  model catalogs and the routing and image-target dates.
 
 ## Tests
 

@@ -121,6 +121,17 @@ class CatalogAgeTests(unittest.TestCase):
         self.assertTrue(findings)
         self.assertTrue(all(f["level"] != "ERROR" for f in findings))
 
+    def test_only_the_expired_source_is_named_in_the_warning(self):
+        catalog = {"verified_on": "2026-10-13", "verification_dates": {
+            "references/gemini-image-models.json": "2026-11-15",
+            "references/studio-models.json": "2026-10-13",
+        }}
+        findings = catalog_age_findings(catalog, today=dt.date(2027, 1, 12))
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0]["code"], "catalog_stale")
+        self.assertIn("references/studio-models.json", findings[0]["message"])
+        self.assertNotIn("Google", findings[0]["message"])
+
 
 class RateLimitHintTests(unittest.TestCase):
     def test_a_429_says_where_the_limits_are_and_that_a_new_plan_is_needed(self):

@@ -562,15 +562,18 @@ def _msvcrt_unlock(handle, module):
 
 
 def catalog_age_findings(catalog, today=None):
-    """A warning, not an error, when the model catalog was verified long ago: its IDs, prices and limits may have changed."""
+    """Warn separately for each stale catalog without blocking the plan."""
     today = today or date.today()
-    verified = date.fromisoformat(catalog["verified_on"])
-    age = (today - verified).days
-    if age <= CATALOG_STALE_DAYS:
-        return []
-    return [{"level": "WARN", "code": "catalog_stale",
-             "message": (f"The model catalog was verified {age} days ago (on {verified.isoformat()}). Check the Google "
-                         "model pages before relying on its IDs, prices and limits.")}]
+    dates = catalog.get("verification_dates") or {"The model catalog": catalog["verified_on"]}
+    findings = []
+    for source, day in dates.items():
+        verified = date.fromisoformat(day)
+        age = (today - verified).days
+        if age > CATALOG_STALE_DAYS:
+            findings.append({"level": "WARN", "code": "catalog_stale",
+                             "message": (f"{source} was verified {age} days ago (on {day}). Check the official "
+                                         "provider pages before relying on its IDs, prices and limits.")})
+    return findings
 
 
 def _write_atomic(path, data):

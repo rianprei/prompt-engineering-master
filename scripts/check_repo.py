@@ -13,13 +13,13 @@ import subprocess
 import sys
 from datetime import date
 
-from contracts import KEY_IN_URL, MODEL_ID
+from contracts import GEMINI_CATALOG, KEY_IN_URL, MODEL_ID, STUDIO_MODELS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 MARKER = re.compile(r"\b(TODO|FIXME|XXX|TBD)\b")
 TEMPLATES = "ABCDEFGHIJKLMNO"
-CATALOG = "references/gemini-image-models.json"
+CATALOG = GEMINI_CATALOG
 CATALOG_PREFIX = "references/gemini-image-models."
 STALE_DAYS = 90  # the catalog is a snapshot; past this age, the script only warns
 ROUTING = "references/tool-routing.md"
@@ -155,12 +155,12 @@ def check_key_in_url(texts):
 
 
 def dated_facts(texts):
-    """The facts that carry a verification date: the Gemini catalog, the routing rules and the image registry."""
+    """Verification dates of the model catalogs, routing rules and image target registry."""
     dated = {}
     routing = re.search(r"Last verified: (\d{4}-\d{2}-\d{2})", texts.get(ROUTING, ""))
     if routing:
         dated[ROUTING] = routing.group(1)
-    for path in (CATALOG, IMAGE_REGISTRY):
+    for path in (CATALOG, IMAGE_REGISTRY, STUDIO_MODELS):
         try:
             dated[path] = json.loads(texts[path])["verified_on"]
         except (KeyError, TypeError, ValueError):
