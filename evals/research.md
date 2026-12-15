@@ -61,6 +61,11 @@ Além do cruzamento semântico, os **220 IDs arXiv** presentes como links no cat
 
 ## Controles e lacunas
 
+- **Complemento do playbook:** Ambiguity Context entrou como a baseline PaLM-with-context de Pilault et al. (contexto conhecido antes da tradução, sem a conversa de esclarecimento). O survey também distingue Regressive Native-CoT de Regressive En-CoT; apenas o survey descreve a variante nativa, por isso ambas continuam não verificadas no original. O recorte do levantamento acima é histórico.[46][50][65]
+- **Rerank:** o artigo de MAPS usa a mesma instrução da baseline direta, amostra três traduções extras e escolhe por estimativa de qualidade; não fornece ao gerador os aspectos que distinguem MAPS. A entrada descreve esse pipeline, não um reranker genérico de documentos.[68]
+- **Iterative Prompting:** o §2.30 do survey descreve rotulagem que carrega o rótulo anterior; não é revisão de tradução. Nie et al. comparam essa baseline a uma chamada independente por token. Yang et al. revisam traduções em duas etapas com exemplos recuperados como feedback; não usaram revisão humana em cada chamada experimental.[46][72][73]
+- **Treino:** AES aprende a escolher o que anotar; UDR treina um recuperador de demonstrações; GraphPrompt ajusta um vetor para uma GNN congelada. Os três exigem um componente treinado, embora o modelo-alvo possa ficar congelado.[69][70][71]
+- **Recursos arquivados:** a OpenAI registra o desligamento da API e do painel de Evals e do Prompt Optimizer em 30 de novembro de 2026. O playbook mantém as entradas históricas, mas dá passos de migração, sem instruir a usar os serviços encerrados.[66][67]
 - Descoberta da skill verificada com Codex CLI 0.177.4 em HOME temporária. O YAML tem `name` e `description`; a CLI encontrou a skill e os links em um clone completo. A cópia sem Git trouxe 11 referências Markdown, sem depender do renderer/Studio. A especificação de Agent Skills documenta os campos, não garante ativação em outra CLI.[32]
 - `check_repo` cobre a idade de ambos os catálogos, e o Studio nomeia cada fonte vencida sem bloquear o plano. Isso **não** equivale a confirmar IDs, preços ou funcionamento ao vivo dos provedores.
 - **Gemini Live:** `contextWindowCompression` pertence à configuração WebSocket; `slidingWindow` descarta contexto mais antigo, preservando instruções de sistema e turnos de prefixo segundo a referência. Não é um resumo server-side nem cache.[51][52]
@@ -139,3 +144,12 @@ Além do cruzamento semântico, os **220 IDs arXiv** presentes como links no cat
 [62] https://github.com/SYSTRAN/faster-whisper/blob/v1.2.1/faster_whisper/transcribe.py — faster-whisper v1.2.1 — WhisperModel.transcribe implementation
 [63] https://api.crossref.org/works/10.1007/s42979-024-02770-z — Crossref metadata — Navigating Linguistic Diversity, publisher fulltext links
 [64] https://link.springer.com/article/10.1007/s42979-024-02770-z/fulltext.html — Springer publisher fulltext URL — subscription preview only
+[65] https://arxiv.org/pdf/2301.10309 — Pilault et al., Interactive-Chain-Prompting — PaLM-with-context baseline (§5 and Appendix B)
+[66] https://developers.openai.com/api/docs/guides/evals — OpenAI — Migrate from OpenAI Evals
+[67] https://developers.openai.com/api/docs/guides/prompt-optimizer — OpenAI — Improve prompts with evaluations
+[68] https://arxiv.org/html/2305.04118v3 — He et al. — MAPS preprint v3, §3.1 Rerank baseline
+[69] https://arxiv.org/html/2211.04486 — Zhang et al. — Active Example Selection for In-Context Learning, §3
+[70] https://arxiv.org/html/2305.04320 — Li et al. — Unified Demonstration Retriever for In-Context Learning, §2
+[71] https://arxiv.org/html/2302.08043 — Liu et al. — GraphPrompt, learnable prompts and frozen GNN
+[72] https://arxiv.org/html/2402.18397v2 — Nie et al. — Decomposed Prompting; §3 and Appendix A.2 Iterative Prompting
+[73] https://arxiv.org/html/2310.08908 — Yang et al. — Human-in-the-loop Machine Translation; §2

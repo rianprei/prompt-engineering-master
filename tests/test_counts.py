@@ -13,6 +13,7 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG = os.path.join(ROOT, "references", "technique-catalog.md")
+PLAYBOOK = os.path.join(ROOT, "references", "technique-playbook.md")
 TAXONOMY = os.path.join(ROOT, "references", "taxonomy.md")
 GOLDEN = os.path.join(ROOT, "evals", "golden_cases.json")
 CATEGORY_LINE = re.compile(r"^\*\*([^*]+)\*\*(?: \([^)]*\))?: (.*)$")
@@ -58,6 +59,17 @@ def section_six_counts():
 
 
 class CatalogCountTests(unittest.TestCase):
+    def test_playbook_covers_each_catalog_row_with_three_steps(self):
+        self.assertTrue(os.path.isfile(PLAYBOOK), "the catalog needs an application playbook")
+        sections = re.split(r"^### (.+)$", read(PLAYBOOK), flags=re.MULTILINE)[1:]
+        entries = list(zip(sections[::2], sections[1::2]))
+        rows = [cells for _, cells in catalog_rows()]
+        self.assertListEqual([name for name, _ in entries], [row[0] for row in rows])
+        for (name, body), row in zip(entries, rows):
+            with self.subTest(technique=name):
+                self.assertIn(f"**{row[6]} · {row[4]}**", body)
+                self.assertEqual(re.findall(r"^([0-9]+)\. \S", body, re.MULTILINE), ["1", "2", "3"])
+
     def test_section_six_matches_the_rows(self):
         rows = [cells for _, cells in catalog_rows()]
         expected = {

@@ -23,6 +23,8 @@ escreve um prompt pra Midjourney: gato samurai em estilo ukiyo-e
 
 Pronto. O resto deste README é detalhe — leia quando precisar.
 
+Para aplicar uma técnica pelo nome: [passo a passo por técnica](references/technique-playbook.md). O guia separa prompt, pipeline, API, treinamento e avaliação defensiva.
+
 ---
 
 ## Índice
@@ -95,12 +97,12 @@ curl -fL $base/SKILL.md -o $DEST/SKILL.md
 curl -fL $base/README.md -o $DEST/README.md
 curl -fL $base/LICENSE -o $DEST/LICENSE
 curl -fL $base/NOTICE -o $DEST/NOTICE
-for f in tool-routing patterns templates persuasion taxonomy technique-catalog defenses image-styles image-targets gemini-image-models gemini-image-examples; do
+for f in tool-routing patterns templates persuasion taxonomy technique-catalog technique-playbook defenses image-styles image-targets gemini-image-models gemini-image-examples; do
   curl -fL $base/references/$f.md -o $DEST/references/$f.md
 done
 ```
 
-Sem git, a instalação traz `SKILL.md`, `README.md`, `LICENSE`, `NOTICE` e os 11 arquivos `.md` de `references/`. Ficam de fora `scripts/`, `studio/`, `tests/`, `evals/` e os arquivos `.json` de `references/`. Para usar o instalador, o renderer ou o Studio, use o clone completo. Para usar a cópia sem git, aponte a sua CLI para `$DEST/SKILL.md`, ou copie a pasta para a pasta de skills dela.
+Sem git, a instalação traz `SKILL.md`, `README.md`, `LICENSE`, `NOTICE` e os 12 arquivos `.md` de `references/`. Ficam de fora `scripts/`, `studio/`, `tests/`, `evals/` e os arquivos `.json` de `references/`. Para usar o instalador, o renderer ou o Studio, use o clone completo. Para usar a cópia sem git, aponte a sua CLI para `$DEST/SKILL.md`, ou copie a pasta para a pasta de skills dela.
 
 **Verificar:**
 
@@ -188,8 +190,9 @@ prompt-techniques/
 │   ├── tool-routing.md         # regras por ferramenta e modelo
 │   ├── templates.md            # 15 templates estruturais completos (A–O)
 │   ├── patterns.md             # padrões que desperdiçam tokens/créditos
-│   ├── taxonomy.md             # taxonomia: 313 nomes em 19 categorias + catálogo de White et al.
+│   ├── taxonomy.md             # taxonomia: 316 nomes em 19 categorias + catálogo de White et al.
 │   ├── technique-catalog.md    # catálogo detalhado: fonte, status, novidade e tipo de cada técnica
+│   ├── technique-playbook.md   # como aplicar ou avaliar cada entrada em três passos
 │   ├── persuasion.md           # 7 princípios de persuasão p/ compliance
 │   ├── defenses.md             # defesas para conteúdo não confiável (conceitual)
 │   ├── image-styles.md         # nomes de estilo para prompts de imagem
@@ -206,7 +209,7 @@ prompt-techniques/
     └── pre-commit              # opcional: checador + testes antes do commit
 ```
 
-`SKILL.md` mantém a camada de prioridade e as regras do gerador. Abra `references/tool-routing.md` para um alvo específico, ou `references/taxonomy.md` para navegar pelos 313 nomes em 19 categorias, além do catálogo de White et al. O [mapa da pesquisa](evals/research.md) mostra o que entrou, o que foi agrupado e o que não foi verificado.
+`SKILL.md` mantém a camada de prioridade e as regras do gerador. Abra `references/tool-routing.md` para um alvo específico, ou `references/taxonomy.md` para navegar pelos 316 nomes em 19 categorias, além do catálogo de White et al. O [mapa da pesquisa](evals/research.md) mostra o que entrou, o que foi agrupado e o que não foi verificado.
 
 Carregar só a referência necessária evita incluir material irrelevante no prompt; o custo efetivo depende da CLI. Em [Lost in the Middle](https://arxiv.org/abs/2307.03172), a posição da evidência afetou a recuperação nas tarefas avaliadas. Isso não significa que todo contexto longo falha.
 
@@ -294,9 +297,9 @@ Regras do gerador, válidas em todo pedido. São instruções ao modelo. O valid
 - **Nova ferramenta:** adicione uma seção em `references/tool-routing.md` seguindo o padrão existente (nome em negrito, bullets curtos com regras específicas do modelo/versão).
 - **Novo template:** adicione em `references/templates.md` com letra nova + linha na tabela de índice.
 - **Nova regra de validação:** adicione a checagem em `scripts/validate_prompt.py`, um caso em `evals/golden_cases.json` e rode `python3 -m unittest discover -s tests`.
-- **Nova técnica (modo passivo):** alto impacto → camada de Prioridade em `SKILL.md`; senão, categoria certa em `references/taxonomy.md`. Com fonte verificada, uma linha em `references/technique-catalog.md`.
+- **Nova técnica (modo passivo):** alto impacto → camada de Prioridade em `SKILL.md`; senão, categoria certa em `references/taxonomy.md`. Registre fonte e status em `references/technique-catalog.md` e acrescente a entrada correspondente em `references/technique-playbook.md` na mesma ordem do catálogo.
 - **Regra pessoal fixa:** edite a seção "Modo gerador" do `SKILL.md`.
-- **Idioma:** `SKILL.md` e `references/` são lidos pelo modelo e ficam em inglês; `README.md` e `evals/` são para você e ficam em português.
+- **Idioma:** mantenha os nomes canônicos de técnicas e o catálogo em inglês. O README, o playbook e os relatórios de avaliação são em português.
 
 Mantenha o `SKILL.md` enxuto — detalhe pesado vai pra `references/`, senão você perde o benefício de contexto.
 

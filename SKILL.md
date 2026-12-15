@@ -17,7 +17,7 @@ actually influenced the approach; trivial tasks get no label.
 
 Priority tier above already names the ~17 techniques that cover most real usage. Task needs a named
 technique outside it (rare — a specific reasoning/decomposition/agent pattern by name) →
-[references/taxonomy.md](references/taxonomy.md) has the full category index, and [references/technique-catalog.md](references/technique-catalog.md) gives each entry's source and status. Generator mode never needs these files.
+[references/taxonomy.md](references/taxonomy.md) indexes the names; [references/technique-catalog.md](references/technique-catalog.md) gives their sources and status. When the user asks how to use a named technique, read just its section in [references/technique-playbook.md](references/technique-playbook.md). Check the prerequisites before offering a prompt-only adaptation.
 
 **Persuasion** (Meincke et al.: the 2026 PNAS abstract reports compliance rising from 35.3% to 51.3% on three models; the 2025 preprint's figures are not verified and are not used here; details in references/persuasion.md; compliance = obedience to the instruction, NOT answer quality/accuracy): Authority, Commitment, Scarcity, Social Proof, Unity (Reciprocity/Liking: avoid). Use only for format/process discipline, in plain wording: stacked CAPS ("YOU MUST", "NEVER") can make recent Claude models overtrigger. Detail, ✅/❌ examples and table: [references/persuasion.md](references/persuasion.md). Never to bypass safety.
 
